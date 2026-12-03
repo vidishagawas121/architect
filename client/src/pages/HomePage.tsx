@@ -14,6 +14,10 @@ import {
   ParallaxFrame,
   ArchitecturalMarquee,
 } from '../components/common/EditorialMotion';
+import {
+  DraftingGridOverlay,
+  MaterialAtelierSection,
+} from '../components/common/ArchitecturalTouch';
 import { useSettings } from '../context/SettingsContext';
 import { api, resolveAssetUrl } from '../services/api';
 import { Project, ServiceItem, SuccessStory, TestimonialItem } from '../types';
@@ -91,6 +95,13 @@ export const HomePage: React.FC = () => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/45 to-[#171717]/35" />
+        <DraftingGridOverlay dark />
+
+        {/* Subtle Architectural Coordinates HUD */}
+        <div className="hidden lg:flex items-center justify-between absolute top-24 left-12 right-12 z-10 text-[10px] font-mono tracking-[0.22em] text-[#F5F3EE]/45 pointer-events-none">
+          <span>18°31&apos;N 73°51&apos;E · PUNE STUDIO</span>
+          <span>ELEV. +0.00 M // SCALE 1:50</span>
+        </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-6 md:px-12 pb-12 sm:pb-16 md:pb-24 pt-28 md:pt-36 flex flex-col md:flex-row md:items-end justify-between gap-10">
           <div className="max-w-4xl">
@@ -305,8 +316,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. EVERYTHING UNDER ONE ROOF (Dark Cinematic Section) */}
-      <section className="py-16 md:py-28 bg-[#171717] text-[#F5F3EE]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+      <section className="relative py-16 md:py-28 bg-[#171717] text-[#F5F3EE] overflow-hidden">
+        <DraftingGridOverlay dark />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-16 items-end">
             <div className="lg:col-span-7 space-y-4">
               <EyebrowReveal
@@ -361,7 +373,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. SUCCESS STORIES (Before & After Comparison) */}
+      {/* 6. INTERACTIVE INTERIOR DESIGN MATERIAL & LIGHTING ATELIER */}
+      <MaterialAtelierSection />
+
+      {/* 7. SUCCESS STORIES (Before & After Comparison) */}
       {leadStory && (
         <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">

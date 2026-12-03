@@ -28,6 +28,15 @@ export const ProjectCard: React.FC<{ project: Project; aspectClass?: string }> =
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        {/* Architectural drafting corner registration brackets */}
+        <span className="absolute top-3 left-3 w-4 h-4 border-l-2 border-t-2 border-[#A66B50] opacity-0 -translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
+        <span className="absolute top-3 right-3 w-4 h-4 border-r-2 border-t-2 border-[#A66B50] opacity-0 translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
+        <span className="absolute bottom-3 left-3 w-4 h-4 border-l-2 border-b-2 border-[#A66B50] opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
+        {project.completionYear && (
+          <span className="absolute top-3 left-9 text-[10px] font-mono uppercase tracking-[0.18em] bg-[#171717]/80 text-[#F5F3EE] px-2 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            {project.completionYear}
+          </span>
+        )}
         <span className="absolute bottom-4 right-4 w-10 h-10 bg-white text-[#171717] flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
           <ArrowUpRight className="w-4 h-4" />
         </span>
