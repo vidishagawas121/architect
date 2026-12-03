@@ -232,7 +232,12 @@ export const HomePage: React.FC = () => {
             </EditorialTextFade>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#77736C]">
+            <span>Featured Works</span>
+            <span className="text-[#A66B50]">Swipe →</span>
+          </div>
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-12 md:gap-10">
             {displayProjects.map((project, idx) => {
               const colSpan =
                 idx === 0
@@ -244,7 +249,11 @@ export const HomePage: React.FC = () => {
                   : 'md:col-span-7 md:-mt-8';
               const aspect = idx === 0 || idx === 3 ? 'aspect-[16/10]' : 'aspect-[4/3]';
               return (
-                <Reveal key={project._id} delay={idx * 0.08} className={colSpan}>
+                <Reveal
+                  key={project._id}
+                  delay={idx * 0.08}
+                  className={`shrink-0 w-[84vw] sm:w-[68vw] md:w-auto snap-start ${colSpan}`}
+                >
                   <ProjectCard project={project} aspectClass={aspect} />
                 </Reveal>
               );
@@ -267,12 +276,17 @@ export const HomePage: React.FC = () => {
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
+        <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#77736C]">
+          <span>Disciplines</span>
+          <span className="text-[#A66B50]">Swipe →</span>
+        </div>
+
+        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 lg:gap-10">
           {services.map((srv, idx) => (
             <Reveal
               key={srv._id}
               delay={idx * 0.1}
-              className="group flex flex-col justify-between bg-white border border-[#202020]/10 hover:border-[#A66B50]/60 transition-colors"
+              className="shrink-0 w-[84vw] sm:w-[68vw] md:w-auto snap-start group flex flex-col justify-between bg-white border border-[#202020]/10 hover:border-[#A66B50]/60 transition-colors"
             >
               <div>
                 <div className="aspect-[16/10] overflow-hidden bg-[#171717]">
@@ -348,11 +362,20 @@ export const HomePage: React.FC = () => {
             </EditorialTextFade>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#F5F3EE]/60">
+            <span>4 Integrated Pillars</span>
+            <span className="text-[#A66B50]">Swipe →</span>
+          </div>
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
             {ecosystemPillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <Reveal key={pillar.title} delay={idx * 0.08}>
+                <Reveal
+                  key={pillar.title}
+                  delay={idx * 0.08}
+                  className="shrink-0 w-[80vw] sm:w-[60vw] md:w-auto snap-start"
+                >
                   <Link
                     to={pillar.link}
                     className="block h-full bg-white/[0.04] border border-white/10 hover:border-[#A66B50] hover:-translate-y-1 p-7 sm:p-8 transition-all duration-300 group"
@@ -493,7 +516,11 @@ export const HomePage: React.FC = () => {
               className="font-display text-3xl md:text-5xl font-medium mt-3"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-6">
+          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#77736C]">
+            <span>5 Execution Stages</span>
+            <span className="text-[#A66B50]">Swipe →</span>
+          </div>
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-5 md:gap-6">
             {settings.processSteps.map((step, i) => (
               <motion.div
                 key={i}
@@ -501,7 +528,7 @@ export const HomePage: React.FC = () => {
                 whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="relative pt-6 group"
+                className="shrink-0 w-[76vw] sm:w-[54vw] md:w-auto snap-start relative pt-6 group bg-white/60 md:bg-transparent p-5 md:p-0 border border-[#202020]/10 md:border-0"
               >
                 <motion.span
                   initial={prefersReduced ? undefined : { scaleX: 0 }}
@@ -527,13 +554,22 @@ export const HomePage: React.FC = () => {
       {testimonials.length > 0 && (
         <section className="py-16 md:py-24 bg-white border-t border-[#202020]/10">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
-            <EyebrowReveal
-              text="Client Perspectives"
-              className="text-xs uppercase tracking-[0.25em] text-[#A66B50] mb-8 md:mb-10"
-            />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+            <div className="flex items-center justify-between mb-6 md:mb-10">
+              <EyebrowReveal
+                text="Client Perspectives"
+                className="text-xs uppercase tracking-[0.25em] text-[#A66B50]"
+              />
+              <span className="md:hidden text-[11px] uppercase tracking-[0.18em] text-[#A66B50]">
+                Swipe →
+              </span>
+            </div>
+            <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-10">
               {testimonials.map((t, idx) => (
-                <Reveal key={t._id} delay={idx * 0.1} className="bg-[#F5F3EE] p-7 sm:p-8 md:p-10 space-y-5">
+                <Reveal
+                  key={t._id}
+                  delay={idx * 0.1}
+                  className="shrink-0 w-[85vw] sm:w-[70vw] md:w-auto snap-start bg-[#F5F3EE] p-6 sm:p-8 md:p-10 space-y-5"
+                >
                   <p className="editorial-serif text-2xl md:text-3xl leading-snug text-[#202020]">
                     “{t.quote}”
                   </p>

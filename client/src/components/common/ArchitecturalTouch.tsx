@@ -234,7 +234,7 @@ export const MaterialAtelierSection: React.FC = () => {
         </div>
 
         {/* Palette Selector Tabs */}
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2.5 mb-8 pb-1">
+        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar md:flex-wrap gap-2.5 mb-8 pb-1 -mx-5 px-5 md:mx-0 md:px-0">
           {SPATIAL_MOODS.map((m, idx) => (
             <button
               key={m.id}
@@ -314,13 +314,17 @@ export const MaterialAtelierSection: React.FC = () => {
               <p className="text-sm text-[#77736C] leading-relaxed">{mood.description}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="flex items-center justify-between md:hidden text-[10px] font-mono uppercase tracking-[0.18em] text-[#77736C]">
+              <span>Material Swatches</span>
+              <span className="text-[#A66B50]">Swipe →</span>
+            </div>
+            <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3.5 -mx-5 px-5 pb-1 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-4">
               {mood.swatches.map((swatch) => (
                 <Link
                   key={swatch.name}
                   to="/materials"
                   data-cursor="INSPECT"
-                  className="group border border-[#202020]/10 hover:border-[#A66B50] transition-colors bg-[#F5F3EE]/50 overflow-hidden"
+                  className="shrink-0 w-[64vw] sm:w-[44vw] md:w-auto snap-start group border border-[#202020]/10 hover:border-[#A66B50] transition-colors bg-[#F5F3EE]/50 overflow-hidden"
                 >
                   <div className="aspect-[4/3] overflow-hidden relative bg-[#171717]">
                     <img
