@@ -96,8 +96,21 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F5F3EE]/50 text-center sm:text-left">
-          <p>{settings.footer?.copyright}</p>
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#F5F3EE]/50 text-center md:text-left">
+          <div className="space-y-1">
+            <p>{settings.footer?.copyright}</p>
+            <p>
+              Developed and owned by{' '}
+              <a
+                href="https://fouriseindia.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F5F3EE]/80 hover:text-[#A66B50] underline underline-offset-4 transition-colors"
+              >
+                Fourise Software Solutions Private Limited
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             {settings.socialLinks?.instagram && (
               <a href={settings.socialLinks.instagram} target="_blank" rel="noreferrer" className="hover:text-white">
