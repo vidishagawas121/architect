@@ -11,7 +11,6 @@ import { SuccessStoriesPage, SuccessStoryDetailPage } from './pages/SuccessStori
 import { EcosystemPage } from './pages/EcosystemPage';
 import { MaterialsPage, MaterialDetailPage } from './pages/MaterialsPage';
 import { ContactPage } from './pages/ContactPage';
-import { CareersPage } from './pages/CareersPage';
 
 const AdminLayout = lazy(() => import('./admin/AdminLayout').then((m) => ({ default: m.AdminLayout })));
 const AdminLoginPage = lazy(() => import('./admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
@@ -19,7 +18,6 @@ const AdminDashboardPage = lazy(() => import('./admin/AdminDashboardPage').then(
 const AdminProjectsPage = lazy(() => import('./admin/AdminProjectsPage').then((m) => ({ default: m.AdminProjectsPage })));
 const AdminEnquiriesPage = lazy(() => import('./admin/AdminEnquiriesPage').then((m) => ({ default: m.AdminEnquiriesPage })));
 const AdminMediaPage = lazy(() => import('./admin/AdminMediaPage').then((m) => ({ default: m.AdminMediaPage })));
-const AdminCareersPage = lazy(() => import('./admin/AdminCareersPage').then((m) => ({ default: m.AdminCareersPage })));
 const AdminCmsPage = lazy(() => import('./admin/AdminCmsPage').then((m) => ({ default: m.AdminCmsPage })));
 const AdminUsersPage = lazy(() => import('./admin/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })));
 const AdminResourcePage = lazy(() => import('./admin/AdminResourcePage').then((m) => ({ default: m.AdminResourcePage })));
@@ -62,7 +60,6 @@ export function App() {
               <Route path="/materials/:slug" element={<MaterialDetailPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/enquiry" element={<ContactPage />} />
-              <Route path="/careers" element={<CareersPage />} />
 
               {/* Private Admin Application */}
               <Route path="/admin/login" element={<AdminLoginPage />} />
@@ -79,7 +76,6 @@ export function App() {
                 <Route path="manufacturers" element={<AdminResourcePage resourceKey="manufacturers" />} />
                 <Route path="materials" element={<AdminResourcePage resourceKey="materials" />} />
                 <Route path="testimonials" element={<AdminResourcePage resourceKey="testimonials" />} />
-                <Route path="careers" element={<AdminCareersPage />} />
                 <Route path="media" element={<AdminMediaPage />} />
                 <Route path="cms" element={<AdminCmsPage />} />
                 <Route path="users" element={<AdminUsersPage />} />

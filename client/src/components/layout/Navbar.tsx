@@ -18,7 +18,6 @@ const navItems = [
   { label: 'Success Stories', path: '/success-stories' },
   { label: 'Materials', path: '/materials' },
   { label: 'About', path: '/about' },
-  { label: 'Careers', path: '/careers' },
 ];
 
 export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHero = false }) => {

@@ -12,7 +12,6 @@ import {
   Factory,
   Palette,
   Quote,
-  FileUser,
   Image as ImageIcon,
   Settings,
   Shield,
@@ -31,7 +30,6 @@ const navGroups = [
       { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, perm: 'dashboard:read' },
       { to: '/admin/enquiries', label: 'Enquiries & CRM', icon: MessageSquare, perm: 'enquiries:read' },
       { to: '/admin/clients', label: 'Clients', icon: UserCheck, perm: 'clients:read' },
-      { to: '/admin/careers', label: 'Careers', icon: FileUser, perm: 'careers:read' },
     ],
   },
   {

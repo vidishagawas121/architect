@@ -87,7 +87,6 @@ export const getSitemapXml = asyncHandler(async (_req, res) => {
     '/materials',
     '/contact',
     '/enquiry',
-    '/careers',
   ];
 
   const urls = [
