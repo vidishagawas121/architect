@@ -1,0 +1,576 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Layers, Hammer, Palette, Users, MessageCircle } from 'lucide-react';
+import { PublicLayout } from '../components/layout/PublicLayout';
+import { SeoHead } from '../components/common/SeoHead';
+import { Reveal } from '../components/common/Reveal';
+import { ProjectCard } from '../components/common/ProjectCard';
+import { BeforeAfterSlider } from '../components/common/BeforeAfterSlider';
+import {
+  SplitTextReveal,
+  EyebrowReveal,
+  EditorialTextFade,
+  ParallaxFrame,
+  ArchitecturalMarquee,
+} from '../components/common/EditorialMotion';
+import { useSettings } from '../context/SettingsContext';
+import { api, resolveAssetUrl } from '../services/api';
+import { Project, ServiceItem, SuccessStory, TestimonialItem } from '../types';
+import { getWhatsAppUrl } from '../utils/whatsapp';
+
+export const HomePage: React.FC = () => {
+  const { settings } = useSettings();
+  const prefersReduced = useReducedMotion();
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [services, setServices] = useState<ServiceItem[]>([]);
+  const [stories, setStories] = useState<SuccessStory[]>([]);
+  const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
+
+  useEffect(() => {
+    Promise.allSettled([
+      api.get('/projects?limit=6'),
+      api.get('/services'),
+      api.get('/success-stories?featured=true&limit=2'),
+      api.get('/testimonials?featured=true&limit=4'),
+    ]).then(([projRes, srvRes, storyRes, testRes]) => {
+      if (projRes.status === 'fulfilled') setProjects(projRes.value.data.data || []);
+      if (srvRes.status === 'fulfilled') setServices(srvRes.value.data.data || []);
+      if (storyRes.status === 'fulfilled') setStories(storyRes.value.data.data || []);
+      if (testRes.status === 'fulfilled') setTestimonials(testRes.value.data.data || []);
+    });
+  }, []);
+
+  const featuredProjects = projects.filter((p) => p.isFeatured).slice(0, 4);
+  const displayProjects = featuredProjects.length ? featuredProjects : projects.slice(0, 4);
+  const leadStory = stories[0];
+
+  const ecosystemPillars = [
+    {
+      title: 'Architects & Designers',
+      subtitle: 'Concepts, Spatial Planning & 3D Visuals',
+      desc: 'In-house architects and interior designers guiding planning, Vastu alignment, and working drawings.',
+      icon: Layers,
+      link: '/ecosystem?tab=team',
+    },
+    {
+      title: 'Execution Teams & Workers',
+      subtitle: 'Carpenters, Civil, MEP & Finishing Crews',
+      desc: 'Vetted skilled workers across civil masonry, joinery, electrical, plumbing, and surface finishes.',
+      icon: Hammer,
+      link: '/ecosystem?tab=workers',
+    },
+    {
+      title: 'Material Providers',
+      subtitle: 'Stone, Timber, Surfaces & Lighting',
+      desc: 'Direct sourcing partnerships for travertine, veneers, quartz, architectural lighting, and hardware.',
+      icon: Palette,
+      link: '/ecosystem?tab=suppliers',
+    },
+    {
+      title: 'Manufacturers & Makers',
+      subtitle: 'Custom Furniture & Modular Fabrication',
+      desc: 'Factory-finished modular kitchens, wardrobes, doors, and bespoke metalwork built to studio drawings.',
+      icon: Users,
+      link: '/ecosystem?tab=manufacturers',
+    },
+  ];
+
+  return (
+    <PublicLayout transparentHero>
+      <SeoHead />
+
+      {/* 1. HERO SECTION */}
+      <section className="relative min-h-[85svh] md:min-h-[94vh] flex items-end bg-[#171717] text-[#F5F3EE] overflow-hidden">
+        <motion.img
+          src={resolveAssetUrl(settings.hero?.backgroundImage) || '/samples/hero-villa.jpg'}
+          alt={settings.brandName}
+          initial={prefersReduced ? undefined : { scale: 1.09, opacity: 0.4 }}
+          animate={prefersReduced ? undefined : { scale: 1, opacity: 0.8 }}
+          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/45 to-[#171717]/35" />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-6 md:px-12 pb-12 sm:pb-16 md:pb-24 pt-28 md:pt-36 flex flex-col md:flex-row md:items-end justify-between gap-10">
+          <div className="max-w-4xl">
+            <EyebrowReveal
+              immediate
+              light
+              text={settings.hero?.eyebrow || 'PUNE · ARCHITECTURE · INTERIORS · CONSTRUCTION'}
+              className="text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#A66B50] font-medium mb-4 sm:mb-5"
+            />
+            <SplitTextReveal
+              as="h1"
+              immediate
+              delay={0.1}
+              stagger={0.055}
+              text={settings.hero?.headline || 'Spaces that inspire. Structures that last.'}
+              className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.06]"
+            />
+            <EditorialTextFade immediate delay={0.38}>
+              <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-[#F5F3EE]/85 max-w-2xl leading-relaxed">
+                {settings.hero?.subheadline}
+              </p>
+            </EditorialTextFade>
+            <EditorialTextFade
+              immediate
+              delay={0.52}
+              className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
+            >
+              <Link
+                to="/projects"
+                className="inline-flex items-center justify-center gap-3 bg-[#F5F3EE] text-[#171717] hover:bg-[#A66B50] hover:text-white px-7 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300"
+              >
+                {settings.hero?.primaryCtaLabel || 'Explore Projects'}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-3 border border-[#F5F3EE]/40 text-[#F5F3EE] hover:border-white hover:bg-white/10 px-7 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300"
+              >
+                {settings.hero?.secondaryCtaLabel || 'Enquire Now'}
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </EditorialTextFade>
+          </div>
+
+          <EditorialTextFade
+            immediate
+            delay={0.7}
+            className="hidden md:flex flex-col items-center gap-3 pb-2 shrink-0"
+          >
+            <span className="text-[10px] uppercase tracking-[0.28em] text-[#F5F3EE]/60 [writing-mode:vertical-rl]">
+              Scroll
+            </span>
+            <motion.span
+              animate={prefersReduced ? undefined : { scaleY: [0.3, 1, 0.3], opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-[1px] h-14 bg-[#A66B50] origin-top"
+            />
+          </EditorialTextFade>
+        </div>
+      </section>
+
+      {/* KINETIC DISCIPLINE TICKER */}
+      <ArchitecturalMarquee />
+
+      {/* 2. EDITORIAL INTRODUCTION */}
+      <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <EyebrowReveal
+              text={settings.aboutPreview?.eyebrow || 'THE PRACTICE'}
+              className="text-xs uppercase tracking-[0.25em] text-[#A66B50]"
+            />
+            <SplitTextReveal
+              as="h2"
+              text={
+                settings.aboutPreview?.headline ||
+                'Bridging architectural drawings with disciplined on-site execution.'
+              }
+              className="font-display text-3xl md:text-5xl font-medium leading-[1.12] text-[#202020]"
+            />
+            <EditorialTextFade delay={0.18}>
+              <p className="text-base text-[#77736C] leading-relaxed max-w-xl">
+                {settings.aboutPreview?.description}
+              </p>
+            </EditorialTextFade>
+            <EditorialTextFade delay={0.28} className="pt-2">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#202020] border-b border-[#202020] pb-1 hover:text-[#A66B50] hover:border-[#A66B50] transition-colors"
+              >
+                Read Studio Story <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </EditorialTextFade>
+          </div>
+
+          <div className="lg:col-span-6">
+            <ParallaxFrame
+              src={resolveAssetUrl(settings.aboutPreview?.image) || '/samples/interior-living.jpg'}
+              alt="Northway Architects & Interiors Studio"
+              aspectClass="aspect-[4/3]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 3. FEATURED PROJECTS (Asymmetrical Grid) */}
+      <section className="py-16 md:py-28 bg-white border-y border-[#202020]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
+            <div>
+              <EyebrowReveal
+                text="Selected Works"
+                className="text-xs uppercase tracking-[0.25em] text-[#A66B50]"
+              />
+              <SplitTextReveal
+                as="h2"
+                text="Architecture, Interiors & Built Environments"
+                className="font-display text-3xl md:text-5xl font-medium mt-3"
+              />
+            </div>
+            <EditorialTextFade delay={0.15}>
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-[#202020]/25 px-6 py-3.5 hover:bg-[#171717] hover:text-white transition-colors self-start"
+              >
+                View All Projects <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </EditorialTextFade>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+            {displayProjects.map((project, idx) => {
+              const colSpan =
+                idx === 0
+                  ? 'md:col-span-7'
+                  : idx === 1
+                  ? 'md:col-span-5 md:mt-14'
+                  : idx === 2
+                  ? 'md:col-span-5'
+                  : 'md:col-span-7 md:-mt-8';
+              const aspect = idx === 0 || idx === 3 ? 'aspect-[16/10]' : 'aspect-[4/3]';
+              return (
+                <Reveal key={project._id} delay={idx * 0.08} className={colSpan}>
+                  <ProjectCard project={project} aspectClass={aspect} />
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. OUR EXPERTISE (Architecture, Interior Design, Construction) */}
+      <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+        <div className="max-w-2xl mb-12 md:mb-16">
+          <EyebrowReveal
+            text="Our Expertise"
+            className="text-xs uppercase tracking-[0.25em] text-[#A66B50]"
+          />
+          <SplitTextReveal
+            as="h2"
+            text="Three integrated disciplines. One cohesive studio."
+            className="font-display text-3xl md:text-5xl font-medium mt-3"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
+          {services.map((srv, idx) => (
+            <Reveal
+              key={srv._id}
+              delay={idx * 0.1}
+              className="group flex flex-col justify-between bg-white border border-[#202020]/10 hover:border-[#A66B50]/60 transition-colors"
+            >
+              <div>
+                <div className="aspect-[16/10] overflow-hidden bg-[#171717]">
+                  <img
+                    src={resolveAssetUrl(srv.coverImage) || '/samples/commercial-facade.jpg'}
+                    alt={srv.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                  />
+                </div>
+                <div className="p-6 sm:p-8 space-y-4">
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#A66B50]">
+                    0{idx + 1} · {srv.category.replace('_', ' ')}
+                  </span>
+                  <h3 className="font-display text-2xl font-medium group-hover:text-[#A66B50] transition-colors">
+                    {srv.title}
+                  </h3>
+                  <p className="text-sm text-[#77736C] leading-relaxed">{srv.summary}</p>
+                  {srv.subcategories && srv.subcategories.length > 0 && (
+                    <ul className="pt-2 space-y-1.5 border-t border-[#202020]/10">
+                      {srv.subcategories.slice(0, 4).map((sub, sIdx) => (
+                        <li key={sIdx} className="text-xs text-[#202020]/80 flex items-center gap-2">
+                          <span className="w-1 h-1 bg-[#A66B50]" />
+                          {sub.title}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <div className="px-6 sm:px-8 pb-7 sm:pb-8">
+                <Link
+                  to={`/services/${srv.category === 'interior_design' ? 'interior-design' : srv.category}`}
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#202020] hover:text-[#A66B50] transition-colors"
+                >
+                  Explore Service <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. EVERYTHING UNDER ONE ROOF (Dark Cinematic Section) */}
+      <section className="py-16 md:py-28 bg-[#171717] text-[#F5F3EE]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-16 items-end">
+            <div className="lg:col-span-7 space-y-4">
+              <EyebrowReveal
+                light
+                text={settings.ecosystemSection?.eyebrow || 'EVERYTHING UNDER ONE ROOF'}
+                className="text-xs uppercase tracking-[0.25em] text-[#A66B50]"
+              />
+              <SplitTextReveal
+                as="h2"
+                text={
+                  settings.ecosystemSection?.headline ||
+                  'Everything you need to create a space. All under one roof.'
+                }
+                className="font-display text-3xl md:text-5xl font-medium leading-[1.12]"
+              />
+            </div>
+            <EditorialTextFade delay={0.2} className="lg:col-span-5 space-y-5">
+              <p className="text-sm md:text-base text-[#F5F3EE]/70 leading-relaxed">
+                {settings.ecosystemSection?.description}
+              </p>
+              <Link
+                to="/ecosystem"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#A66B50] hover:text-white transition-colors"
+              >
+                Explore Complete Ecosystem <ArrowRight className="w-4 h-4" />
+              </Link>
+            </EditorialTextFade>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ecosystemPillars.map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <Reveal key={pillar.title} delay={idx * 0.08}>
+                  <Link
+                    to={pillar.link}
+                    className="block h-full bg-white/[0.04] border border-white/10 hover:border-[#A66B50] hover:-translate-y-1 p-7 sm:p-8 transition-all duration-300 group"
+                  >
+                    <Icon className="w-6 h-6 text-[#A66B50] mb-6" />
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#F5F3EE]/50 mb-2">
+                      {pillar.subtitle}
+                    </p>
+                    <h3 className="font-display text-xl font-medium mb-3 group-hover:text-[#A66B50] transition-colors">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-[#F5F3EE]/65 leading-relaxed">{pillar.desc}</p>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SUCCESS STORIES (Before & After Comparison) */}
+      {leadStory && (
+        <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
+            <div>
+              <EyebrowReveal
+                text="From Vision to Reality"
+                className="text-xs uppercase tracking-[0.25em] text-[#A66B50]"
+              />
+              <SplitTextReveal
+                as="h2"
+                text="Success Stories & Transformations"
+                className="font-display text-3xl md:text-5xl font-medium mt-3"
+              />
+            </div>
+            <EditorialTextFade delay={0.15}>
+              <Link
+                to="/success-stories"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-[#202020]/25 px-6 py-3.5 hover:bg-[#171717] hover:text-white transition-colors self-start"
+              >
+                Explore Success Stories <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </EditorialTextFade>
+          </div>
+
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white border border-[#202020]/10 p-5 sm:p-6 md:p-10">
+            <div className="lg:col-span-7">
+              <BeforeAfterSlider
+                beforeUrl={leadStory.beforeImages?.[0]?.url || '/samples/story-before.svg'}
+                afterUrl={leadStory.afterImages?.[0]?.url || '/samples/story-after.svg'}
+              />
+            </div>
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#A66B50]">
+                {leadStory.category} · {leadStory.location}
+              </p>
+              <SplitTextReveal
+                as="h3"
+                text={leadStory.title}
+                className="font-display text-2xl md:text-3xl font-medium leading-snug"
+              />
+              <EditorialTextFade delay={0.12} className="space-y-4">
+                <p className="text-sm text-[#77736C] leading-relaxed">
+                  <strong className="text-[#202020]">Challenge:</strong> {leadStory.challenges}
+                </p>
+                <p className="text-sm text-[#77736C] leading-relaxed">
+                  <strong className="text-[#202020]">Outcome:</strong> {leadStory.finalOutcome}
+                </p>
+              </EditorialTextFade>
+              <div className="pt-2">
+                <Link
+                  to={`/success-stories/${leadStory.slug}`}
+                  className="inline-flex items-center gap-2 bg-[#171717] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#A66B50] transition-colors"
+                >
+                  Read Full Case Study <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
+
+      {/* 7. HORIZONTAL PROJECT SHOWCASE */}
+      {projects.length > 0 && (
+        <section className="py-12 md:py-16 bg-[#EAE6DD]/60 border-y border-[#202020]/10 overflow-hidden">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 mb-6 md:mb-8 flex flex-wrap items-center justify-between gap-2">
+            <EyebrowReveal
+              text="Portfolio Reel — Swipe →"
+              className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#77736C]"
+            />
+            <Link to="/materials" className="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#A66B50] hover:underline">
+              Material Library →
+            </Link>
+          </div>
+          <div className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar px-5 sm:px-6 md:px-12 pb-4">
+            {projects.map((p) => (
+              <Link
+                key={p._id}
+                to={`/projects/${p.slug}`}
+                className="shrink-0 w-[82vw] sm:w-[380px] snap-start group"
+              >
+                <div className="aspect-[16/10] overflow-hidden bg-[#171717]">
+                  <img
+                    src={resolveAssetUrl(p.coverImage?.url) || '/samples/hero-villa.jpg'}
+                    alt={p.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div className="pt-3 flex items-baseline justify-between gap-3">
+                  <span className="font-display text-base sm:text-lg font-medium group-hover:text-[#A66B50] truncate transition-colors">
+                    {p.title}
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#77736C] shrink-0">
+                    {p.location}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 8. OUR PROCESS */}
+      {settings.processSteps && settings.processSteps.length > 0 && (
+        <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+          <div className="max-w-2xl mb-10 md:mb-16">
+            <EyebrowReveal
+              text="Our Process"
+              className="text-xs uppercase tracking-[0.25em] text-[#A66B50]"
+            />
+            <SplitTextReveal
+              as="h2"
+              text="From site visit to final handover."
+              className="font-display text-3xl md:text-5xl font-medium mt-3"
+            />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-6">
+            {settings.processSteps.map((step, i) => (
+              <motion.div
+                key={i}
+                initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
+                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="relative pt-6 group"
+              >
+                <motion.span
+                  initial={prefersReduced ? undefined : { scaleX: 0 }}
+                  whileInView={prefersReduced ? undefined : { scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#202020]/15 group-hover:bg-[#A66B50] origin-left transition-colors"
+                />
+                <span className="editorial-serif text-4xl text-[#A66B50] block mb-4">
+                  {step.stepNumber}
+                </span>
+                <h3 className="font-display text-lg font-medium mb-2 group-hover:text-[#A66B50] transition-colors">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#77736C] leading-relaxed">{step.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 9. TESTIMONIALS */}
+      {testimonials.length > 0 && (
+        <section className="py-16 md:py-24 bg-white border-t border-[#202020]/10">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+            <EyebrowReveal
+              text="Client Perspectives"
+              className="text-xs uppercase tracking-[0.25em] text-[#A66B50] mb-8 md:mb-10"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+              {testimonials.map((t, idx) => (
+                <Reveal key={t._id} delay={idx * 0.1} className="bg-[#F5F3EE] p-7 sm:p-8 md:p-10 space-y-5">
+                  <p className="editorial-serif text-2xl md:text-3xl leading-snug text-[#202020]">
+                    “{t.quote}”
+                  </p>
+                  <div className="flex items-center justify-between pt-4 border-t border-[#202020]/10">
+                    <div>
+                      <p className="font-display font-medium text-sm">{t.clientName}</p>
+                      <p className="text-xs text-[#77736C]">{t.designationOrLocation}</p>
+                    </div>
+                    {t.isSampleContent && (
+                      <span className="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 bg-white text-[#77736C]">
+                        Sample Placeholder
+                      </span>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 10. FINAL CTA */}
+      <section className="py-20 md:py-32 bg-[#171717] text-[#F5F3EE]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 text-center space-y-6 md:space-y-8">
+          <EditorialTextFade>
+            <p className="text-xs uppercase tracking-[0.28em] text-[#A66B50]">Start a Conversation</p>
+          </EditorialTextFade>
+          <SplitTextReveal
+            as="h2"
+            text="Have a space in mind? Let's create something meaningful."
+            className="font-display text-3xl sm:text-5xl md:text-6xl font-medium max-w-3xl mx-auto leading-tight"
+          />
+          <EditorialTextFade
+            delay={0.25}
+            className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 pt-4"
+          >
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 bg-[#A66B50] text-white hover:bg-[#8d5941] px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors"
+            >
+              Book a Consultation <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={getWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-white/30 text-white hover:border-white px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" /> WhatsApp Us
+            </a>
+          </EditorialTextFade>
+        </div>
+      </section>
+    </PublicLayout>
+  );
+};

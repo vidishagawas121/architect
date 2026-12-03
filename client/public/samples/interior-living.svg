@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" fill="none">
+  <rect width="1400" height="1000" fill="#F5F3EE"/>
+  <!-- Ceiling plane & cove light -->
+  <polygon points="0,0 1400,0 1180,190 220,190" fill="#EAE6DD"/>
+  <rect x="240" y="182" width="920" height="12" fill="#FFF3DC"/>
+  <!-- Back wall travertine & fluted walnut -->
+  <rect x="220" y="190" width="960" height="530" fill="#E5DFD3"/>
+  <rect x="260" y="210" width="380" height="510" fill="#6F4E37"/>
+  <!-- Fluted walnut vertical ribs -->
+  <g stroke="#4E3524" stroke-width="4">
+    <line x1="280" y1="210" x2="280" y2="720"/>
+    <line x1="305" y1="210" x2="305" y2="720"/>
+    <line x1="330" y1="210" x2="330" y2="720"/>
+    <line x1="355" y1="210" x2="355" y2="720"/>
+    <line x1="380" y1="210" x2="380" y2="720"/>
+    <line x1="405" y1="210" x2="405" y2="720"/>
+    <line x1="430" y1="210" x2="430" y2="720"/>
+    <line x1="455" y1="210" x2="455" y2="720"/>
+    <line x1="480" y1="210" x2="480" y2="720"/>
+    <line x1="505" y1="210" x2="505" y2="720"/>
+    <line x1="530" y1="210" x2="530" y2="720"/>
+    <line x1="555" y1="210" x2="555" y2="720"/>
+    <line x1="580" y1="210" x2="580" y2="720"/>
+    <line x1="605" y1="210" x2="605" y2="720"/>
+  </g>
+  <!-- Framed terracotta artwork -->
+  <rect x="740" y="275" width="290" height="230" fill="#FFFFFF" stroke="#202020" stroke-width="2"/>
+  <circle cx="885" cy="390" r="68" fill="#A66B50"/>
+  <!-- Floor perspective -->
+  <polygon points="220,720 1180,720 1400,1000 0,1000" fill="#DFD8CA"/>
+  <!-- Rug -->
+  <polygon points="320,760 1080,760 1180,930 220,930" fill="#D2C9B8"/>
+  <!-- Minimalist linen sofa -->
+  <rect x="330" y="590" width="740" height="120" rx="6" fill="#FAF8F3" stroke="#C8C0B2" stroke-width="2"/>
+  <rect x="355" y="540" width="215" height="80" rx="6" fill="#FFFFFF" stroke="#D2C9B8" stroke-width="2"/>
+  <rect x="590" y="540" width="215" height="80" rx="6" fill="#FFFFFF" stroke="#D2C9B8" stroke-width="2"/>
+  <rect x="825" y="540" width="215" height="80" rx="6" fill="#FFFFFF" stroke="#D2C9B8" stroke-width="2"/>
+  <!-- Travertine coffee table -->
+  <rect x="500" y="750" width="400" height="65" fill="#C9C0B0"/>
+  <rect x="530" y="815" width="80" height="45" fill="#9E9484"/>
+  <rect x="790" y="815" width="80" height="45" fill="#9E9484"/>
+  <!-- Sculptural pendant -->
+  <line x1="1080" y1="0" x2="1080" y2="410" stroke="#202020" stroke-width="2"/>
+  <ellipse cx="1080" cy="425" rx="46" ry="18" fill="#A66B50"/>
+  <text x="54" y="958" fill="#77736C" font-family="sans-serif" font-size="15" letter-spacing="3">NORTHWAY INTERIORS — SAMPLE INTERIOR VISUAL</text>
+</svg>

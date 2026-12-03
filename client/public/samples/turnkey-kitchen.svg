@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" fill="none">
+  <rect width="1400" height="1000" fill="#F5F3EE"/>
+  <!-- Tall walnut cabinetry backdrop -->
+  <rect x="160" y="120" width="1080" height="630" fill="#5A3F2D"/>
+  <g stroke="#3F2A1D" stroke-width="3">
+    <line x1="376" y1="120" x2="376" y2="750"/>
+    <line x1="592" y1="120" x2="592" y2="750"/>
+    <line x1="808" y1="120" x2="808" y2="750"/>
+    <line x1="1024" y1="120" x2="1024" y2="750"/>
+  </g>
+  <!-- Backsplash niche -->
+  <rect x="376" y="340" width="648" height="220" fill="#EAE6DD"/>
+  <rect x="376" y="340" width="648" height="12" fill="#F7DCAC"/>
+  <!-- Kitchen island -->
+  <rect x="260" y="610" width="880" height="240" fill="#252321"/>
+  <rect x="245" y="590" width="910" height="28" fill="#F2EFE8" stroke="#CFC8BA" stroke-width="2"/>
+  <!-- Brass pendant bar -->
+  <line x1="440" y1="0" x2="440" y2="230" stroke="#202020" stroke-width="2"/>
+  <line x1="960" y1="0" x2="960" y2="230" stroke="#202020" stroke-width="2"/>
+  <rect x="390" y="230" width="620" height="14" rx="7" fill="#A66B50"/>
+  <!-- Floor -->
+  <rect x="0" y="850" width="1400" height="150" fill="#DFD8CB"/>
+  <text x="54" y="948" fill="#77736C" font-family="sans-serif" font-size="15" letter-spacing="3">NORTHWAY TURNKEY INTERIORS — SAMPLE MODULAR KITCHEN</text>
+</svg>
