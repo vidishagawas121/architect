@@ -805,14 +805,14 @@ const seed = async () => {
     projectDocs = await Project.find().lean();
   }
 
-  // 9. Success Story (with Before/After visual comparison)
-  if ((await SuccessStory.countDocuments()) === 0) {
-    await SuccessStory.create({
-      title: 'Bare RCC Shell to Turnkey Warm Minimalist Residence (Sample Case Study)',
+  // 9. Success Stories (6 Sample Case Studies referencing real Northway portfolio names)
+  const sampleStories = [
+    {
+      title: 'Walunj Residence — Bare RCC Shell to Turnkey Minimalist Home (Sample Case Study)',
       slug: 'bare-rcc-shell-to-turnkey-residence',
       project: projectDocs[1]?._id,
-      clientName: 'Private Residence (Sample Case Study)',
-      location: 'Model Colony, Pune',
+      clientName: 'Mr. Walunj Residence (Sample Case Study)',
+      location: 'Pune Region, Maharashtra',
       category: 'Turnkey Interior Transformation',
       initialRequirements:
         'Transform a raw unfinished RCC residence into a serene, clutter-free home with concealed storage, acoustic comfort, and warm natural materials under one contract.',
@@ -849,7 +849,227 @@ const seed = async () => {
       isFeatured: true,
       isPublished: true,
       isSampleContent: true,
-    });
+    },
+    {
+      title: 'Zaware Bungalow — Vastu-Aligned Contemporary Family Villa (Sample Case Study)',
+      slug: 'zaware-bungalow-vastu-villa-transformation',
+      project: projectDocs[0]?._id,
+      clientName: 'Mr. Zaware Residence (Sample Case Study)',
+      location: 'Pune, Maharashtra',
+      category: 'Architecture & Turnkey Construction',
+      initialRequirements:
+        'Design and build a multi-generational independent bungalow with strict Vastu orientation, shaded sit-outs, and contemporary cantilevered elevations.',
+      challenges:
+        'Balancing deep solar overhangs and west-side heat protection with generous natural daylight across the ground and first floors.',
+      designSolution:
+        'Shifted service cores to the western edge, introduced warm teakwood-clad cantilevered slabs, and anchored the social living zone beside a shaded courtyard.',
+      executionStrategy:
+        'Unified architectural drawings, structural RCC supervision, natural stone cladding, and interior millwork under Northway’s integrated team.',
+      beforeImages: [
+        {
+          url: '/samples/story-before.svg',
+          alt: 'Early structural stage before architectural finishing (sample)',
+          caption: 'Early RCC & masonry stage during site execution (Sample)',
+        },
+      ],
+      afterImages: [
+        {
+          url: '/samples/hero-villa.jpg',
+          alt: 'Completed contemporary twilight bungalow exterior (sample)',
+          caption: 'Completed cantilevered elevation & warm illuminated facade (Sample)',
+        },
+      ],
+      materialsUsed: materialDocs.slice(0, 3).map((m) => m._id),
+      teamInvolved: teamDocs.map((t) => t._id),
+      finalOutcome:
+        'A thermally comfortable, Vastu-aligned family residence uniting architectural character with durable low-maintenance finishes.',
+      clientTestimonial: {
+        quote:
+          'Sample placeholder testimonial — Replace with verified client feedback from the Zaware Bungalow project in Admin.',
+        author: 'Sample Client Placeholder',
+        designation: 'Bungalow Client, Pune',
+      },
+      isFeatured: true,
+      isPublished: true,
+      isSampleContent: true,
+    },
+    {
+      title: 'VG Thube Bungalow — Daylight & Courtyard Spatial Planning (Sample Case Study)',
+      slug: 'vg-thube-bungalow-courtyard-home',
+      clientName: 'Mr. VG Thube Residence (Sample Case Study)',
+      location: 'Pune / Parner Region, Maharashtra',
+      category: 'Residential Architecture & Interiors',
+      initialRequirements:
+        'Create an airy, dignified family home with warm timber accents, seamless living-dining flow, and custom modular kitchen storage.',
+      challenges:
+        'Maximising cross-ventilation and perceived spatial openness within a compact residential plot footprint.',
+      designSolution:
+        'Opened up internal partitions between living and dining, introduced vertical fluted walnut wall planes, and specified light-reflecting honed travertine flooring.',
+      executionStrategy:
+        'Coordinated 3D visualisation sign-off, direct stone procurement, and bespoke carpentry execution with Northway’s on-site crew.',
+      beforeImages: [
+        {
+          url: '/samples/story-before.svg',
+          alt: 'Unfinished interior masonry frame (sample)',
+          caption: 'Pre-finishing structural frame on site (Sample)',
+        },
+      ],
+      afterImages: [
+        {
+          url: '/samples/interior-living.jpg',
+          alt: 'Completed warm minimalist living room with fluted walnut paneling (sample)',
+          caption: 'Finished living volume with travertine flooring & fluted walnut (Sample)',
+        },
+      ],
+      materialsUsed: materialDocs.slice(0, 4).map((m) => m._id),
+      teamInvolved: teamDocs.map((t) => t._id),
+      finalOutcome:
+        'Delivered an inviting, daylight-rich residential interior with cohesive material continuity from entry foyer to family kitchen.',
+      clientTestimonial: {
+        quote:
+          'Sample placeholder testimonial — Replace with verified feedback from the VG Thube Bungalow project in Admin.',
+        author: 'Sample Client Placeholder',
+        designation: 'Residential Client',
+      },
+      isFeatured: false,
+      isPublished: true,
+      isSampleContent: true,
+    },
+    {
+      title: 'Lakudzode Mix-Used Project — Climate-Responsive Urban Facade (Sample Case Study)',
+      slug: 'lakudzode-mix-used-urban-transformation',
+      project: projectDocs[2]?._id,
+      clientName: 'Mr. Lakudzode Development (Sample Case Study)',
+      location: 'Pune / Parner Corridor, Maharashtra',
+      category: 'Commercial & Mixed-Use Architecture',
+      initialRequirements:
+        'Develop a high-visibility ground-floor retail frontage paired with shaded upper-level commercial offices and residential units.',
+      challenges:
+        'Controlling harsh western sun exposure on upper glazing while maintaining strong street presence and clear circulation separation.',
+      designSolution:
+        'Articulated the elevation with rhythmic terracotta vertical sun-shading louvers set between clean exposed concrete floor bands and a double-height retail plinth.',
+      executionStrategy:
+        'Staged civil structural execution, facade fabrication coordination, and MEP integration managed end-to-end by Northway.',
+      beforeImages: [
+        {
+          url: '/samples/story-before.svg',
+          alt: 'Raw concrete frame prior to facade installation (sample)',
+          caption: 'Structural RCC framework before facade louver assembly (Sample)',
+        },
+      ],
+      afterImages: [
+        {
+          url: '/samples/commercial-facade.jpg',
+          alt: 'Completed mixed-use building with terracotta vertical louvers (sample)',
+          caption: 'Completed golden-hour elevation with solar louvers & glazed retail front (Sample)',
+        },
+      ],
+      materialsUsed: materialDocs.slice(2, 5).map((m) => m._id),
+      teamInvolved: teamDocs.slice(0, 2).map((t) => t._id),
+      finalOutcome:
+        'Established a landmark contemporary commercial-residential facade reducing daytime glare while boosting ground-floor retail visibility.',
+      clientTestimonial: {
+        quote:
+          'Sample placeholder testimonial — Replace with verified feedback from the Lakudzode Mix-used Project in Admin.',
+        author: 'Sample Client Placeholder',
+        designation: 'Mixed-Use Developer',
+      },
+      isFeatured: false,
+      isPublished: true,
+      isSampleContent: true,
+    },
+    {
+      title: 'PMRDA Row Housing, Uruli Kanchan — Master Planning to Model Homes (Sample Case Study)',
+      slug: 'uruli-kanchan-row-housing-cluster-delivery',
+      project: projectDocs[3]?._id,
+      clientName: 'Uruli Kanchan Housing Development (Sample Case Study)',
+      location: 'Uruli Kanchan, Pune',
+      category: 'Group Housing & Turnkey Planning',
+      initialRequirements:
+        'Deliver a PMRDA-sanctioned row housing layout balancing construction cost discipline, private arrival courts, and contemporary curb appeal.',
+      challenges:
+        'Avoiding repetitive box-like massing across row units while keeping structural grids standardized and economical.',
+      designSolution:
+        'Introduced staggered front setbacks, recessed balcony pockets, and unified stone-and-timber material palettes across the street elevation.',
+      executionStrategy:
+        'Standardized BOQ scheduling, batch material sourcing from approved suppliers, and factory-finished modular kitchens for model residences.',
+      beforeImages: [
+        {
+          url: '/samples/story-before.svg',
+          alt: 'Unfinished housing unit shell during construction (sample)',
+          caption: 'Row unit structural masonry stage (Sample)',
+        },
+      ],
+      afterImages: [
+        {
+          url: '/samples/hero-villa.jpg',
+          alt: 'Completed contemporary housing facade concept (sample)',
+          caption: 'Completed contemporary residential elevation & court (Sample)',
+        },
+      ],
+      materialsUsed: materialDocs.slice(0, 3).map((m) => m._id),
+      teamInvolved: teamDocs.map((t) => t._id),
+      finalOutcome:
+        'Achieved streamlined municipal sanctioning and repeatable, high-quality turnkey execution across the housing cluster.',
+      clientTestimonial: {
+        quote:
+          'Sample placeholder testimonial — Replace with verified project outcome notes in Admin.',
+        author: 'Sample Client Placeholder',
+        designation: 'Housing Partner, Pune',
+      },
+      isFeatured: false,
+      isPublished: true,
+      isSampleContent: true,
+    },
+    {
+      title: 'Eghe Mix-Used Residence & Interiors — Compact Space Optimization (Sample Case Study)',
+      slug: 'eghe-mix-used-spatial-optimization',
+      clientName: 'Mr. Eghe Project (Sample Case Study)',
+      location: 'Pune District, Maharashtra',
+      category: 'Architecture & Interior Execution',
+      initialRequirements:
+        'Integrate commercial utility below with a calm, low-maintenance family residence above, featuring bespoke storage and architectural lighting.',
+      challenges:
+        'Accommodating acoustic privacy and crisp daylighting above an active ground-floor commercial frontage.',
+      designSolution:
+        'Used layered mineral plaster finishes, warm 2700K linear LED cove illumination, and floor-to-ceiling modular wardrobes manufactured to exact site dimensions.',
+      executionStrategy:
+        'Coordinated Northway’s lighting, carpentry, and plastering crews under a single schedule for predictable handover.',
+      beforeImages: [
+        {
+          url: '/samples/story-before.svg',
+          alt: 'Raw brick and concrete room before interior execution (sample)',
+          caption: 'Upper-level raw interior shell before fit-out (Sample)',
+        },
+      ],
+      afterImages: [
+        {
+          url: '/samples/story-after.svg',
+          alt: 'Completed warm minimalist residential interior (sample)',
+          caption: 'Completed upper residence interior with recessed lighting (Sample)',
+        },
+      ],
+      materialsUsed: materialDocs.slice(1, 5).map((m) => m._id),
+      teamInvolved: teamDocs.map((t) => t._id),
+      finalOutcome:
+        'Delivered a quiet, refined upper-level living sanctuary paired with functional commercial spaces below.',
+      clientTestimonial: {
+        quote:
+          'Sample placeholder testimonial — Replace with verified feedback from the Eghe Mix-used Project in Admin.',
+        author: 'Sample Client Placeholder',
+        designation: 'Project Client',
+      },
+      isFeatured: false,
+      isPublished: true,
+      isSampleContent: true,
+    },
+  ];
+
+  for (const story of sampleStories) {
+    const exists = await SuccessStory.findOne({ slug: story.slug }).select('_id').lean();
+    if (!exists) {
+      await SuccessStory.create(story);
+    }
   }
 
   // 10. Testimonials (Clearly marked sample placeholders until verified)
