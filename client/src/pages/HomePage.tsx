@@ -440,6 +440,7 @@ export const HomePage: React.FC = () => {
               <Link
                 key={p._id}
                 to={`/projects/${p.slug}`}
+                data-cursor="VIEW"
                 className="shrink-0 w-[82vw] sm:w-[380px] snap-start group"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-[#171717]">

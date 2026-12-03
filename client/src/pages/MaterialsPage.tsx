@@ -107,6 +107,7 @@ export const MaterialsPage: React.FC = () => {
               <Link
                 key={m._id}
                 to={`/materials/${m.slug}`}
+                data-cursor="INSPECT"
                 className="group bg-white border border-[#202020]/10 hover:border-[#A66B50] transition-colors flex flex-col"
               >
                 <div className="aspect-[4/3] bg-[#171717] overflow-hidden">

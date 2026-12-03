@@ -19,7 +19,7 @@ export const ProjectCard: React.FC<{ project: Project; aspectClass?: string }> =
   const imageUrl = resolveAssetUrl(project.coverImage?.url) || '/samples/hero-villa.jpg';
 
   return (
-    <Link to={`/projects/${project.slug}`} className="group block">
+    <Link to={`/projects/${project.slug}`} className="group block" data-cursor="VIEW">
       <div className={`relative overflow-hidden bg-[#171717] ${aspectClass}`}>
         <img
           src={imageUrl}

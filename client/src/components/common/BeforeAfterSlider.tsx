@@ -30,6 +30,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
     <div className="space-y-3">
       <div
         ref={containerRef}
+        data-cursor="DRAG"
         className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden select-none bg-[#171717] group cursor-ew-resize touch-none"
         onPointerDown={(e) => {
           setDragging(true);
