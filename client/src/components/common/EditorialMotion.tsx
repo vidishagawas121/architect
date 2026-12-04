@@ -47,11 +47,14 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
       }}
     >
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom mr-[0.26em] pb-[0.06em]">
+        <span
+          key={`${word}-${idx}`}
+          className="inline-block overflow-hidden align-bottom mr-[0.26em] pt-[0.06em] -mt-[0.06em] pb-[0.24em] -mb-[0.24em]"
+        >
           <motion.span
             className="inline-block will-change-transform"
             variants={{
-              hidden: { y: '110%', opacity: 0 },
+              hidden: { y: '120%', opacity: 0 },
               visible: {
                 y: '0%',
                 opacity: 1,
