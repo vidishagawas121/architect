@@ -20,7 +20,6 @@ import Media from '../models/Media.js';
 
 const seed = async () => {
   await connectDB();
-  const withSamples = process.argv.includes('--with-samples');
 
   const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@northwayarchitects.com';
   const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'NorthwayAdmin@2026';
@@ -398,25 +397,6 @@ const seed = async () => {
     teamDocs = await TeamMember.find().lean();
   }
 
-  // 5b. Material Categories (always seeded as foundational taxonomy)
-  let catDocs = [];
-  if ((await MaterialCategory.countDocuments()) === 0) {
-    catDocs = await MaterialCategory.insertMany([
-      { name: 'Tiles & Natural Stone', slug: 'tiles-stone', description: 'Travertine, marble, basalt, and large-format porcelain slabs.', displayOrder: 1 },
-      { name: 'Wood & Veneers', slug: 'wood-veneers', description: 'Natural teak, walnut veneers, fluted timber panels, and engineered wood.', displayOrder: 2 },
-      { name: 'Kitchen Materials', slug: 'kitchen-materials', description: 'Honed quartz countertops, matte acrylics, and BWP carcass systems.', displayOrder: 3 },
-      { name: 'Paints & Wall Finishes', slug: 'paints-finishes', description: 'Lime wash, micro-cement, and architectural matte coatings.', displayOrder: 4 },
-      { name: 'Lighting & Hardware', slug: 'lighting-hardware', description: 'Warm LED architectural profiles, brass handles, and concealed hinges.', displayOrder: 5 },
-    ]);
-  } else {
-    catDocs = await MaterialCategory.find().lean();
-  }
-
-  if (!withSamples) {
-    console.log('Core studio data seeded (no dummy/sample entries added). Pass --with-samples if demo content is needed.');
-    process.exit(0);
-  }
-
   // 6. Ecosystem: Workers, Suppliers, Manufacturers (Sample structure clearly marked)
   if ((await Worker.countDocuments()) === 0) {
     await Worker.insertMany([
@@ -558,7 +538,19 @@ const seed = async () => {
     manufacturerDocs = await Manufacturer.find().lean();
   }
 
-  // 7. Sample Materials (Material Categories already seeded above)
+  // 7. Material Categories & Sample Materials
+  let catDocs = [];
+  if ((await MaterialCategory.countDocuments()) === 0) {
+    catDocs = await MaterialCategory.insertMany([
+      { name: 'Tiles & Natural Stone', slug: 'tiles-stone', description: 'Travertine, marble, basalt, and large-format porcelain slabs.', displayOrder: 1 },
+      { name: 'Wood & Veneers', slug: 'wood-veneers', description: 'Natural teak, walnut veneers, fluted timber panels, and engineered wood.', displayOrder: 2 },
+      { name: 'Kitchen Materials', slug: 'kitchen-materials', description: 'Honed quartz countertops, matte acrylics, and BWP carcass systems.', displayOrder: 3 },
+      { name: 'Paints & Wall Finishes', slug: 'paints-finishes', description: 'Lime wash, micro-cement, and architectural matte coatings.', displayOrder: 4 },
+      { name: 'Lighting & Hardware', slug: 'lighting-hardware', description: 'Warm LED architectural profiles, brass handles, and concealed hinges.', displayOrder: 5 },
+    ]);
+  } else {
+    catDocs = await MaterialCategory.find().lean();
+  }
 
   let materialDocs = [];
   if ((await Material.countDocuments()) === 0) {
