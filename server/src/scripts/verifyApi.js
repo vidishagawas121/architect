@@ -134,6 +134,16 @@ const runTests = async () => {
     const csvText = await csvRes.text();
     assert.ok(csvText.includes('Verification Client'));
 
+    // Clean up temporary test artifacts so database stays clean
+    const { default: Project } = await import('../models/Project.js');
+    const { default: Enquiry } = await import('../models/Enquiry.js');
+    const { default: ActivityLog } = await import('../models/ActivityLog.js');
+    await Project.deleteOne({ _id: projId });
+    await Enquiry.deleteOne({ _id: enqSubmit.data._id });
+    await ActivityLog.deleteMany({
+      targetLabel: /API Verification Test Pavilion|Verification Client/,
+    });
+
     console.log('ALL END-TO-END API VERIFICATION TESTS PASSED.');
   } finally {
     server.close();

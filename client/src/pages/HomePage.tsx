@@ -208,6 +208,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. FEATURED PROJECTS (Asymmetrical Grid) */}
+      {displayProjects.length > 0 && (
       <section className="py-16 md:py-28 bg-white border-y border-[#202020]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
@@ -261,6 +262,7 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* 4. OUR EXPERTISE (Architecture, Interior Design, Construction) */}
       <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
