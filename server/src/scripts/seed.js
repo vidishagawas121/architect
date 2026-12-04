@@ -824,16 +824,16 @@ const seed = async () => {
         'Northway deployed our single-roof ecosystem: CNC modular cabinetry from our manufacturing partner, direct stone supply, licensed electrical/cove teams, and daily architect supervision.',
       beforeImages: [
         {
-          url: '/samples/story-before.svg',
-          alt: 'Unfinished bare concrete and brick shell before transformation (sample)',
+          url: '/samples/interior-living-before.jpg',
+          alt: 'Unfinished bare concrete and brick interior shell before transformation (sample)',
           caption: 'Initial site condition — raw masonry & exposed RCC framing (Sample)',
         },
       ],
       afterImages: [
         {
-          url: '/samples/story-after.svg',
+          url: '/samples/interior-living.jpg',
           alt: 'Completed warm minimalist residential interior (sample)',
-          caption: 'Final turnkey handover — timber ceiling, stone flooring & custom joinery (Sample)',
+          caption: 'Final turnkey handover — travertine flooring, fluted walnut & cove lighting (Sample)',
         },
       ],
       materialsUsed: materialDocs.map((m) => m._id),
@@ -867,7 +867,7 @@ const seed = async () => {
         'Unified architectural drawings, structural RCC supervision, natural stone cladding, and interior millwork under Northway’s integrated team.',
       beforeImages: [
         {
-          url: '/samples/story-before.svg',
+          url: '/samples/hero-villa-before.jpg',
           alt: 'Early structural stage before architectural finishing (sample)',
           caption: 'Early RCC & masonry stage during site execution (Sample)',
         },
@@ -909,7 +909,7 @@ const seed = async () => {
         'Coordinated 3D visualisation sign-off, direct stone procurement, and bespoke carpentry execution with Northway’s on-site crew.',
       beforeImages: [
         {
-          url: '/samples/story-before.svg',
+          url: '/samples/interior-living-before.jpg',
           alt: 'Unfinished interior masonry frame (sample)',
           caption: 'Pre-finishing structural frame on site (Sample)',
         },
@@ -952,8 +952,8 @@ const seed = async () => {
         'Staged civil structural execution, facade fabrication coordination, and MEP integration managed end-to-end by Northway.',
       beforeImages: [
         {
-          url: '/samples/story-before.svg',
-          alt: 'Raw concrete frame prior to facade installation (sample)',
+          url: '/samples/commercial-facade-before.jpg',
+          alt: 'Raw concrete elevation prior to terracotta louver cladding (sample)',
           caption: 'Structural RCC framework before facade louver assembly (Sample)',
         },
       ],
@@ -995,7 +995,7 @@ const seed = async () => {
         'Standardized BOQ scheduling, batch material sourcing from approved suppliers, and factory-finished modular kitchens for model residences.',
       beforeImages: [
         {
-          url: '/samples/story-before.svg',
+          url: '/samples/hero-villa-before.jpg',
           alt: 'Unfinished housing unit shell during construction (sample)',
           caption: 'Row unit structural masonry stage (Sample)',
         },
