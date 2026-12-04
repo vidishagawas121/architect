@@ -706,7 +706,7 @@ const seed = async () => {
         },
         gallery: [
           { url: '/samples/interior-living.jpg', alt: 'Warm ivory living interior (sample)', caption: 'Travertine and fluted walnut living room (sample visual)' },
-          { url: '/samples/interior-living.jpg', alt: 'Modular kitchen & dining (sample)', caption: 'Bespoke walnut & honed quartz kitchen (sample visual)' },
+          { url: '/samples/eghe-residence-after.jpg', alt: 'Turnkey suite joinery (sample)', caption: 'Bespoke floor-to-ceiling modular joinery & lighting (sample visual)' },
         ],
         summary:
           'A calm, tactile residential interior crafted with natural travertine, fluted walnut joinery, and factory-finished modular systems.',
@@ -774,12 +774,12 @@ const seed = async () => {
         completionYear: '2025',
         areaSqFt: 'Master Planned Cluster (Sample Placeholder)',
         coverImage: {
-          url: '/samples/interior-living.jpg',
-          alt: 'Uruli Kanchan Row Housing — Sample visual',
+          url: '/samples/row-housing-after.jpg',
+          alt: 'Uruli Kanchan Row Housing — Sample street elevation visual',
         },
         gallery: [
-          { url: '/samples/interior-living.jpg', alt: 'Model interior kitchen (sample)', caption: 'Turnkey model residence interior (sample visual)' },
-          { url: '/samples/hero-villa.jpg', alt: 'Cluster elevation concept (sample)', caption: 'Contemporary housing facade (sample visual)' },
+          { url: '/samples/row-housing-after.jpg', alt: 'Cluster elevation concept (sample)', caption: 'Staggered row housing elevation with stone plinths (sample visual)' },
+          { url: '/samples/courtyard-bungalow-after.jpg', alt: 'Model interior dining & courtyard (sample)', caption: 'Turnkey model residence courtyard dining (sample visual)' },
         ],
         summary:
           'Group housing cluster designed for daylight, privacy, and cost-disciplined turnkey construction.',
@@ -909,16 +909,16 @@ const seed = async () => {
         'Coordinated 3D visualisation sign-off, direct stone procurement, and bespoke carpentry execution with Northway’s on-site crew.',
       beforeImages: [
         {
-          url: '/samples/interior-living-before.jpg',
-          alt: 'Unfinished interior masonry frame (sample)',
-          caption: 'Pre-finishing structural frame on site (Sample)',
+          url: '/samples/courtyard-bungalow-before.jpg',
+          alt: 'Raw brick and RCC courtyard bungalow shell before finishing (sample)',
+          caption: 'Pre-finishing RCC column, skylight well & masonry frame on site (Sample)',
         },
       ],
       afterImages: [
         {
-          url: '/samples/interior-living.jpg',
-          alt: 'Completed warm minimalist living room with fluted walnut paneling (sample)',
-          caption: 'Finished living volume with travertine flooring & fluted walnut (Sample)',
+          url: '/samples/courtyard-bungalow-after.jpg',
+          alt: 'Completed courtyard bungalow dining & living pavilion with teak rafters (sample)',
+          caption: 'Finished open-courtyard dining pavilion with travertine, teak & fluted walnut (Sample)',
         },
       ],
       materialsUsed: materialDocs.slice(0, 4).map((m) => m._id),
@@ -995,16 +995,16 @@ const seed = async () => {
         'Standardized BOQ scheduling, batch material sourcing from approved suppliers, and factory-finished modular kitchens for model residences.',
       beforeImages: [
         {
-          url: '/samples/hero-villa-before.jpg',
-          alt: 'Unfinished housing unit shell during construction (sample)',
-          caption: 'Row unit structural masonry stage (Sample)',
+          url: '/samples/row-housing-before.jpg',
+          alt: 'Row housing structural RCC frames and bare brick infill during construction (sample)',
+          caption: 'Row housing street cluster at raw RCC & brickwork stage (Sample)',
         },
       ],
       afterImages: [
         {
-          url: '/samples/hero-villa.jpg',
-          alt: 'Completed contemporary housing facade concept (sample)',
-          caption: 'Completed contemporary residential elevation & court (Sample)',
+          url: '/samples/row-housing-after.jpg',
+          alt: 'Completed staggered row housing street elevation with recessed balconies & warm lighting (sample)',
+          caption: 'Completed contemporary row housing elevation with stone plinths & teak soffits (Sample)',
         },
       ],
       materialsUsed: materialDocs.slice(0, 3).map((m) => m._id),
@@ -1037,16 +1037,16 @@ const seed = async () => {
         'Coordinated Northway’s lighting, carpentry, and plastering crews under a single schedule for predictable handover.',
       beforeImages: [
         {
-          url: '/samples/story-before.svg',
-          alt: 'Raw brick and concrete room before interior execution (sample)',
-          caption: 'Upper-level raw interior shell before fit-out (Sample)',
+          url: '/samples/eghe-residence-before.jpg',
+          alt: 'Raw brick and concrete upper-level residential room before interior fit-out (sample)',
+          caption: 'Upper-level raw brick & RCC beam shell before fit-out (Sample)',
         },
       ],
       afterImages: [
         {
-          url: '/samples/story-after.svg',
-          alt: 'Completed warm minimalist residential interior (sample)',
-          caption: 'Completed upper residence interior with recessed lighting (Sample)',
+          url: '/samples/eghe-residence-after.jpg',
+          alt: 'Completed compact upper-level bedroom sanctuary with modular wardrobe & LED cove (sample)',
+          caption: 'Completed upper residence suite with floor-to-ceiling wardrobe & cove lighting (Sample)',
         },
       ],
       materialsUsed: materialDocs.slice(1, 5).map((m) => m._id),
