@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import dns from 'dns';
 import fs from 'fs';
 import path from 'path';
 import net from 'net';
@@ -67,12 +68,15 @@ const tryStartLocalMongod = async () => {
 };
 
 export const connectDB = async () => {
+  dns.setServers(['1.1.1.1', '8.8.8.8']);
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/northway_architects';
   const isLocalDefault =
     uri.includes('127.0.0.1:27017') || uri.includes('localhost:27017');
 
   try {
-    const conn = await mongoose.connect(uri, { serverSelectionTimeoutMS: 3000 });
+    const conn = await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: isLocalDefault ? 3000 : 10000,
+    });
     console.log(`MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
     return conn;
   } catch (err) {
