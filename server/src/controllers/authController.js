@@ -4,8 +4,30 @@ import { asyncHandler, AppError } from '../middleware/errorHandler.js';
 import { logActivity } from '../services/activityLogService.js';
 import { ROLE_PERMISSIONS } from '../middleware/auth.js';
 
+const getJwtSecret = () => {
+  const secret = (process.env.JWT_SECRET || '').trim();
+  if (!secret) {
+    throw new AppError('Server configuration error: JWT_SECRET is not configured.', 500);
+  }
+  return secret;
+};
+
+const getCookieOptions = () => {
+  const sameSite = (process.env.COOKIE_SAME_SITE || 'lax').toLowerCase();
+  const isSecure =
+    process.env.COOKIE_SECURE !== undefined
+      ? process.env.COOKIE_SECURE === 'true'
+      : process.env.NODE_ENV === 'production';
+
+  return {
+    httpOnly: true,
+    sameSite,
+    secure: sameSite === 'none' ? true : isSecure,
+  };
+};
+
 const signToken = (user) =>
-  jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
+  jwt.sign({ id: user._id, role: user.role }, getJwtSecret(), {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
   });
 
@@ -26,10 +48,8 @@ export const login = asyncHandler(async (req, res) => {
   const token = signToken(user);
 
   res.cookie('northway_token', token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
+    ...getCookieOptions(),
+    maxAge: Number(process.env.COOKIE_MAX_AGE_MS || 7 * 24 * 60 * 60 * 1000),
   });
 
   await logActivity({
@@ -56,7 +76,7 @@ export const login = asyncHandler(async (req, res) => {
 });
 
 export const logout = asyncHandler(async (req, res) => {
-  res.clearCookie('northway_token');
+  res.clearCookie('northway_token', getCookieOptions());
   if (req.user) {
     await logActivity({
       req,

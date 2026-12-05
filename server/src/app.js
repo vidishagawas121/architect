@@ -3,10 +3,12 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
-import path from 'path';
 
+import { connectDB, isDatabaseConnected } from './config/db.js';
+import { configureCloudinary } from './config/cloudinary.js';
+import { resolveUploadDir } from './middleware/upload.js';
 import { sanitizeRequest } from './middleware/sanitize.js';
-import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { AppError, errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { authRouter, userRouter } from './routes/authRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
 import enquiryRoutes from './routes/enquiryRoutes.js';
@@ -33,23 +35,56 @@ import { getSitemapXml, getRobotsTxt } from './controllers/cmsController.js';
 
 const app = express();
 
+// Trust reverse proxy headers (Vercel, Nginx on VPS, Cloudflare) so rate-limit & protocol work cleanly
+app.set('trust proxy', Number(process.env.TRUST_PROXY || 1));
+
+// Initialize Cloudinary safely on cold start in serverless environments
+configureCloudinary();
+
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((o) => o.trim());
+const buildAllowedOrigins = () => {
+  const configured = [
+    process.env.CLIENT_URL,
+    process.env.PUBLIC_SITE_URL,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : '',
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : '',
+  ]
+    .filter(Boolean)
+    .flatMap((entry) => entry.split(','))
+    .map((o) => o.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+
+  if (configured.length === 0 && process.env.NODE_ENV !== 'production') {
+    return ['http://localhost:5173'];
+  }
+  return Array.from(new Set(configured));
+};
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin) return callback(null, true);
+      const cleanOrigin = origin.replace(/\/$/, '');
+      const allowedOrigins = buildAllowedOrigins();
+
+      if (allowedOrigins.includes('*') || allowedOrigins.includes(cleanOrigin)) {
         return callback(null, true);
       }
-      return callback(new Error('CORS policy rejected origin'));
+      if (
+        process.env.ALLOW_VERCEL_PREVIEWS === 'true' &&
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(cleanOrigin)
+      ) {
+        return callback(null, true);
+      }
+      return callback(new AppError(`CORS policy rejected origin: ${origin}`, 403));
     },
     credentials: true,
   })
@@ -58,22 +93,48 @@ app.use(
 app.use(
   '/api',
   rateLimit({
-    windowMs: 15 * 60 * 1000,
-    max: 500,
+    windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS || 15 * 60 * 1000),
+    max: Number(process.env.RATE_LIMIT_MAX || 500),
     standardHeaders: true,
     legacyHeaders: false,
   })
 );
 
-app.use(express.json({ limit: '5mb' }));
-app.use(express.urlencoded({ extended: true, limit: '5mb' }));
+app.use(express.json({ limit: process.env.REQUEST_BODY_LIMIT || '5mb' }));
+app.use(express.urlencoded({ extended: true, limit: process.env.REQUEST_BODY_LIMIT || '5mb' }));
 app.use(cookieParser());
 app.use(sanitizeRequest);
 
-app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
+app.use('/uploads', express.static(resolveUploadDir()));
+
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    service: 'Northway Architects API',
+    health: '/api/health',
+  });
+});
 
 app.get('/api/health', (_req, res) => {
-  res.json({ success: true, status: 'ok', timestamp: new Date().toISOString() });
+  res.json({
+    success: true,
+    status: 'ok',
+    dbConnected: isDatabaseConnected(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Lazily ensure MongoDB is connected on serverless / cold-start requests
+app.use(async (req, _res, next) => {
+  if (req.path === '/' || req.path === '/api/health') {
+    return next();
+  }
+  try {
+    await connectDB();
+    return next();
+  } catch (err) {
+    return next(err);
+  }
 });
 
 // SEO endpoints

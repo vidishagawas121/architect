@@ -67,32 +67,85 @@ const tryStartLocalMongod = async () => {
   return true;
 };
 
+const cached = globalThis.__northwayMongoCache || {
+  conn: null,
+  promise: null,
+};
+globalThis.__northwayMongoCache = cached;
+
+const configureDnsIfNeeded = (uri) => {
+  const rawDns = (process.env.DNS_SERVERS || '').trim();
+  const servers = rawDns
+    ? rawDns
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : uri.startsWith('mongodb+srv://') && !process.env.VERCEL
+    ? ['1.1.1.1', '8.8.8.8']
+    : [];
+
+  if (servers.length > 0) {
+    try {
+      dns.setServers(servers);
+    } catch (err) {
+      console.warn(`Skipped custom DNS configuration: ${err.message}`);
+    }
+  }
+};
+
+export const isDatabaseConnected = () => mongoose.connection.readyState === 1;
+
 export const connectDB = async () => {
-  dns.setServers(['1.1.1.1', '8.8.8.8']);
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/northway_architects';
+  if (mongoose.connection.readyState === 1 && cached.conn) {
+    return cached.conn;
+  }
+
+  const uri = (process.env.MONGODB_URI || '').trim() || 'mongodb://127.0.0.1:27017/northway_architects';
+  if ((process.env.NODE_ENV === 'production' || process.env.VERCEL) && !process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI environment variable is required in production.');
+  }
+
+  if (cached.promise) {
+    return cached.promise;
+  }
+
+  configureDnsIfNeeded(uri);
   const isLocalDefault =
     uri.includes('127.0.0.1:27017') || uri.includes('localhost:27017');
 
-  try {
-    const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: isLocalDefault ? 3000 : 10000,
-    });
-    console.log(`MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
-    return conn;
-  } catch (err) {
-    const isRefused =
-      err?.message?.includes('ECONNREFUSED') || err?.name === 'MongoServerSelectionError';
+  cached.promise = (async () => {
+    try {
+      const conn = await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: isLocalDefault ? 3000 : 10000,
+        maxPoolSize: Number(process.env.MONGODB_MAX_POOL_SIZE || 10),
+      });
+      cached.conn = conn;
+      console.log(`MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
+      return conn;
+    } catch (err) {
+      const isRefused =
+        err?.message?.includes('ECONNREFUSED') || err?.name === 'MongoServerSelectionError';
 
-    if (isRefused && isLocalDefault && process.env.NODE_ENV !== 'production') {
-      const started = await tryStartLocalMongod();
-      if (started) {
-        const conn = await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
-        console.log(`MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
-        return conn;
+      if (
+        isRefused &&
+        isLocalDefault &&
+        process.env.NODE_ENV !== 'production' &&
+        !process.env.VERCEL
+      ) {
+        const started = await tryStartLocalMongod();
+        if (started) {
+          const conn = await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+          cached.conn = conn;
+          console.log(`MongoDB Connected: ${conn.connection.host}/${conn.connection.name}`);
+          return conn;
+        }
       }
-    }
 
-    console.error(`MongoDB Connection Error: ${err.message}`);
-    throw err;
-  }
+      cached.promise = null;
+      console.error(`MongoDB Connection Error: ${err.message}`);
+      throw err;
+    }
+  })();
+
+  return cached.promise;
 };

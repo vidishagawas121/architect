@@ -1,12 +1,34 @@
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import os from 'os';
 import { AppError } from './errorHandler.js';
 
-const uploadDir = path.resolve(process.cwd(), 'uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
+export const resolveUploadDir = () => {
+  if (process.env.UPLOAD_DIR) {
+    return path.resolve(process.env.UPLOAD_DIR);
+  }
+  if (process.env.VERCEL || process.env.VERCEL_ENV) {
+    return path.join(os.tmpdir(), 'northway-uploads');
+  }
+  return path.resolve(process.cwd(), 'uploads');
+};
+
+export const ensureUploadDir = () => {
+  const dir = resolveUploadDir();
+  try {
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    return dir;
+  } catch {
+    const fallbackDir = path.join(os.tmpdir(), 'northway-uploads');
+    if (!fs.existsSync(fallbackDir)) {
+      fs.mkdirSync(fallbackDir, { recursive: true });
+    }
+    return fallbackDir;
+  }
+};
 
 const allowedMimeTypes = new Set([
   'image/jpeg',
@@ -22,7 +44,12 @@ const allowedMimeTypes = new Set([
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
-    cb(null, uploadDir);
+    try {
+      const dir = ensureUploadDir();
+      cb(null, dir);
+    } catch (err) {
+      cb(err, '');
+    }
   },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();

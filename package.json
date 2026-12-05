@@ -1,0 +1,15 @@
+{
+  "name": "northway-architects-platform",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Northway Architects & Interiors full-stack monorepo",
+  "scripts": {
+    "install:client": "npm install --prefix client",
+    "install:server": "npm install --prefix server",
+    "install:all": "npm install --prefix client && npm install --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "seed": "npm run seed --prefix server"
+  }
+}

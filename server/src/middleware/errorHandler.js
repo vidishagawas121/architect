@@ -37,12 +37,12 @@ export const errorHandler = (err, _req, res, _next) => {
     message = `File upload error: ${err.message}`;
   }
 
-  if (process.env.NODE_ENV !== 'production' && statusCode >= 500) {
-    console.error(err);
+  if (statusCode >= 500) {
+    console.error('[API 500 Error]', err);
   }
 
   res.status(statusCode).json({
     success: false,
-    message,
+    message: process.env.NODE_ENV === 'production' && statusCode >= 500 ? 'Internal Server Error' : message,
   });
 };

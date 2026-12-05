@@ -78,7 +78,12 @@ export const protect = async (req, res, next) => {
       return res.status(401).json({ success: false, message: 'Authentication required' });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const secret = (process.env.JWT_SECRET || '').trim();
+    if (!secret) {
+      return res.status(500).json({ success: false, message: 'Server authentication is not configured' });
+    }
+
+    const decoded = jwt.verify(token, secret);
     const user = await User.findById(decoded.id);
 
     if (!user || !user.isActive) {
@@ -100,8 +105,9 @@ export const optionalAuth = async (req, _res, next) => {
     } else if (req.cookies && req.cookies.northway_token) {
       token = req.cookies.northway_token;
     }
-    if (token) {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const secret = (process.env.JWT_SECRET || '').trim();
+    if (token && secret) {
+      const decoded = jwt.verify(token, secret);
       const user = await User.findById(decoded.id);
       if (user && user.isActive) req.user = user;
     }

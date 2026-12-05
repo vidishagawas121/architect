@@ -65,8 +65,19 @@ export const upsertPageBySlug = asyncHandler(async (req, res) => {
   res.json({ success: true, data: page });
 });
 
-export const getSitemapXml = asyncHandler(async (_req, res) => {
-  const baseUrl = (process.env.PUBLIC_SITE_URL || 'http://localhost:5173').replace(/\/$/, '');
+const getPublicBaseUrl = (req) => {
+  const configured = (process.env.PUBLIC_SITE_URL || '').trim();
+  if (configured) return configured.replace(/\/$/, '');
+  const host = req?.get?.('host');
+  if (host) {
+    const proto = req.get('x-forwarded-proto') || req.protocol || 'https';
+    return `${proto}://${host}`.replace(/\/$/, '');
+  }
+  return 'http://localhost:5173';
+};
+
+export const getSitemapXml = asyncHandler(async (req, res) => {
+  const baseUrl = getPublicBaseUrl(req);
   const [projects, services, stories, materials] = await Promise.all([
     Project.find({ isPublished: true, isDeleted: { $ne: true } }).select('slug updatedAt').lean(),
     Service.find({ isPublished: true }).select('slug category updatedAt').lean(),
@@ -125,8 +136,8 @@ ${urls
   res.send(xml);
 });
 
-export const getRobotsTxt = (_req, res) => {
-  const baseUrl = (process.env.PUBLIC_SITE_URL || 'http://localhost:5173').replace(/\/$/, '');
+export const getRobotsTxt = (req, res) => {
+  const baseUrl = getPublicBaseUrl(req);
   res.setHeader('Content-Type', 'text/plain');
   res.send(`User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${baseUrl}/sitemap.xml\n`);
 };

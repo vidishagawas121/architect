@@ -1,10 +1,12 @@
 import fs from 'fs';
-import { cloudinary, isCloudinaryConfigured } from '../config/cloudinary.js';
+import path from 'path';
+import { configureCloudinary, cloudinary } from '../config/cloudinary.js';
+import { resolveUploadDir } from '../middleware/upload.js';
 
 export const uploadAsset = async (file, folder = 'northway') => {
   if (!file) throw new Error('No file provided');
 
-  if (isCloudinaryConfigured()) {
+  if (configureCloudinary()) {
     const isVideo = file.mimetype.startsWith('video/');
     const isPdfOrDoc =
       file.mimetype === 'application/pdf' || file.mimetype.includes('word');
@@ -54,7 +56,7 @@ export const uploadAsset = async (file, folder = 'northway') => {
 
 export const deleteAsset = async (mediaDoc) => {
   if (!mediaDoc) return;
-  if (mediaDoc.storageProvider === 'cloudinary' && mediaDoc.publicId && isCloudinaryConfigured()) {
+  if (mediaDoc.storageProvider === 'cloudinary' && mediaDoc.publicId && configureCloudinary()) {
     const resourceType =
       mediaDoc.resourceType === 'video'
         ? 'video'
@@ -63,7 +65,7 @@ export const deleteAsset = async (mediaDoc) => {
         : 'image';
     await cloudinary.uploader.destroy(mediaDoc.publicId, { resource_type: resourceType });
   } else if (mediaDoc.storageProvider === 'local' && mediaDoc.publicId) {
-    const filePath = `${process.cwd()}/uploads/${mediaDoc.publicId}`;
+    const filePath = path.join(resolveUploadDir(), mediaDoc.publicId);
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }
