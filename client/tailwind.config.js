@@ -4,12 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: '#F5F3EE',
-        charcoal: '#171717',
-        ink: '#202020',
-        stone: '#77736C',
-        terracotta: '#A66B50',
-        sand: '#E8E3D9',
+        ivory: '#F3F7FC',
+        charcoal: '#091526',
+        ink: '#0F223D',
+        stone: '#526580',
+        terracotta: '#2563EB',
+        sand: '#E6EEF8',
+        cobalt: '#2563EB',
+        navy: '#091526',
       },
       fontFamily: {
         display: ['Manrope', 'sans-serif'],

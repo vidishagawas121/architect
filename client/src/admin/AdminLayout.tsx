@@ -68,7 +68,7 @@ export const AdminLayout: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F3EE] text-sm text-[#77736C]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F3F7FC] text-sm text-[#526580]">
         Verifying session...
       </div>
     );
@@ -84,20 +84,20 @@ export const AdminLayout: React.FC = () => {
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#171717] text-[#F5F3EE]">
+    <div className="flex flex-col h-full bg-[#091526] text-[#F3F7FC]">
       <div className="p-6 border-b border-white/10 flex items-center justify-between">
         <div>
           <p className="font-display text-base tracking-[0.22em] uppercase font-semibold">
             NORTHWAY
           </p>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#A66B50] mt-0.5">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#60A5FA] mt-0.5">
             Studio Management
           </p>
         </div>
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden text-[#F5F3EE]/70"
+          className="lg:hidden text-[#F3F7FC]/70"
         >
           <X className="w-5 h-5" />
         </button>
@@ -109,7 +109,7 @@ export const AdminLayout: React.FC = () => {
           if (!visibleItems.length) return null;
           return (
             <div key={group.title}>
-              <p className="px-3 text-[10px] uppercase tracking-[0.2em] text-[#F5F3EE]/40 mb-2">
+              <p className="px-3 text-[10px] uppercase tracking-[0.2em] text-[#F3F7FC]/40 mb-2">
                 {group.title}
               </p>
               <div className="space-y-1">
@@ -124,8 +124,8 @@ export const AdminLayout: React.FC = () => {
                       className={({ isActive }) =>
                         `flex items-center gap-3 px-3 py-2.5 text-xs tracking-wide transition-colors ${
                           isActive
-                            ? 'bg-[#A66B50] text-white font-medium'
-                            : 'text-[#F5F3EE]/75 hover:bg-white/5 hover:text-white'
+                            ? 'bg-[#2563EB] text-white font-medium'
+                            : 'text-[#F3F7FC]/75 hover:bg-white/5 hover:text-white'
                         }`
                       }
                     >
@@ -143,7 +143,7 @@ export const AdminLayout: React.FC = () => {
       <div className="p-4 border-t border-white/10 space-y-3">
         <div className="px-2">
           <p className="text-xs font-medium truncate">{user.name}</p>
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#A66B50]">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[#60A5FA]">
             {user.role.replace(/_/g, ' ')}
           </p>
         </div>
@@ -168,7 +168,7 @@ export const AdminLayout: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#F5F3EE] text-[#202020] flex">
+    <div className="min-h-screen bg-[#F3F7FC] text-[#0F223D] flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -183,7 +183,7 @@ export const AdminLayout: React.FC = () => {
       )}
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="lg:hidden sticky top-0 z-30 bg-[#171717] text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
+        <header className="lg:hidden sticky top-0 z-30 bg-[#091526] text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
@@ -193,7 +193,7 @@ export const AdminLayout: React.FC = () => {
             <Menu className="w-6 h-6" />
           </button>
           <span className="font-display text-sm tracking-[0.2em] uppercase">Northway Admin</span>
-          <Link to="/" target="_blank" className="text-[10px] uppercase tracking-[0.16em] text-[#A66B50]">
+          <Link to="/" target="_blank" className="text-[10px] uppercase tracking-[0.16em] text-[#2563EB]">
             Site
           </Link>
         </header>

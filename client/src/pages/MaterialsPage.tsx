@@ -42,20 +42,20 @@ export const MaterialsPage: React.FC = () => {
       />
 
       <section className="py-12 md:py-20 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#A66B50]">Material Library</p>
+        <p className="text-xs uppercase tracking-[0.25em] text-[#2563EB]">Material Library</p>
         <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-medium mt-3 md:mt-4 max-w-4xl">
           Curated Surfaces, Stone, Timber & Finishes
         </h1>
 
-        <div className="mt-8 md:mt-10 pb-6 md:pb-8 border-b border-[#202020]/10 flex flex-col lg:flex-row gap-4 justify-between">
+        <div className="mt-8 md:mt-10 pb-6 md:pb-8 border-b border-[#0F223D]/10 flex flex-col lg:flex-row gap-4 justify-between">
           <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-5 px-5 sm:mx-0 sm:px-0 pb-1">
             <button
               type="button"
               onClick={() => setActiveCategory('all')}
               className={`shrink-0 px-4 py-2.5 text-xs uppercase tracking-[0.16em] border ${
                 activeCategory === 'all'
-                  ? 'bg-[#171717] text-white border-[#171717]'
-                  : 'bg-white border-[#202020]/15'
+                  ? 'bg-[#091526] text-white border-[#091526]'
+                  : 'bg-white border-[#0F223D]/15'
               }`}
             >
               All Materials
@@ -67,8 +67,8 @@ export const MaterialsPage: React.FC = () => {
                 onClick={() => setActiveCategory(cat.slug)}
                 className={`shrink-0 px-4 py-2.5 text-xs uppercase tracking-[0.16em] border ${
                   activeCategory === cat.slug
-                    ? 'bg-[#171717] text-white border-[#171717]'
-                    : 'bg-white border-[#202020]/15'
+                    ? 'bg-[#091526] text-white border-[#091526]'
+                    : 'bg-white border-[#0F223D]/15'
                 }`}
               >
                 {cat.name}
@@ -81,7 +81,7 @@ export const MaterialsPage: React.FC = () => {
               e.preventDefault();
               loadMaterials();
             }}
-            className="flex border border-[#202020]/15 bg-white w-full sm:w-auto sm:self-start"
+            className="flex border border-[#0F223D]/15 bg-white w-full sm:w-auto sm:self-start"
           >
             <input
               value={search}
@@ -89,16 +89,16 @@ export const MaterialsPage: React.FC = () => {
               placeholder="Search material, brand, finish..."
               className="px-3 py-2.5 text-xs focus:outline-none flex-1 sm:w-56"
             />
-            <button type="submit" className="px-3 text-[#77736C] hover:text-[#202020]">
+            <button type="submit" className="px-3 text-[#526580] hover:text-[#0F223D]">
               <Search className="w-4 h-4" />
             </button>
           </form>
         </div>
 
         {loading ? (
-          <div className="py-24 text-center text-sm text-[#77736C]">Loading materials...</div>
+          <div className="py-24 text-center text-sm text-[#526580]">Loading materials...</div>
         ) : materials.length === 0 ? (
-          <div className="py-24 text-center text-sm text-[#77736C]">
+          <div className="py-24 text-center text-sm text-[#526580]">
             No materials found for the selected filter.
           </div>
         ) : (
@@ -108,9 +108,9 @@ export const MaterialsPage: React.FC = () => {
                 key={m._id}
                 to={`/materials/${m.slug}`}
                 data-cursor="INSPECT"
-                className="group bg-white border border-[#202020]/10 hover:border-[#A66B50] transition-colors flex flex-col"
+                className="group bg-white border border-[#0F223D]/10 hover:border-[#2563EB] transition-colors flex flex-col"
               >
-                <div className="aspect-[4/3] bg-[#171717] overflow-hidden">
+                <div className="aspect-[4/3] bg-[#091526] overflow-hidden">
                   <img
                     src={resolveAssetUrl(m.images?.[0]?.url) || '/samples/interior-living.jpg'}
                     alt={m.name}
@@ -119,18 +119,18 @@ export const MaterialsPage: React.FC = () => {
                 </div>
                 <div className="p-6 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#A66B50]">
+                    <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#2563EB]">
                       <span>{typeof m.category === 'object' ? m.category.name : 'Material'}</span>
-                      <span className="text-[#77736C]">{m.availabilityStatus.replace(/_/g, ' ')}</span>
+                      <span className="text-[#526580]">{m.availabilityStatus.replace(/_/g, ' ')}</span>
                     </div>
-                    <h2 className="font-display text-xl font-medium mt-2 group-hover:text-[#A66B50]">
+                    <h2 className="font-display text-xl font-medium mt-2 group-hover:text-[#2563EB]">
                       {m.name}
                     </h2>
-                    <p className="text-xs text-[#77736C] mt-1">
+                    <p className="text-xs text-[#526580] mt-1">
                       {m.brand} {m.finish ? `· ${m.finish}` : ''} {m.colour ? `· ${m.colour}` : ''}
                     </p>
                   </div>
-                  <span className="pt-4 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#202020]">
+                  <span className="pt-4 inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#0F223D]">
                     View Specifications <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -164,7 +164,7 @@ export const MaterialDetailPage: React.FC = () => {
   if (loading) {
     return (
       <PublicLayout>
-        <div className="py-36 text-center text-sm text-[#77736C]">Loading material...</div>
+        <div className="py-36 text-center text-sm text-[#526580]">Loading material...</div>
       </PublicLayout>
     );
   }
@@ -173,7 +173,7 @@ export const MaterialDetailPage: React.FC = () => {
       <PublicLayout>
         <div className="py-36 text-center space-y-4">
           <h1 className="font-display text-3xl">Material not found</h1>
-          <Link to="/materials" className="text-xs uppercase tracking-[0.2em] text-[#A66B50] underline">
+          <Link to="/materials" className="text-xs uppercase tracking-[0.2em] text-[#2563EB] underline">
             Back to Material Library
           </Link>
         </div>
@@ -188,13 +188,13 @@ export const MaterialDetailPage: React.FC = () => {
       <section className="py-14 max-w-[1440px] mx-auto px-6 md:px-12 space-y-14">
         <Link
           to="/materials"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#77736C] hover:text-[#202020]"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#526580] hover:text-[#0F223D]"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Material Library
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-6 aspect-[4/3] bg-[#171717] overflow-hidden">
+          <div className="lg:col-span-6 aspect-[4/3] bg-[#091526] overflow-hidden">
             <img
               src={resolveAssetUrl(material.images?.[0]?.url) || '/samples/interior-living.jpg'}
               alt={material.name}
@@ -203,41 +203,41 @@ export const MaterialDetailPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#A66B50]">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">
               {typeof material.category === 'object' ? material.category.name : 'Material'}
             </p>
             <h1 className="font-display text-3xl md:text-5xl font-medium">{material.name}</h1>
-            <p className="text-base text-[#77736C] leading-relaxed">{material.description}</p>
+            <p className="text-base text-[#526580] leading-relaxed">{material.description}</p>
 
-            <div className="bg-white border border-[#202020]/10 p-6 space-y-3 text-sm">
-              <div className="flex justify-between border-b border-[#202020]/10 pb-2">
-                <span className="text-[#77736C]">Brand</span>
+            <div className="bg-white border border-[#0F223D]/10 p-6 space-y-3 text-sm">
+              <div className="flex justify-between border-b border-[#0F223D]/10 pb-2">
+                <span className="text-[#526580]">Brand</span>
                 <span className="font-medium">{material.brand || '—'}</span>
               </div>
-              <div className="flex justify-between border-b border-[#202020]/10 pb-2">
-                <span className="text-[#77736C]">Finish</span>
+              <div className="flex justify-between border-b border-[#0F223D]/10 pb-2">
+                <span className="text-[#526580]">Finish</span>
                 <span className="font-medium">{material.finish || '—'}</span>
               </div>
-              <div className="flex justify-between border-b border-[#202020]/10 pb-2">
-                <span className="text-[#77736C]">Colour</span>
+              <div className="flex justify-between border-b border-[#0F223D]/10 pb-2">
+                <span className="text-[#526580]">Colour</span>
                 <span className="font-medium">{material.colour || '—'}</span>
               </div>
               {material.specifications &&
                 Object.entries(material.specifications).map(([k, v]) => (
-                  <div key={k} className="flex justify-between border-b border-[#202020]/10 pb-2">
-                    <span className="text-[#77736C]">{k}</span>
+                  <div key={k} className="flex justify-between border-b border-[#0F223D]/10 pb-2">
+                    <span className="text-[#526580]">{k}</span>
                     <span className="font-medium">{v}</span>
                   </div>
                 ))}
               {material.supplier && (
-                <div className="flex justify-between border-b border-[#202020]/10 pb-2">
-                  <span className="text-[#77736C]">Approved Supplier</span>
+                <div className="flex justify-between border-b border-[#0F223D]/10 pb-2">
+                  <span className="text-[#526580]">Approved Supplier</span>
                   <span className="font-medium">{material.supplier.name}</span>
                 </div>
               )}
               {material.manufacturer && (
                 <div className="flex justify-between">
-                  <span className="text-[#77736C]">Manufacturer</span>
+                  <span className="text-[#526580]">Manufacturer</span>
                   <span className="font-medium">{material.manufacturer.name}</span>
                 </div>
               )}
@@ -247,7 +247,7 @@ export const MaterialDetailPage: React.FC = () => {
               to={`/contact?service=${encodeURIComponent('Material Enquiry')}&material=${encodeURIComponent(
                 material.name
               )}`}
-              className="inline-flex items-center gap-2 bg-[#171717] text-white px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-[#A66B50] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#091526] text-white px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-[#2563EB] transition-colors"
             >
               Enquire About This Material <ArrowRight className="w-4 h-4" />
             </Link>
@@ -255,7 +255,7 @@ export const MaterialDetailPage: React.FC = () => {
         </div>
 
         {material.associatedProjects && material.associatedProjects.length > 0 && (
-          <div className="pt-12 border-t border-[#202020]/10">
+          <div className="pt-12 border-t border-[#0F223D]/10">
             <h2 className="font-display text-2xl font-medium mb-8">Used In Projects</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {material.associatedProjects.map((p) => (
@@ -266,16 +266,16 @@ export const MaterialDetailPage: React.FC = () => {
         )}
 
         {related.length > 0 && (
-          <div className="pt-12 border-t border-[#202020]/10">
+          <div className="pt-12 border-t border-[#0F223D]/10">
             <h2 className="font-display text-2xl font-medium mb-8">Related Materials</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {related.map((rm) => (
                 <Link
                   key={rm._id}
                   to={`/materials/${rm.slug}`}
-                  className="bg-white border border-[#202020]/10 p-4 hover:border-[#A66B50]"
+                  className="bg-white border border-[#0F223D]/10 p-4 hover:border-[#2563EB]"
                 >
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#A66B50]">{rm.brand}</p>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#2563EB]">{rm.brand}</p>
                   <p className="font-display font-medium mt-1">{rm.name}</p>
                 </Link>
               ))}

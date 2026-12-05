@@ -12,7 +12,7 @@ interface PublicLayoutProps {
 
 export const PublicLayout: React.FC<PublicLayoutProps> = ({ children, transparentHero = false }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F3EE] text-[#202020] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#F3F7FC] text-[#0F223D] overflow-x-hidden">
       <ArchitecturalCursor />
       <ArchitecturalScrollRuler />
       <Navbar transparentHero={transparentHero} />

@@ -39,20 +39,20 @@ export const EcosystemPage: React.FC = () => {
         description="Explore Northway's integrated network of architects, interior designers, skilled workers, material suppliers, and manufacturers."
       />
 
-      <section className="py-20 bg-[#171717] text-[#F5F3EE]">
+      <section className="py-20 bg-[#091526] text-[#F3F7FC]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 space-y-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-[#A66B50]">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#60A5FA]">
             Northway Integrated Network
           </p>
           <h1 className="font-display text-4xl md:text-6xl font-medium max-w-4xl leading-[1.08]">
             Everything you need to create a space. All under one roof.
           </h1>
-          <p className="text-base text-[#F5F3EE]/75 max-w-2xl leading-relaxed">
+          <p className="text-base text-[#F3F7FC]/75 max-w-2xl leading-relaxed">
             From conceptual architecture to factory-finished modular fabrication and skilled on-site
             craftsmanship, Northway coordinates every specialist under single-point accountability.
           </p>
-          <div className="inline-flex items-center gap-2 text-xs text-[#F5F3EE]/60 bg-white/5 border border-white/10 px-4 py-2.5">
-            <ShieldCheck className="w-4 h-4 text-[#A66B50]" />
+          <div className="inline-flex items-center gap-2 text-xs text-[#F3F7FC]/60 bg-white/5 border border-white/10 px-4 py-2.5">
+            <ShieldCheck className="w-4 h-4 text-[#60A5FA]" />
             <span>
               All ecosystem coordination is routed through Northway Studio to protect partner privacy
               and guarantee quality control.
@@ -62,7 +62,7 @@ export const EcosystemPage: React.FC = () => {
       </section>
 
       <section className="py-12 md:py-16 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-6 md:pb-10 border-b border-[#202020]/10 -mx-5 px-5 sm:mx-0 sm:px-0">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-6 md:pb-10 border-b border-[#0F223D]/10 -mx-5 px-5 sm:mx-0 sm:px-0">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -70,8 +70,8 @@ export const EcosystemPage: React.FC = () => {
               onClick={() => setSearchParams(tab.key === 'all' ? {} : { tab: tab.key })}
               className={`shrink-0 px-4 py-2.5 text-xs uppercase tracking-[0.16em] border transition-colors ${
                 activeTab === tab.key
-                  ? 'bg-[#171717] text-white border-[#171717]'
-                  : 'bg-white border-[#202020]/15 hover:border-[#202020]'
+                  ? 'bg-[#091526] text-white border-[#091526]'
+                  : 'bg-white border-[#0F223D]/15 hover:border-[#0F223D]'
               }`}
             >
               {tab.label}
@@ -80,7 +80,7 @@ export const EcosystemPage: React.FC = () => {
         </div>
 
         {loading ? (
-          <div className="py-20 text-center text-sm text-[#77736C]">Loading ecosystem directory...</div>
+          <div className="py-20 text-center text-sm text-[#526580]">Loading ecosystem directory...</div>
         ) : (
           <div className="mt-12 space-y-20">
             {/* 1. Architects & Designers */}
@@ -89,7 +89,7 @@ export const EcosystemPage: React.FC = () => {
                 <h2 className="font-display text-3xl font-medium mb-8">Architects & Designers</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {data.team.map((member) => (
-                    <div key={member._id} className="bg-white border border-[#202020]/10 p-8 space-y-4">
+                    <div key={member._id} className="bg-white border border-[#0F223D]/10 p-8 space-y-4">
                       {member.photo && (
                         <img
                           src={resolveAssetUrl(member.photo)}
@@ -98,14 +98,14 @@ export const EcosystemPage: React.FC = () => {
                         />
                       )}
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-[#A66B50]">
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-[#2563EB]">
                           {member.designation}
                         </p>
                         <h3 className="font-display text-2xl font-medium mt-1">{member.name}</h3>
-                        <p className="text-xs text-[#77736C] mt-1">{member.specialisation}</p>
+                        <p className="text-xs text-[#526580] mt-1">{member.specialisation}</p>
                       </div>
                       {member.bio && (
-                        <p className="text-sm text-[#77736C] leading-relaxed">{member.bio}</p>
+                        <p className="text-sm text-[#526580] leading-relaxed">{member.bio}</p>
                       )}
                     </div>
                   ))}
@@ -121,19 +121,19 @@ export const EcosystemPage: React.FC = () => {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {data.workers.map((w) => (
-                    <div key={w._id} className="bg-white border border-[#202020]/10 p-6 space-y-3">
+                    <div key={w._id} className="bg-white border border-[#0F223D]/10 p-6 space-y-3">
                       <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.18em]">
-                        <span className="text-[#A66B50]">{w.category.replace(/_/g, ' ')}</span>
-                        <span className="bg-[#F5F3EE] px-2 py-0.5 text-[#77736C]">
+                        <span className="text-[#2563EB]">{w.category.replace(/_/g, ' ')}</span>
+                        <span className="bg-[#F3F7FC] px-2 py-0.5 text-[#526580]">
                           {w.relationshipType.replace('_', ' ')}
                         </span>
                       </div>
                       <h3 className="font-display text-xl font-medium">{w.name}</h3>
-                      <p className="text-xs text-[#77736C]">{w.specialisation}</p>
+                      <p className="text-xs text-[#526580]">{w.specialisation}</p>
                       {w.skills?.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 pt-2">
                           {w.skills.map((skill, idx) => (
-                            <span key={idx} className="text-[11px] bg-[#F5F3EE] px-2.5 py-1">
+                            <span key={idx} className="text-[11px] bg-[#F3F7FC] px-2.5 py-1">
                               {skill}
                             </span>
                           ))}
@@ -151,19 +151,19 @@ export const EcosystemPage: React.FC = () => {
                 <h2 className="font-display text-3xl font-medium mb-8">Material Providers</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {data.suppliers.map((s) => (
-                    <div key={s._id} className="bg-white border border-[#202020]/10 p-8 space-y-4">
+                    <div key={s._id} className="bg-white border border-[#0F223D]/10 p-8 space-y-4">
                       <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em]">
-                        <span className="text-[#A66B50]">{s.category}</span>
-                        <span className="text-[#77736C]">{s.location}</span>
+                        <span className="text-[#2563EB]">{s.category}</span>
+                        <span className="text-[#526580]">{s.location}</span>
                       </div>
                       <h3 className="font-display text-2xl font-medium">{s.name}</h3>
                       {s.description && (
-                        <p className="text-sm text-[#77736C] leading-relaxed">{s.description}</p>
+                        <p className="text-sm text-[#526580] leading-relaxed">{s.description}</p>
                       )}
                       {s.materialsSupplied?.length > 0 && (
                         <div className="flex flex-wrap gap-2 pt-2">
                           {s.materialsSupplied.map((m, i) => (
-                            <span key={i} className="text-xs bg-[#F5F3EE] px-3 py-1">
+                            <span key={i} className="text-xs bg-[#F3F7FC] px-3 py-1">
                               {m}
                             </span>
                           ))}
@@ -184,19 +184,19 @@ export const EcosystemPage: React.FC = () => {
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {data.manufacturers.map((m) => (
-                      <div key={m._id} className="bg-white border border-[#202020]/10 p-8 space-y-4">
+                      <div key={m._id} className="bg-white border border-[#0F223D]/10 p-8 space-y-4">
                         <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em]">
-                          <span className="text-[#A66B50]">{m.category.replace(/_/g, ' ')}</span>
-                          <span className="text-[#77736C]">{m.location}</span>
+                          <span className="text-[#2563EB]">{m.category.replace(/_/g, ' ')}</span>
+                          <span className="text-[#526580]">{m.location}</span>
                         </div>
                         <h3 className="font-display text-2xl font-medium">{m.name}</h3>
                         {m.description && (
-                          <p className="text-sm text-[#77736C] leading-relaxed">{m.description}</p>
+                          <p className="text-sm text-[#526580] leading-relaxed">{m.description}</p>
                         )}
                         {m.products?.length > 0 && (
                           <div className="flex flex-wrap gap-2 pt-2">
                             {m.products.map((prod, i) => (
-                              <span key={i} className="text-xs bg-[#F5F3EE] px-3 py-1">
+                              <span key={i} className="text-xs bg-[#F3F7FC] px-3 py-1">
                                 {prod}
                               </span>
                             ))}
@@ -210,18 +210,18 @@ export const EcosystemPage: React.FC = () => {
           </div>
         )}
 
-        <div className="mt-20 bg-[#171717] text-[#F5F3EE] p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-20 bg-[#091526] text-[#F3F7FC] p-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h3 className="font-display text-2xl font-medium">
               Need an integrated team for your upcoming project?
             </h3>
-            <p className="text-sm text-[#F5F3EE]/70 mt-1">
+            <p className="text-sm text-[#F3F7FC]/70 mt-1">
               Connect with Northway to coordinate design, materials, and execution through one team.
             </p>
           </div>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-[#A66B50] text-white px-7 py-3.5 text-xs uppercase tracking-[0.18em] shrink-0"
+            className="inline-flex items-center gap-2 bg-[#2563EB] text-white px-7 py-3.5 text-xs uppercase tracking-[0.18em] shrink-0"
           >
             Schedule Consultation <ArrowRight className="w-4 h-4" />
           </Link>

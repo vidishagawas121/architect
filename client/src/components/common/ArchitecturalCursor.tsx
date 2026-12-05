@@ -96,15 +96,15 @@ export const ArchitecturalCursor: React.FC = () => {
           height: isLabel ? 78 : isPointer ? 48 : 34,
           scale: pressed ? 0.88 : 1,
           backgroundColor: isLabel
-            ? 'rgba(23, 23, 23, 0.9)'
+            ? 'rgba(9, 21, 38, 0.9)'
             : isPointer
-            ? 'rgba(166, 107, 80, 0.14)'
+            ? 'rgba(37, 99, 235, 0.14)'
             : 'rgba(255, 255, 255, 0)',
           borderColor: isLabel
-            ? 'rgba(166, 107, 80, 0.9)'
+            ? 'rgba(37, 99, 235, 0.9)'
             : isPointer
-            ? 'rgba(166, 107, 80, 0.85)'
-            : 'rgba(166, 107, 80, 0.65)',
+            ? 'rgba(37, 99, 235, 0.85)'
+            : 'rgba(37, 99, 235, 0.65)',
         }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-0 left-0 z-[9999] pointer-events-none rounded-full border flex items-center justify-center backdrop-blur-[1px]"
@@ -113,7 +113,7 @@ export const ArchitecturalCursor: React.FC = () => {
           <motion.span
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-[10px] font-display font-medium uppercase tracking-[0.22em] text-[#F5F3EE]"
+            className="text-[10px] font-display font-medium uppercase tracking-[0.22em] text-[#F3F7FC]"
           >
             {label}
           </motion.span>
@@ -134,7 +134,7 @@ export const ArchitecturalCursor: React.FC = () => {
           scale: pressed ? 1.5 : isPointer ? 0.6 : 1,
         }}
         transition={{ duration: 0.15 }}
-        className="fixed top-0 left-0 z-[9999] pointer-events-none w-1.5 h-1.5 rounded-full bg-[#A66B50]"
+        className="fixed top-0 left-0 z-[9999] pointer-events-none w-1.5 h-1.5 rounded-full bg-[#2563EB]"
       />
     </>
   );

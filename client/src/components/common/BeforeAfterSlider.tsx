@@ -31,7 +31,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
       <div
         ref={containerRef}
         data-cursor="DRAG"
-        className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden select-none bg-[#171717] group cursor-ew-resize touch-none"
+        className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden select-none bg-[#091526] group cursor-ew-resize touch-none"
         onPointerDown={(e) => {
           setDragging(true);
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -60,10 +60,10 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         </div>
 
         {/* Labels */}
-        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#171717]/85 text-[#F5F3EE] text-[10px] sm:text-[11px] uppercase tracking-[0.18em] px-2.5 py-1 sm:px-3 sm:py-1.5 backdrop-blur-sm">
+        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-[#091526]/85 text-[#F3F7FC] text-[10px] sm:text-[11px] uppercase tracking-[0.18em] px-2.5 py-1 sm:px-3 sm:py-1.5 backdrop-blur-sm">
           {beforeLabel}
         </span>
-        <span className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-[#A66B50]/90 text-white text-[10px] sm:text-[11px] uppercase tracking-[0.18em] px-2.5 py-1 sm:px-3 sm:py-1.5 backdrop-blur-sm">
+        <span className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-[#2563EB]/90 text-white text-[10px] sm:text-[11px] uppercase tracking-[0.18em] px-2.5 py-1 sm:px-3 sm:py-1.5 backdrop-blur-sm">
           {afterLabel}
         </span>
 
@@ -72,7 +72,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           className="absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_12px_rgba(0,0,0,0.6)] pointer-events-none"
           style={{ left: `${position}%` }}
         >
-          <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-[#171717] flex items-center justify-center shadow-xl">
+          <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-[#091526] flex items-center justify-center shadow-xl">
             <MoveHorizontal className="w-4 h-4" />
           </div>
         </div>
@@ -80,7 +80,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 
       {/* Mobile-friendly accessible scrub bar */}
       <div className="flex items-center gap-3 px-1 sm:hidden">
-        <span className="text-[10px] uppercase tracking-[0.16em] text-[#77736C] shrink-0">
+        <span className="text-[10px] uppercase tracking-[0.16em] text-[#526580] shrink-0">
           {beforeLabel}
         </span>
         <input
@@ -90,9 +90,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           value={Math.round(position)}
           aria-label="Compare before and after transformation"
           onChange={(e) => setPosition(Number(e.target.value))}
-          className="w-full accent-[#A66B50] h-2 cursor-pointer"
+          className="w-full accent-[#2563EB] h-2 cursor-pointer"
         />
-        <span className="text-[10px] uppercase tracking-[0.16em] text-[#A66B50] shrink-0">
+        <span className="text-[10px] uppercase tracking-[0.16em] text-[#2563EB] shrink-0">
           {afterLabel}
         </span>
       </div>

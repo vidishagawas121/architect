@@ -36,7 +36,7 @@ export const ServicesPage: React.FC = () => {
       />
 
       <section className="py-12 md:py-20 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#A66B50]">Services</p>
+        <p className="text-xs uppercase tracking-[0.25em] text-[#2563EB]">Services</p>
         <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-medium mt-3 md:mt-4 max-w-4xl leading-[1.08]">
           End-to-end architecture, turnkey interiors & construction.
         </h1>
@@ -46,8 +46,8 @@ export const ServicesPage: React.FC = () => {
             to="/services"
             className={`shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.18em] border transition-colors ${
               !mappedCat
-                ? 'bg-[#171717] text-white border-[#171717]'
-                : 'border-[#202020]/20 hover:border-[#202020]'
+                ? 'bg-[#091526] text-white border-[#091526]'
+                : 'border-[#0F223D]/20 hover:border-[#0F223D]'
             }`}
           >
             All Disciplines
@@ -62,8 +62,8 @@ export const ServicesPage: React.FC = () => {
               to={tab.path}
               className={`shrink-0 px-5 py-2.5 text-xs uppercase tracking-[0.18em] border transition-colors ${
                 mappedCat === tab.key
-                  ? 'bg-[#171717] text-white border-[#171717]'
-                  : 'border-[#202020]/20 hover:border-[#202020]'
+                  ? 'bg-[#091526] text-white border-[#091526]'
+                  : 'border-[#0F223D]/20 hover:border-[#0F223D]'
               }`}
             >
               {tab.label}
@@ -75,18 +75,18 @@ export const ServicesPage: React.FC = () => {
           {activeServices.map((srv, idx) => (
             <div
               key={srv._id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start bg-white border border-[#202020]/10 p-6 md:p-12"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start bg-white border border-[#0F223D]/10 p-6 md:p-12"
             >
               <div className="lg:col-span-5 space-y-5">
-                <span className="text-xs uppercase tracking-[0.22em] text-[#A66B50]">
+                <span className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">
                   0{idx + 1} · {srv.category.replace('_', ' ')}
                 </span>
                 <h2 className="font-display text-3xl md:text-4xl font-medium">{srv.title}</h2>
                 {srv.tagline && (
-                  <p className="editorial-serif text-xl text-[#77736C]">{srv.tagline}</p>
+                  <p className="editorial-serif text-xl text-[#526580]">{srv.tagline}</p>
                 )}
-                <p className="text-sm text-[#202020]/80 leading-relaxed">{srv.description}</p>
-                <div className="aspect-[16/10] bg-[#171717] overflow-hidden pt-2">
+                <p className="text-sm text-[#0F223D]/80 leading-relaxed">{srv.description}</p>
+                <div className="aspect-[16/10] bg-[#091526] overflow-hidden pt-2">
                   <img
                     src={resolveAssetUrl(srv.coverImage) || '/samples/hero-villa.jpg'}
                     alt={srv.title}
@@ -102,7 +102,7 @@ export const ServicesPage: React.FC = () => {
                         ? 'Construction'
                         : 'Architecture'
                     )}`}
-                    className="inline-flex items-center gap-2 bg-[#171717] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#A66B50] transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#091526] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#2563EB] transition-colors"
                   >
                     Enquire for {srv.title.split(' ')[0]} <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -113,9 +113,9 @@ export const ServicesPage: React.FC = () => {
                     )}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 border border-[#202020]/25 px-5 py-3.5 text-xs uppercase tracking-[0.18em] hover:border-[#202020]"
+                    className="inline-flex items-center gap-2 border border-[#0F223D]/25 px-5 py-3.5 text-xs uppercase tracking-[0.18em] hover:border-[#0F223D]"
                   >
-                    <MessageCircle className="w-4 h-4 text-[#A66B50]" /> WhatsApp
+                    <MessageCircle className="w-4 h-4 text-[#2563EB]" /> WhatsApp
                   </a>
                 </div>
               </div>
@@ -123,14 +123,14 @@ export const ServicesPage: React.FC = () => {
               <div className="lg:col-span-7 space-y-8">
                 {srv.subcategories && srv.subcategories.length > 0 && (
                   <div>
-                    <h3 className="text-xs uppercase tracking-[0.22em] text-[#77736C] mb-5">
+                    <h3 className="text-xs uppercase tracking-[0.22em] text-[#526580] mb-5">
                       Scope & Capabilities
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {srv.subcategories.map((sub, sIdx) => (
-                        <div key={sIdx} className="bg-[#F5F3EE] p-6 space-y-2">
+                        <div key={sIdx} className="bg-[#F3F7FC] p-6 space-y-2">
                           <h4 className="font-display text-lg font-medium">{sub.title}</h4>
-                          <p className="text-sm text-[#77736C] leading-relaxed">
+                          <p className="text-sm text-[#526580] leading-relaxed">
                             {sub.description}
                           </p>
                         </div>
@@ -140,14 +140,14 @@ export const ServicesPage: React.FC = () => {
                 )}
 
                 {srv.deliverables && srv.deliverables.length > 0 && (
-                  <div className="border-t border-[#202020]/10 pt-6">
-                    <h3 className="text-xs uppercase tracking-[0.22em] text-[#77736C] mb-4">
+                  <div className="border-t border-[#0F223D]/10 pt-6">
+                    <h3 className="text-xs uppercase tracking-[0.22em] text-[#526580] mb-4">
                       Key Deliverables
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {srv.deliverables.map((d, dIdx) => (
                         <div key={dIdx} className="flex items-center gap-2.5 text-sm">
-                          <Check className="w-4 h-4 text-[#A66B50] shrink-0" />
+                          <Check className="w-4 h-4 text-[#2563EB] shrink-0" />
                           <span>{d}</span>
                         </div>
                       ))}

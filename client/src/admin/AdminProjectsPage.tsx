@@ -200,13 +200,13 @@ export const AdminProjectsPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.22em] text-[#A66B50]">Portfolio Management</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">Portfolio Management</p>
           <h1 className="font-display text-3xl font-medium mt-1">Projects</h1>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 bg-[#171717] text-white px-5 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#A66B50]"
+          className="inline-flex items-center gap-2 bg-[#091526] text-white px-5 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#2563EB]"
         >
           <Plus className="w-4 h-4" /> New Project
         </button>
@@ -214,19 +214,19 @@ export const AdminProjectsPage: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p) => (
-          <div key={p._id} className="bg-white border border-[#202020]/10 flex flex-col">
-            <div className="aspect-[16/10] bg-[#171717] relative overflow-hidden">
+          <div key={p._id} className="bg-white border border-[#0F223D]/10 flex flex-col">
+            <div className="aspect-[16/10] bg-[#091526] relative overflow-hidden">
               <img
                 src={resolveAssetUrl(p.coverImage?.url) || '/samples/hero-villa.jpg'}
                 alt={p.title}
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-3 left-3 flex gap-2">
-                <span className="bg-[#171717]/85 text-white text-[10px] uppercase tracking-wider px-2.5 py-1">
+                <span className="bg-[#091526]/85 text-white text-[10px] uppercase tracking-wider px-2.5 py-1">
                   {p.category.replace('_', ' ')}
                 </span>
                 {p.isFeatured && (
-                  <span className="bg-[#A66B50] text-white text-[10px] uppercase tracking-wider px-2.5 py-1">
+                  <span className="bg-[#2563EB] text-white text-[10px] uppercase tracking-wider px-2.5 py-1">
                     Featured
                   </span>
                 )}
@@ -235,14 +235,14 @@ export const AdminProjectsPage: React.FC = () => {
             <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
               <div>
                 <h2 className="font-display text-lg font-medium">{p.title}</h2>
-                <p className="text-xs text-[#77736C] mt-1">{p.location} · {p.status}</p>
+                <p className="text-xs text-[#526580] mt-1">{p.location} · {p.status}</p>
               </div>
-              <div className="flex items-center justify-between pt-3 border-t border-[#202020]/10">
+              <div className="flex items-center justify-between pt-3 border-t border-[#0F223D]/10">
                 <button
                   type="button"
                   onClick={() => togglePublish(p)}
                   className={`inline-flex items-center gap-1 text-xs ${
-                    p.isPublished ? 'text-emerald-700' : 'text-[#77736C]'
+                    p.isPublished ? 'text-emerald-700' : 'text-[#526580]'
                   }`}
                 >
                   {p.isPublished ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -252,14 +252,14 @@ export const AdminProjectsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openEdit(p)}
-                    className="p-2 border border-[#202020]/15 hover:border-[#A66B50]"
+                    className="p-2 border border-[#0F223D]/15 hover:border-[#2563EB]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(p._id)}
-                    className="p-2 border border-[#202020]/15 hover:border-red-500 text-red-600"
+                    className="p-2 border border-[#0F223D]/15 hover:border-red-500 text-red-600"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -276,7 +276,7 @@ export const AdminProjectsPage: React.FC = () => {
             onSubmit={handleSubmit}
             className="bg-white w-full max-w-4xl h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto p-5 sm:p-6 md:p-8 space-y-5"
           >
-            <div className="flex items-center justify-between border-b border-[#202020]/10 pb-4 sticky top-0 bg-white z-10">
+            <div className="flex items-center justify-between border-b border-[#0F223D]/10 pb-4 sticky top-0 bg-white z-10">
               <h2 className="font-display text-xl sm:text-2xl font-medium">
                 {editingId ? 'Edit Project' : 'Create Project'}
               </h2>
@@ -287,28 +287,28 @@ export const AdminProjectsPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Title *</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Title *</label>
                 <input
                   required
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 />
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Slug (Optional)</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Slug (Optional)</label>
                 <input
                   value={form.slug}
                   onChange={(e) => setForm({ ...form, slug: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 />
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Category</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Category</label>
                 <select
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 >
                   <option value="architecture">Architecture</option>
                   <option value="interior_design">Interior Design</option>
@@ -318,11 +318,11 @@ export const AdminProjectsPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Typology</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Typology</label>
                 <select
                   value={form.typology}
                   onChange={(e) => setForm({ ...form, typology: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 >
                   <option value="residential">Residential</option>
                   <option value="commercial">Commercial</option>
@@ -333,20 +333,20 @@ export const AdminProjectsPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Location</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Location</label>
                 <input
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 />
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Status & Year</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Status & Year</label>
                 <div className="flex gap-2">
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="flex-1 border border-[#202020]/20 px-3 py-2"
+                    className="flex-1 border border-[#0F223D]/20 px-3 py-2"
                   >
                     <option value="completed">Completed</option>
                     <option value="ongoing">Ongoing</option>
@@ -356,7 +356,7 @@ export const AdminProjectsPage: React.FC = () => {
                     value={form.completionYear}
                     onChange={(e) => setForm({ ...form, completionYear: e.target.value })}
                     placeholder="Year"
-                    className="w-24 border border-[#202020]/20 px-3 py-2"
+                    className="w-24 border border-[#0F223D]/20 px-3 py-2"
                   />
                 </div>
               </div>
@@ -364,15 +364,15 @@ export const AdminProjectsPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Cover Image URL</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Cover Image URL</label>
                 <div className="flex gap-2">
                   <input
                     value={form.coverImageUrl}
                     onChange={(e) => setForm({ ...form, coverImageUrl: e.target.value })}
                     placeholder="/samples/hero-villa.svg or Cloudinary URL"
-                    className="flex-1 border border-[#202020]/20 px-3 py-2"
+                    className="flex-1 border border-[#0F223D]/20 px-3 py-2"
                   />
-                  <label className="inline-flex items-center gap-1.5 bg-[#F5F3EE] border border-[#202020]/20 px-3 py-2 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 bg-[#F3F7FC] border border-[#0F223D]/20 px-3 py-2 cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>{uploading ? '...' : 'Upload'}</span>
                     <input
@@ -385,78 +385,78 @@ export const AdminProjectsPage: React.FC = () => {
                 </div>
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Video URL (Optional)</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Video URL (Optional)</label>
                 <input
                   value={form.videoUrl}
                   onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
                   placeholder="https://...mp4"
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 />
               </div>
             </div>
 
             <div className="text-xs space-y-3">
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">
                   Gallery Image URLs (one per line)
                 </label>
                 <textarea
                   rows={2}
                   value={form.galleryUrls}
                   onChange={(e) => setForm({ ...form, galleryUrls: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 />
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Summary</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Summary</label>
                 <input
                   value={form.summary}
                   onChange={(e) => setForm({ ...form, summary: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 />
               </div>
               <div>
-                <label className="block uppercase tracking-wider text-[#77736C] mb-1">Description</label>
+                <label className="block uppercase tracking-wider text-[#526580] mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  className="w-full border border-[#202020]/20 px-3 py-2"
+                  className="w-full border border-[#0F223D]/20 px-3 py-2"
                 />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
-                  <label className="block uppercase tracking-wider text-[#77736C] mb-1">Design Concept</label>
+                  <label className="block uppercase tracking-wider text-[#526580] mb-1">Design Concept</label>
                   <textarea
                     rows={2}
                     value={form.designConcept}
                     onChange={(e) => setForm({ ...form, designConcept: e.target.value })}
-                    className="w-full border border-[#202020]/20 px-3 py-2"
+                    className="w-full border border-[#0F223D]/20 px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block uppercase tracking-wider text-[#77736C] mb-1">Challenges</label>
+                  <label className="block uppercase tracking-wider text-[#526580] mb-1">Challenges</label>
                   <textarea
                     rows={2}
                     value={form.challenges}
                     onChange={(e) => setForm({ ...form, challenges: e.target.value })}
-                    className="w-full border border-[#202020]/20 px-3 py-2"
+                    className="w-full border border-[#0F223D]/20 px-3 py-2"
                   />
                 </div>
                 <div>
-                  <label className="block uppercase tracking-wider text-[#77736C] mb-1">Execution Approach</label>
+                  <label className="block uppercase tracking-wider text-[#526580] mb-1">Execution Approach</label>
                   <textarea
                     rows={2}
                     value={form.executionApproach}
                     onChange={(e) => setForm({ ...form, executionApproach: e.target.value })}
-                    className="w-full border border-[#202020]/20 px-3 py-2"
+                    className="w-full border border-[#0F223D]/20 px-3 py-2"
                   />
                 </div>
               </div>
             </div>
 
             {/* Ecosystem Connections */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs border-t border-[#202020]/10 pt-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs border-t border-[#0F223D]/10 pt-4">
               {[
                 { key: 'services', label: 'Services', items: refs.services, nameField: 'title' },
                 { key: 'teamMembers', label: 'Team / Architects', items: refs.team, nameField: 'name' },
@@ -465,8 +465,8 @@ export const AdminProjectsPage: React.FC = () => {
                 { key: 'manufacturers', label: 'Manufacturers', items: refs.manufacturers, nameField: 'name' },
                 { key: 'workers', label: 'Execution Crews', items: refs.workers, nameField: 'name' },
               ].map((group) => (
-                <div key={group.key} className="border border-[#202020]/10 p-3 max-h-36 overflow-y-auto">
-                  <p className="font-medium uppercase tracking-wider text-[#A66B50] mb-2">
+                <div key={group.key} className="border border-[#0F223D]/10 p-3 max-h-36 overflow-y-auto">
+                  <p className="font-medium uppercase tracking-wider text-[#2563EB] mb-2">
                     {group.label}
                   </p>
                   {group.items.map((item: any) => (
@@ -502,17 +502,17 @@ export const AdminProjectsPage: React.FC = () => {
               </label>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-[#202020]/10 sticky bottom-0 bg-white pb-2">
+            <div className="flex justify-end gap-3 pt-4 border-t border-[#0F223D]/10 sticky bottom-0 bg-white pb-2">
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="border border-[#202020]/20 px-5 py-2.5 text-xs uppercase tracking-wider"
+                className="border border-[#0F223D]/20 px-5 py-2.5 text-xs uppercase tracking-wider"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="bg-[#171717] text-white px-6 py-2.5 text-xs uppercase tracking-wider hover:bg-[#A66B50]"
+                className="bg-[#091526] text-white px-6 py-2.5 text-xs uppercase tracking-wider hover:bg-[#2563EB]"
               >
                 Save Project
               </button>

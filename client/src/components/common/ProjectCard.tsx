@@ -20,7 +20,7 @@ export const ProjectCard: React.FC<{ project: Project; aspectClass?: string }> =
 
   return (
     <Link to={`/projects/${project.slug}`} className="group block" data-cursor="VIEW">
-      <div className={`relative overflow-hidden bg-[#171717] ${aspectClass}`}>
+      <div className={`relative overflow-hidden bg-[#091526] ${aspectClass}`}>
         <img
           src={imageUrl}
           alt={project.coverImage?.alt || project.title}
@@ -29,28 +29,28 @@ export const ProjectCard: React.FC<{ project: Project; aspectClass?: string }> =
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         {/* Architectural drafting corner registration brackets */}
-        <span className="absolute top-3 left-3 w-4 h-4 border-l-2 border-t-2 border-[#A66B50] opacity-0 -translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
-        <span className="absolute top-3 right-3 w-4 h-4 border-r-2 border-t-2 border-[#A66B50] opacity-0 translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
-        <span className="absolute bottom-3 left-3 w-4 h-4 border-l-2 border-b-2 border-[#A66B50] opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
+        <span className="absolute top-3 left-3 w-4 h-4 border-l-2 border-t-2 border-[#2563EB] opacity-0 -translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
+        <span className="absolute top-3 right-3 w-4 h-4 border-r-2 border-t-2 border-[#2563EB] opacity-0 translate-x-1 -translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
+        <span className="absolute bottom-3 left-3 w-4 h-4 border-l-2 border-b-2 border-[#2563EB] opacity-0 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300" />
         {project.completionYear && (
-          <span className="absolute top-3 left-9 text-[10px] font-mono uppercase tracking-[0.18em] bg-[#171717]/80 text-[#F5F3EE] px-2 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span className="absolute top-3 left-9 text-[10px] font-mono uppercase tracking-[0.18em] bg-[#091526]/80 text-[#F3F7FC] px-2 py-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             {project.completionYear}
           </span>
         )}
-        <span className="absolute bottom-4 right-4 w-10 h-10 bg-white text-[#171717] flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+        <span className="absolute bottom-4 right-4 w-10 h-10 bg-white text-[#091526] flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
           <ArrowUpRight className="w-4 h-4" />
         </span>
       </div>
       <div className="pt-4 space-y-1.5">
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#77736C]">
+        <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#526580]">
           <span>{categoryLabel[project.category] || project.category}</span>
           <span>{project.location}</span>
         </div>
-        <h3 className="font-display text-xl md:text-2xl font-medium text-[#202020] group-hover:text-[#A66B50] transition-colors">
+        <h3 className="font-display text-xl md:text-2xl font-medium text-[#0F223D] group-hover:text-[#2563EB] transition-colors">
           {project.title}
         </h3>
         {project.summary && (
-          <p className="text-sm text-[#77736C] line-clamp-2 leading-relaxed">{project.summary}</p>
+          <p className="text-sm text-[#526580] line-clamp-2 leading-relaxed">{project.summary}</p>
         )}
       </div>
     </Link>

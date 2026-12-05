@@ -15,7 +15,7 @@ export const AdminDashboardPage: React.FC = () => {
   }, []);
 
   if (loading) {
-    return <div className="py-12 text-sm text-[#77736C]">Loading live studio metrics...</div>;
+    return <div className="py-12 text-sm text-[#526580]">Loading live studio metrics...</div>;
   }
 
   const c = stats?.counts || {};
@@ -35,7 +35,7 @@ export const AdminDashboardPage: React.FC = () => {
   return (
     <div className="space-y-10">
       <div>
-        <p className="text-xs uppercase tracking-[0.22em] text-[#A66B50]">Studio Overview</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">Studio Overview</p>
         <h1 className="font-display text-3xl font-medium mt-1">Dashboard</h1>
       </div>
 
@@ -46,73 +46,73 @@ export const AdminDashboardPage: React.FC = () => {
             <Link
               key={card.label}
               to={card.to}
-              className="bg-white border border-[#202020]/10 p-6 hover:border-[#A66B50] transition-colors flex items-start justify-between"
+              className="bg-white border border-[#0F223D]/10 p-6 hover:border-[#2563EB] transition-colors flex items-start justify-between"
             >
               <div>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#77736C]">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#526580]">
                   {card.label}
                 </p>
                 <p className="font-display text-4xl font-medium mt-2">{card.value}</p>
-                <p className="text-xs text-[#77736C] mt-1">{card.sub}</p>
+                <p className="text-xs text-[#526580] mt-1">{card.sub}</p>
               </div>
-              <Icon className="w-5 h-5 text-[#A66B50]" />
+              <Icon className="w-5 h-5 text-[#2563EB]" />
             </Link>
           );
         })}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-white border border-[#202020]/10 p-6 space-y-4">
+        <div className="bg-white border border-[#0F223D]/10 p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-medium">Recent Enquiries</h2>
-            <Link to="/admin/enquiries" className="text-xs uppercase tracking-[0.16em] text-[#A66B50]">
+            <Link to="/admin/enquiries" className="text-xs uppercase tracking-[0.16em] text-[#2563EB]">
               Manage CRM →
             </Link>
           </div>
-          <div className="divide-y divide-[#202020]/10">
+          <div className="divide-y divide-[#0F223D]/10">
             {(stats?.recentEnquiries || []).map((enq: any) => (
               <div key={enq._id} className="py-3 flex items-center justify-between gap-4 text-sm">
                 <div>
                   <p className="font-medium">{enq.fullName}</p>
-                  <p className="text-xs text-[#77736C]">
+                  <p className="text-xs text-[#526580]">
                     {enq.serviceInterested} {enq.city ? `· ${enq.city}` : ''}
                   </p>
                 </div>
-                <span className="text-[10px] uppercase tracking-[0.16em] bg-[#F5F3EE] px-2.5 py-1">
+                <span className="text-[10px] uppercase tracking-[0.16em] bg-[#F3F7FC] px-2.5 py-1">
                   {enq.status}
                 </span>
               </div>
             ))}
             {(!stats?.recentEnquiries || stats.recentEnquiries.length === 0) && (
-              <p className="text-xs text-[#77736C] py-4">No enquiries recorded yet.</p>
+              <p className="text-xs text-[#526580] py-4">No enquiries recorded yet.</p>
             )}
           </div>
         </div>
 
-        <div className="bg-white border border-[#202020]/10 p-6 space-y-4">
+        <div className="bg-white border border-[#0F223D]/10 p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-medium">Recent Activity Log</h2>
-            <Link to="/admin/users" className="text-xs uppercase tracking-[0.16em] text-[#A66B50]">
+            <Link to="/admin/users" className="text-xs uppercase tracking-[0.16em] text-[#2563EB]">
               All Logs →
             </Link>
           </div>
-          <div className="divide-y divide-[#202020]/10">
+          <div className="divide-y divide-[#0F223D]/10">
             {(stats?.recentActivity || []).map((log: any) => (
               <div key={log._id} className="py-2.5 text-xs flex items-center justify-between gap-4">
                 <div>
                   <span className="font-medium">{log.userName}</span>{' '}
-                  <span className="text-[#77736C]">
+                  <span className="text-[#526580]">
                     {log.action} {log.module}
                   </span>{' '}
-                  {log.targetLabel && <span className="text-[#A66B50]">({log.targetLabel})</span>}
+                  {log.targetLabel && <span className="text-[#2563EB]">({log.targetLabel})</span>}
                 </div>
-                <span className="text-[#77736C] shrink-0">
+                <span className="text-[#526580] shrink-0">
                   {new Date(log.createdAt).toLocaleDateString()}
                 </span>
               </div>
             ))}
             {(!stats?.recentActivity || stats.recentActivity.length === 0) && (
-              <p className="text-xs text-[#77736C] py-4">No activity logged yet.</p>
+              <p className="text-xs text-[#526580] py-4">No activity logged yet.</p>
             )}
           </div>
         </div>

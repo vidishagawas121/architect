@@ -30,14 +30,14 @@ export const AdminLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#171717] text-[#F5F3EE] flex items-center justify-center px-6">
-      <div className="w-full max-w-md bg-white text-[#202020] p-8 md:p-12 space-y-8 shadow-2xl">
+    <div className="min-h-screen bg-[#091526] text-[#F3F7FC] flex items-center justify-center px-6">
+      <div className="w-full max-w-md bg-white text-[#0F223D] p-8 md:p-12 space-y-8 shadow-2xl">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#A66B50]">
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#2563EB]">
             <Lock className="w-3.5 h-3.5" /> Protected Studio Access
           </div>
           <h1 className="font-display text-3xl font-medium">Northway Admin</h1>
-          <p className="text-xs text-[#77736C]">
+          <p className="text-xs text-[#526580]">
             Sign in with your assigned studio staff or administrator credentials.
           </p>
         </div>
@@ -50,7 +50,7 @@ export const AdminLoginPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-[11px] uppercase tracking-[0.18em] text-[#77736C] mb-2">
+            <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
               Email Address
             </label>
             <input
@@ -59,11 +59,11 @@ export const AdminLoginPage: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@northwayarchitects.com"
-              className="w-full border border-[#202020]/20 px-4 py-3 text-sm bg-[#F5F3EE]/50 focus:outline-none focus:border-[#A66B50]"
+              className="w-full border border-[#0F223D]/20 px-4 py-3 text-sm bg-[#F3F7FC]/50 focus:outline-none focus:border-[#2563EB]"
             />
           </div>
           <div>
-            <label className="block text-[11px] uppercase tracking-[0.18em] text-[#77736C] mb-2">
+            <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
               Password
             </label>
             <input
@@ -72,20 +72,20 @@ export const AdminLoginPage: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="w-full border border-[#202020]/20 px-4 py-3 text-sm bg-[#F5F3EE]/50 focus:outline-none focus:border-[#A66B50]"
+              className="w-full border border-[#0F223D]/20 px-4 py-3 text-sm bg-[#F3F7FC]/50 focus:outline-none focus:border-[#2563EB]"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#171717] text-white py-4 text-xs uppercase tracking-[0.2em] hover:bg-[#A66B50] transition-colors disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#091526] text-white py-4 text-xs uppercase tracking-[0.2em] hover:bg-[#2563EB] transition-colors disabled:opacity-50"
           >
             {loading ? 'Signing in...' : 'Sign In'} <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="pt-4 border-t border-[#202020]/10 text-center">
-          <Link to="/" className="text-xs uppercase tracking-[0.18em] text-[#77736C] hover:text-[#202020]">
+        <div className="pt-4 border-t border-[#0F223D]/10 text-center">
+          <Link to="/" className="text-xs uppercase tracking-[0.18em] text-[#526580] hover:text-[#0F223D]">
             ← Return to Public Website
           </Link>
         </div>

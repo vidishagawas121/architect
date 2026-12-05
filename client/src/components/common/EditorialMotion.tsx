@@ -106,7 +106,7 @@ export const EyebrowReveal: React.FC<EyebrowRevealProps> = ({
           ? { animate: { scaleX: 1 } }
           : { whileInView: { scaleX: 1 }, viewport: { once: true, amount: 0.4 } })}
         transition={{ duration: 0.6, delay: 0.1, ease: EASE_ARCHITECTURAL }}
-        className={`h-[1px] w-7 origin-left ${light ? 'bg-[#A66B50]' : 'bg-[#A66B50]'}`}
+        className={`h-[1px] w-7 origin-left ${light ? 'bg-[#60A5FA]' : 'bg-[#2563EB]'}`}
       />
       <span>{text}</span>
     </motion.div>
@@ -173,7 +173,7 @@ export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({
       whileInView={prefersReduced ? undefined : { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.85, ease: EASE_ARCHITECTURAL }}
-      className={`relative overflow-hidden bg-[#171717] ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#091526] ${aspectClass} ${className}`}
     >
       <motion.img
         src={src}
@@ -199,7 +199,7 @@ export const ArchitecturalMarquee: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#171717] text-[#F5F3EE]/70 border-y border-white/10 py-3.5 overflow-hidden select-none">
+    <div className="bg-[#091526] text-[#F3F7FC]/70 border-y border-white/10 py-3.5 overflow-hidden select-none">
       <motion.div
         className="flex whitespace-nowrap gap-10 w-max"
         animate={prefersReduced ? undefined : { x: ['0%', '-50%'] }}
@@ -211,7 +211,7 @@ export const ArchitecturalMarquee: React.FC = () => {
             className="inline-flex items-center gap-10 text-[11px] uppercase tracking-[0.26em]"
           >
             <span>{label}</span>
-            <span className="w-1.5 h-1.5 bg-[#A66B50] rotate-45 inline-block" />
+            <span className="w-1.5 h-1.5 bg-[#60A5FA] rotate-45 inline-block" />
           </span>
         ))}
       </motion.div>
