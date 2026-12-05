@@ -54,12 +54,12 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         mobileOpen
-          ? 'bg-[#F3F7FC] border-b border-[#0F223D]/10 py-3.5 text-[#0F223D]'
+          ? 'bg-[#F6F7F9] border-b border-[#162235]/10 py-3.5 text-[#162235]'
           : scrolled
-          ? 'bg-[#F3F7FC]/95 backdrop-blur-md border-b border-[#0F223D]/10 py-3 text-[#0F223D] shadow-[0_1px_16px_rgba(23,23,23,0.04)]'
+          ? 'bg-[#F6F7F9]/92 backdrop-blur-md border-b border-[#162235]/10 py-3 text-[#162235] shadow-[0_4px_24px_rgba(13,27,42,0.06)]'
           : transparentHero
-          ? 'bg-gradient-to-b from-black/55 via-black/25 to-transparent py-4 md:py-5 text-[#F3F7FC]'
-          : 'bg-[#F3F7FC]/95 backdrop-blur-sm border-b border-[#0F223D]/10 py-3.5 text-[#0F223D]'
+          ? 'bg-gradient-to-b from-[#0D1B2A]/80 via-[#0D1B2A]/40 to-transparent py-4 md:py-5 text-[#F6F7F9]'
+          : 'bg-[#F6F7F9]/95 backdrop-blur-sm border-b border-[#162235]/10 py-3.5 text-[#162235]'
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 xl:px-12 flex items-center justify-between gap-4">
@@ -68,14 +68,20 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
           <span className="inline-flex items-center gap-2 font-display text-base sm:text-lg xl:text-xl font-semibold tracking-[0.2em] uppercase">
             <span
               className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                isHomeActive ? 'bg-[#2563EB]' : isLightText ? 'bg-white/40 group-hover:bg-[#2563EB]' : 'bg-[#0F223D]/25 group-hover:bg-[#2563EB]'
+                isHomeActive
+                  ? isLightText
+                    ? 'bg-[#8EB4DA]'
+                    : 'bg-[#1E4E79]'
+                  : isLightText
+                  ? 'bg-white/40 group-hover:bg-[#8EB4DA]'
+                  : 'bg-[#162235]/25 group-hover:bg-[#1E4E79]'
               }`}
             />
             {settings.shortName || 'NORTHWAY'}
           </span>
           <span
             className={`hidden xl:inline text-[10px] uppercase tracking-[0.22em] transition-colors ${
-              isLightText ? 'text-[#F3F7FC]/70' : 'text-[#526580]'
+              isLightText ? 'text-[#F6F7F9]/70' : 'text-[#59677B]'
             }`}
           >
             Architects & Interiors
@@ -102,10 +108,10 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
                       active
                         ? isLightText
                           ? 'text-white font-semibold bg-white/10'
-                          : 'text-[#2563EB] font-semibold bg-[#2563EB]/[0.08]'
+                          : 'text-[#1E4E79] font-semibold bg-[#1E4E79]/[0.08]'
                         : isLightText
-                        ? 'text-[#F3F7FC]/85 hover:text-white hover:bg-white/[0.08]'
-                        : 'text-[#0F223D]/80 hover:text-[#0F223D] hover:bg-[#0F223D]/[0.04]'
+                        ? 'text-[#F6F7F9]/85 hover:text-white hover:bg-white/[0.08]'
+                        : 'text-[#162235]/80 hover:text-[#162235] hover:bg-[#162235]/[0.04]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -117,11 +123,11 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
                     {active ? (
                       <motion.span
                         layoutId="navbar-active-indicator"
-                        className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#2563EB]"
+                        className={`absolute bottom-0 left-2 right-2 h-[2px] ${isLightText ? 'bg-[#8EB4DA]' : 'bg-[#1E4E79]'}`}
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     ) : (
-                      <span className="absolute bottom-0 left-2 right-2 h-[1.5px] bg-[#2563EB] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                      <span className={`absolute bottom-0 left-2 right-2 h-[1.5px] ${isLightText ? 'bg-[#8EB4DA]' : 'bg-[#1E4E79]'} scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300`} />
                     )}
                   </Link>
 
@@ -134,7 +140,7 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
                         transition={{ duration: 0.18 }}
                         className="absolute left-0 top-full pt-2 w-72 z-50"
                       >
-                        <div className="bg-white text-[#0F223D] border border-[#0F223D]/10 shadow-2xl p-2">
+                        <div className="bg-white text-[#162235] border border-[#162235]/10 shadow-2xl p-2">
                           {serviceSubLinks.map((sub) => {
                             const subActive = location.pathname === sub.path;
                             return (
@@ -143,14 +149,14 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
                                 to={sub.path}
                                 className={`block px-4 py-3 transition-colors border-l-2 ${
                                   subActive
-                                    ? 'border-[#2563EB] bg-[#F3F7FC] text-[#2563EB]'
-                                    : 'border-transparent hover:border-[#2563EB]/60 hover:bg-[#F3F7FC]/60'
+                                    ? 'border-[#1E4E79] bg-[#F6F7F9] text-[#1E4E79]'
+                                    : 'border-transparent hover:border-[#1E4E79]/60 hover:bg-[#F6F7F9]/60'
                                 }`}
                               >
                                 <p className="text-xs uppercase tracking-[0.16em] font-medium">
                                   {sub.label}
                                 </p>
-                                <p className="text-[11px] text-[#526580] mt-0.5">{sub.desc}</p>
+                                <p className="text-[11px] text-[#59677B] mt-0.5">{sub.desc}</p>
                               </Link>
                             );
                           })}
@@ -170,21 +176,21 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
                   active
                     ? isLightText
                       ? 'text-white font-semibold bg-white/10'
-                      : 'text-[#2563EB] font-semibold bg-[#2563EB]/[0.08]'
+                      : 'text-[#1E4E79] font-semibold bg-[#1E4E79]/[0.08]'
                     : isLightText
-                    ? 'text-[#F3F7FC]/85 hover:text-white hover:bg-white/[0.08]'
-                    : 'text-[#0F223D]/80 hover:text-[#0F223D] hover:bg-[#0F223D]/[0.04]'
+                    ? 'text-[#F6F7F9]/85 hover:text-white hover:bg-white/[0.08]'
+                    : 'text-[#162235]/80 hover:text-[#162235] hover:bg-[#162235]/[0.04]'
                 }`}
               >
                 {item.label}
                 {active ? (
                   <motion.span
                     layoutId="navbar-active-indicator"
-                    className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#2563EB]"
+                    className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#1E4E79]"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 ) : (
-                  <span className="absolute bottom-0 left-2 right-2 h-[1.5px] bg-[#2563EB] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                  <span className="absolute bottom-0 left-2 right-2 h-[1.5px] bg-[#1E4E79] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
                 )}
               </Link>
             );
@@ -194,10 +200,10 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
             to="/contact"
             className={`ml-2 xl:ml-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] px-5 py-2.5 font-medium transition-all duration-300 shrink-0 ${
               isContactActive
-                ? 'bg-[#2563EB] text-white'
+                ? 'bg-[#1E4E79] text-white'
                 : isLightText
-                ? 'bg-white text-[#091526] hover:bg-[#2563EB] hover:text-white'
-                : 'bg-[#091526] text-[#F3F7FC] hover:bg-[#2563EB]'
+                ? 'bg-white text-[#0D1B2A] hover:bg-[#1E4E79] hover:text-white'
+                : 'bg-[#0D1B2A] text-[#F6F7F9] hover:bg-[#1E4E79]'
             }`}
           >
             Enquire <ArrowUpRight className="w-3.5 h-3.5" />
@@ -210,10 +216,10 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
             to="/contact"
             className={`text-[11px] uppercase tracking-[0.16em] px-3.5 py-2 font-medium transition-colors ${
               isContactActive
-                ? 'bg-[#2563EB] text-white'
+                ? 'bg-[#1E4E79] text-white'
                 : isLightText
-                ? 'bg-white text-[#091526]'
-                : 'bg-[#091526] text-[#F3F7FC]'
+                ? 'bg-white text-[#0D1B2A]'
+                : 'bg-[#0D1B2A] text-[#F6F7F9]'
             }`}
           >
             Enquire
@@ -226,9 +232,9 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
             className="min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2"
           >
             {mobileOpen ? (
-              <X className="w-6 h-6 text-[#0F223D]" />
+              <X className="w-6 h-6 text-[#162235]" />
             ) : (
-              <Menu className={`w-6 h-6 ${isLightText ? 'text-white' : 'text-[#0F223D]'}`} />
+              <Menu className={`w-6 h-6 ${isLightText ? 'text-white' : 'text-[#162235]'}`} />
             )}
           </button>
         </div>
@@ -242,31 +248,31 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed inset-x-0 top-[61px] bottom-0 bg-[#F3F7FC] text-[#0F223D] px-5 sm:px-6 py-6 flex flex-col justify-between overflow-y-auto border-t border-[#0F223D]/10 z-50"
+            className="lg:hidden fixed inset-x-0 top-[61px] bottom-0 bg-[#F6F7F9] text-[#162235] px-5 sm:px-6 py-6 flex flex-col justify-between overflow-y-auto border-t border-[#162235]/10 z-50"
           >
             <div className="flex flex-col">
               <Link
                 to="/"
-                className={`font-display text-xl font-medium tracking-tight border-b border-[#0F223D]/10 py-3.5 flex items-center justify-between ${
-                  isHomeActive ? 'text-[#2563EB] border-l-2 border-l-[#2563EB] pl-3' : ''
+                className={`font-display text-xl font-medium tracking-tight border-b border-[#162235]/10 py-3.5 flex items-center justify-between ${
+                  isHomeActive ? 'text-[#1E4E79] border-l-2 border-l-[#1E4E79] pl-3' : ''
                 }`}
               >
                 <span>Home</span>
-                <ArrowUpRight className="w-4 h-4 text-[#526580]" />
+                <ArrowUpRight className="w-4 h-4 text-[#59677B]" />
               </Link>
               {navItems.map((item) => {
                 const active =
                   location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
                 return (
-                  <div key={item.path} className="border-b border-[#0F223D]/10">
+                  <div key={item.path} className="border-b border-[#162235]/10">
                     <Link
                       to={item.path}
                       className={`font-display text-xl font-medium tracking-tight py-3.5 flex items-center justify-between ${
-                        active ? 'text-[#2563EB] border-l-2 border-l-[#2563EB] pl-3' : ''
+                        active ? 'text-[#1E4E79] border-l-2 border-l-[#1E4E79] pl-3' : ''
                       }`}
                     >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="w-4 h-4 text-[#526580]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#59677B]" />
                     </Link>
                     {item.hasDropdown && (
                       <div className="flex flex-wrap gap-2 pb-3 pl-3">
@@ -276,8 +282,8 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
                             to={sub.path}
                             className={`text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 border ${
                               location.pathname === sub.path
-                                ? 'bg-[#091526] text-white border-[#091526]'
-                                : 'bg-white border-[#0F223D]/15 text-[#526580]'
+                                ? 'bg-[#0D1B2A] text-white border-[#0D1B2A]'
+                                : 'bg-white border-[#162235]/15 text-[#59677B]'
                             }`}
                           >
                             {sub.label}
@@ -293,17 +299,17 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
             <div className="pt-8 pb-6 space-y-4">
               <Link
                 to="/contact"
-                className="flex items-center justify-center gap-2 w-full text-center bg-[#091526] text-[#F3F7FC] py-4 text-xs uppercase tracking-[0.2em]"
+                className="flex items-center justify-center gap-2 w-full text-center bg-[#0D1B2A] text-[#F6F7F9] py-4 text-xs uppercase tracking-[0.2em]"
               >
                 Book a Consultation <ArrowUpRight className="w-4 h-4" />
               </Link>
               <a
                 href={`tel:${settings.phone}`}
-                className="flex items-center justify-center gap-2 w-full border border-[#0F223D]/20 py-3.5 text-xs uppercase tracking-[0.18em]"
+                className="flex items-center justify-center gap-2 w-full border border-[#162235]/20 py-3.5 text-xs uppercase tracking-[0.18em]"
               >
-                <Phone className="w-3.5 h-3.5 text-[#2563EB]" /> {settings.phone}
+                <Phone className="w-3.5 h-3.5 text-[#1E4E79]" /> {settings.phone}
               </a>
-              <p className="text-xs text-[#526580] text-center">{settings.email}</p>
+              <p className="text-xs text-[#59677B] text-center">{settings.email}</p>
             </div>
           </motion.div>
         )}

@@ -106,7 +106,7 @@ export const EyebrowReveal: React.FC<EyebrowRevealProps> = ({
           ? { animate: { scaleX: 1 } }
           : { whileInView: { scaleX: 1 }, viewport: { once: true, amount: 0.4 } })}
         transition={{ duration: 0.6, delay: 0.1, ease: EASE_ARCHITECTURAL }}
-        className={`h-[1px] w-7 origin-left ${light ? 'bg-[#60A5FA]' : 'bg-[#2563EB]'}`}
+        className={`h-[1px] w-7 origin-left ${light ? 'bg-[#8EB4DA]' : 'bg-[#1E4E79]'}`}
       />
       <span>{text}</span>
     </motion.div>
@@ -173,14 +173,15 @@ export const ParallaxFrame: React.FC<ParallaxFrameProps> = ({
       whileInView={prefersReduced ? undefined : { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.85, ease: EASE_ARCHITECTURAL }}
-      className={`relative overflow-hidden bg-[#091526] ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#0D1B2A] ring-1 ring-inset ring-[#162235]/10 ${aspectClass} ${className}`}
     >
       <motion.img
         src={src}
         alt={alt}
         style={prefersReduced ? undefined : { y, scale: 1.12 }}
-        className="w-full h-full object-cover will-change-transform"
+        className="w-full h-full object-cover will-change-transform saturate-[0.94] contrast-[1.03]"
       />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0D1B2A]/20 via-transparent to-[#8EB4DA]/[0.05]" />
     </motion.div>
   );
 };
@@ -199,7 +200,7 @@ export const ArchitecturalMarquee: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#091526] text-[#F3F7FC]/70 border-y border-white/10 py-3.5 overflow-hidden select-none">
+    <div className="bg-[#13253B] text-[#F6F7F9]/80 border-y border-[#8EB4DA]/20 py-3.5 overflow-hidden select-none">
       <motion.div
         className="flex whitespace-nowrap gap-10 w-max"
         animate={prefersReduced ? undefined : { x: ['0%', '-50%'] }}
@@ -211,7 +212,7 @@ export const ArchitecturalMarquee: React.FC = () => {
             className="inline-flex items-center gap-10 text-[11px] uppercase tracking-[0.26em]"
           >
             <span>{label}</span>
-            <span className="w-1.5 h-1.5 bg-[#60A5FA] rotate-45 inline-block" />
+            <span className="w-1.5 h-1.5 bg-[#8EB4DA] rotate-45 inline-block" />
           </span>
         ))}
       </motion.div>

@@ -85,20 +85,20 @@ export const HomePage: React.FC = () => {
       <SeoHead />
 
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[85svh] md:min-h-[94vh] flex items-end bg-[#091526] text-[#F3F7FC] overflow-hidden">
+      <section className="relative min-h-[85svh] md:min-h-[94vh] flex items-end bg-[#0D1B2A] text-[#F6F7F9] overflow-hidden">
         <motion.img
           src={resolveAssetUrl(settings.hero?.backgroundImage) || '/samples/hero-villa.jpg'}
           alt={settings.brandName}
           initial={prefersReduced ? undefined : { scale: 1.09, opacity: 0.4 }}
-          animate={prefersReduced ? undefined : { scale: 1, opacity: 0.8 }}
+          animate={prefersReduced ? undefined : { scale: 1, opacity: 0.86 }}
           transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover brightness-[0.93] saturate-[0.90] contrast-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#091526] via-[#091526]/45 to-[#091526]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D1B2A] via-[#0D1B2A]/50 to-[#0D1B2A]/25" />
         <DraftingGridOverlay dark />
 
         {/* Subtle Architectural Coordinates HUD */}
-        <div className="hidden lg:flex items-center justify-between absolute top-24 left-12 right-12 z-10 text-[10px] font-mono tracking-[0.22em] text-[#F3F7FC]/45 pointer-events-none">
+        <div className="hidden lg:flex items-center justify-between absolute top-24 left-12 right-12 z-10 text-[10px] font-mono tracking-[0.22em] text-[#F6F7F9]/45 pointer-events-none">
           <span>18°31&apos;N 73°51&apos;E · PUNE STUDIO</span>
           <span>ELEV. +0.00 M // SCALE 1:50</span>
         </div>
@@ -109,7 +109,7 @@ export const HomePage: React.FC = () => {
               immediate
               light
               text={settings.hero?.eyebrow || 'PUNE · ARCHITECTURE · INTERIORS · CONSTRUCTION'}
-              className="text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#60A5FA] font-medium mb-4 sm:mb-5"
+              className="text-[10px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#8EB4DA] font-medium mb-4 sm:mb-5"
             />
             <SplitTextReveal
               as="h1"
@@ -120,7 +120,7 @@ export const HomePage: React.FC = () => {
               className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.06]"
             />
             <EditorialTextFade immediate delay={0.38}>
-              <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-[#F3F7FC]/85 max-w-2xl leading-relaxed">
+              <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-[#F6F7F9]/85 max-w-2xl leading-relaxed">
                 {settings.hero?.subheadline}
               </p>
             </EditorialTextFade>
@@ -131,14 +131,14 @@ export const HomePage: React.FC = () => {
             >
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center gap-3 bg-[#F3F7FC] text-[#091526] hover:bg-[#2563EB] hover:text-white px-7 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300"
+                className="inline-flex items-center justify-center gap-3 bg-[#F6F7F9] text-[#0D1B2A] hover:bg-[#1E4E79] hover:text-white px-7 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300"
               >
                 {settings.hero?.primaryCtaLabel || 'Explore Projects'}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-3 border border-[#F3F7FC]/40 text-[#F3F7FC] hover:border-white hover:bg-white/10 px-7 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300"
+                className="inline-flex items-center justify-center gap-3 border border-[#F6F7F9]/40 text-[#F6F7F9] hover:border-white hover:bg-white/10 px-7 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-colors duration-300"
               >
                 {settings.hero?.secondaryCtaLabel || 'Enquire Now'}
                 <ArrowUpRight className="w-4 h-4" />
@@ -151,13 +151,13 @@ export const HomePage: React.FC = () => {
             delay={0.7}
             className="hidden md:flex flex-col items-center gap-3 pb-2 shrink-0"
           >
-            <span className="text-[10px] uppercase tracking-[0.28em] text-[#F3F7FC]/60 [writing-mode:vertical-rl]">
+            <span className="text-[10px] uppercase tracking-[0.28em] text-[#F6F7F9]/60 [writing-mode:vertical-rl]">
               Scroll
             </span>
             <motion.span
               animate={prefersReduced ? undefined : { scaleY: [0.3, 1, 0.3], opacity: [0.4, 1, 0.4] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-[1px] h-14 bg-[#60A5FA] origin-top"
+              className="w-[1px] h-14 bg-[#8EB4DA] origin-top"
             />
           </EditorialTextFade>
         </div>
@@ -172,7 +172,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 space-y-6">
             <EyebrowReveal
               text={settings.aboutPreview?.eyebrow || 'THE PRACTICE'}
-              className="text-xs uppercase tracking-[0.25em] text-[#2563EB]"
+              className="text-xs uppercase tracking-[0.25em] text-[#1E4E79]"
             />
             <SplitTextReveal
               as="h2"
@@ -180,17 +180,17 @@ export const HomePage: React.FC = () => {
                 settings.aboutPreview?.headline ||
                 'Bridging architectural drawings with disciplined on-site execution.'
               }
-              className="font-display text-3xl md:text-5xl font-medium leading-[1.12] text-[#0F223D]"
+              className="font-display text-3xl md:text-5xl font-medium leading-[1.12] text-[#162235]"
             />
             <EditorialTextFade delay={0.18}>
-              <p className="text-base text-[#526580] leading-relaxed max-w-xl">
+              <p className="text-base text-[#59677B] leading-relaxed max-w-xl">
                 {settings.aboutPreview?.description}
               </p>
             </EditorialTextFade>
             <EditorialTextFade delay={0.28} className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#0F223D] border-b border-[#0F223D] pb-1 hover:text-[#2563EB] hover:border-[#2563EB] transition-colors"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#162235] border-b border-[#162235] pb-1 hover:text-[#1E4E79] hover:border-[#1E4E79] transition-colors"
               >
                 Read Studio Story <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -208,13 +208,13 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. FEATURED PROJECTS (Asymmetrical Grid) */}
-      <section className="py-16 md:py-28 bg-white border-y border-[#0F223D]/10">
+      <section className="py-16 md:py-28 bg-gradient-to-b from-white via-white to-[#F6F7F9] border-t border-[#162235]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-14">
             <div>
               <EyebrowReveal
                 text="Selected Works"
-                className="text-xs uppercase tracking-[0.25em] text-[#2563EB]"
+                className="text-xs uppercase tracking-[0.25em] text-[#1E4E79]"
               />
               <SplitTextReveal
                 as="h2"
@@ -225,16 +225,16 @@ export const HomePage: React.FC = () => {
             <EditorialTextFade delay={0.15}>
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-[#0F223D]/25 px-6 py-3.5 hover:bg-[#091526] hover:text-white transition-colors self-start"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-[#162235]/25 px-6 py-3.5 hover:bg-[#0D1B2A] hover:text-white transition-colors self-start"
               >
                 View All Projects <ArrowUpRight className="w-4 h-4" />
               </Link>
             </EditorialTextFade>
           </div>
 
-          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#526580]">
+          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#59677B]">
             <span>Featured Works</span>
-            <span className="text-[#2563EB]">Swipe →</span>
+            <span className="text-[#1E4E79]">Swipe →</span>
           </div>
 
           <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-12 md:gap-10">
@@ -267,7 +267,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-2xl mb-12 md:mb-16">
           <EyebrowReveal
             text="Our Expertise"
-            className="text-xs uppercase tracking-[0.25em] text-[#2563EB]"
+            className="text-xs uppercase tracking-[0.25em] text-[#1E4E79]"
           />
           <SplitTextReveal
             as="h2"
@@ -276,9 +276,9 @@ export const HomePage: React.FC = () => {
           />
         </div>
 
-        <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#526580]">
+        <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#59677B]">
           <span>Disciplines</span>
-          <span className="text-[#2563EB]">Swipe →</span>
+          <span className="text-[#1E4E79]">Swipe →</span>
         </div>
 
         <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 lg:gap-10">
@@ -286,29 +286,30 @@ export const HomePage: React.FC = () => {
             <Reveal
               key={srv._id}
               delay={idx * 0.1}
-              className="shrink-0 w-[84vw] sm:w-[68vw] md:w-auto snap-start group flex flex-col justify-between bg-white border border-[#0F223D]/10 hover:border-[#2563EB]/60 transition-colors"
+              className="shrink-0 w-[84vw] sm:w-[68vw] md:w-auto snap-start group flex flex-col justify-between bg-white border border-[#162235]/10 shadow-[0_6px_28px_rgba(13,27,42,0.04)] hover:shadow-[0_14px_36px_rgba(13,27,42,0.08)] hover:border-[#1E4E79]/50 transition-all"
             >
               <div>
-                <div className="aspect-[16/10] overflow-hidden bg-[#091526]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#0D1B2A]">
                   <img
                     src={resolveAssetUrl(srv.coverImage) || '/samples/commercial-facade.jpg'}
                     alt={srv.title}
-                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                    className="w-full h-full object-cover saturate-[0.93] contrast-[1.03] group-hover:scale-[1.04] transition-transform duration-700"
                   />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/25 via-transparent to-transparent" />
                 </div>
                 <div className="p-6 sm:p-8 space-y-4">
-                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#2563EB]">
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#1E4E79]">
                     0{idx + 1} · {srv.category.replace('_', ' ')}
                   </span>
-                  <h3 className="font-display text-2xl font-medium group-hover:text-[#2563EB] transition-colors">
+                  <h3 className="font-display text-2xl font-medium group-hover:text-[#1E4E79] transition-colors">
                     {srv.title}
                   </h3>
-                  <p className="text-sm text-[#526580] leading-relaxed">{srv.summary}</p>
+                  <p className="text-sm text-[#59677B] leading-relaxed">{srv.summary}</p>
                   {srv.subcategories && srv.subcategories.length > 0 && (
-                    <ul className="pt-2 space-y-1.5 border-t border-[#0F223D]/10">
+                    <ul className="pt-2 space-y-1.5 border-t border-[#162235]/10">
                       {srv.subcategories.slice(0, 4).map((sub, sIdx) => (
-                        <li key={sIdx} className="text-xs text-[#0F223D]/80 flex items-center gap-2">
-                          <span className="w-1 h-1 bg-[#2563EB]" />
+                        <li key={sIdx} className="text-xs text-[#162235]/80 flex items-center gap-2">
+                          <span className="w-1 h-1 bg-[#1E4E79]" />
                           {sub.title}
                         </li>
                       ))}
@@ -319,7 +320,7 @@ export const HomePage: React.FC = () => {
               <div className="px-6 sm:px-8 pb-7 sm:pb-8">
                 <Link
                   to={`/services/${srv.category === 'interior_design' ? 'interior-design' : srv.category}`}
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#0F223D] hover:text-[#2563EB] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#162235] hover:text-[#1E4E79] transition-colors"
                 >
                   Explore Service <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -330,7 +331,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. EVERYTHING UNDER ONE ROOF (Dark Cinematic Section) */}
-      <section className="relative py-16 md:py-28 bg-[#091526] text-[#F3F7FC] overflow-hidden">
+      <section className="relative py-16 md:py-28 bg-[#0D1B2A] text-[#F6F7F9] overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(30,78,121,0.34),transparent_68%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8EB4DA]/35 to-transparent" />
         <DraftingGridOverlay dark />
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-16 items-end">
@@ -338,7 +341,7 @@ export const HomePage: React.FC = () => {
               <EyebrowReveal
                 light
                 text={settings.ecosystemSection?.eyebrow || 'EVERYTHING UNDER ONE ROOF'}
-                className="text-xs uppercase tracking-[0.25em] text-[#60A5FA]"
+                className="text-xs uppercase tracking-[0.25em] text-[#8EB4DA]"
               />
               <SplitTextReveal
                 as="h2"
@@ -350,21 +353,21 @@ export const HomePage: React.FC = () => {
               />
             </div>
             <EditorialTextFade delay={0.2} className="lg:col-span-5 space-y-5">
-              <p className="text-sm md:text-base text-[#F3F7FC]/70 leading-relaxed">
+              <p className="text-sm md:text-base text-[#F6F7F9]/70 leading-relaxed">
                 {settings.ecosystemSection?.description}
               </p>
               <Link
                 to="/ecosystem"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#60A5FA] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#8EB4DA] hover:text-white transition-colors"
               >
                 Explore Complete Ecosystem <ArrowRight className="w-4 h-4" />
               </Link>
             </EditorialTextFade>
           </div>
 
-          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#F3F7FC]/60">
+          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#F6F7F9]/60">
             <span>4 Integrated Pillars</span>
-            <span className="text-[#60A5FA]">Swipe →</span>
+            <span className="text-[#8EB4DA]">Swipe →</span>
           </div>
 
           <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6">
@@ -378,16 +381,16 @@ export const HomePage: React.FC = () => {
                 >
                   <Link
                     to={pillar.link}
-                    className="block h-full bg-white/[0.04] border border-white/10 hover:border-[#60A5FA] hover:-translate-y-1 p-7 sm:p-8 transition-all duration-300 group"
+                    className="block h-full bg-white/[0.04] border border-white/10 hover:border-[#8EB4DA] hover:-translate-y-1 p-7 sm:p-8 transition-all duration-300 group"
                   >
-                    <Icon className="w-6 h-6 text-[#60A5FA] mb-6" />
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#F3F7FC]/50 mb-2">
+                    <Icon className="w-6 h-6 text-[#8EB4DA] mb-6" />
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#F6F7F9]/50 mb-2">
                       {pillar.subtitle}
                     </p>
-                    <h3 className="font-display text-xl font-medium mb-3 group-hover:text-[#60A5FA] transition-colors">
+                    <h3 className="font-display text-xl font-medium mb-3 group-hover:text-[#8EB4DA] transition-colors">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-[#F3F7FC]/65 leading-relaxed">{pillar.desc}</p>
+                    <p className="text-sm text-[#F6F7F9]/65 leading-relaxed">{pillar.desc}</p>
                   </Link>
                 </Reveal>
               );
@@ -406,7 +409,7 @@ export const HomePage: React.FC = () => {
             <div>
               <EyebrowReveal
                 text="From Vision to Reality"
-                className="text-xs uppercase tracking-[0.25em] text-[#2563EB]"
+                className="text-xs uppercase tracking-[0.25em] text-[#1E4E79]"
               />
               <SplitTextReveal
                 as="h2"
@@ -417,14 +420,14 @@ export const HomePage: React.FC = () => {
             <EditorialTextFade delay={0.15}>
               <Link
                 to="/success-stories"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-[#0F223D]/25 px-6 py-3.5 hover:bg-[#091526] hover:text-white transition-colors self-start"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-[#162235]/25 px-6 py-3.5 hover:bg-[#0D1B2A] hover:text-white transition-colors self-start"
               >
                 Explore Success Stories <ArrowUpRight className="w-4 h-4" />
               </Link>
             </EditorialTextFade>
           </div>
 
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white border border-[#0F223D]/10 p-5 sm:p-6 md:p-10">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white border border-[#162235]/10 shadow-[0_12px_40px_rgba(13,27,42,0.05)] p-5 sm:p-6 md:p-10">
             <div className="lg:col-span-7">
               <BeforeAfterSlider
                 beforeUrl={leadStory.beforeImages?.[0]?.url || '/samples/story-before.svg'}
@@ -432,7 +435,7 @@ export const HomePage: React.FC = () => {
               />
             </div>
             <div className="lg:col-span-5 space-y-5">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#2563EB]">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#1E4E79]">
                 {leadStory.category} · {leadStory.location}
               </p>
               <SplitTextReveal
@@ -441,17 +444,17 @@ export const HomePage: React.FC = () => {
                 className="font-display text-2xl md:text-3xl font-medium leading-snug"
               />
               <EditorialTextFade delay={0.12} className="space-y-4">
-                <p className="text-sm text-[#526580] leading-relaxed">
-                  <strong className="text-[#0F223D]">Challenge:</strong> {leadStory.challenges}
+                <p className="text-sm text-[#59677B] leading-relaxed">
+                  <strong className="text-[#162235]">Challenge:</strong> {leadStory.challenges}
                 </p>
-                <p className="text-sm text-[#526580] leading-relaxed">
-                  <strong className="text-[#0F223D]">Outcome:</strong> {leadStory.finalOutcome}
+                <p className="text-sm text-[#59677B] leading-relaxed">
+                  <strong className="text-[#162235]">Outcome:</strong> {leadStory.finalOutcome}
                 </p>
               </EditorialTextFade>
               <div className="pt-2">
                 <Link
                   to={`/success-stories/${leadStory.slug}`}
-                  className="inline-flex items-center gap-2 bg-[#091526] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#2563EB] transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#0D1B2A] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#1E4E79] transition-colors"
                 >
                   Read Full Case Study <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -463,13 +466,13 @@ export const HomePage: React.FC = () => {
 
       {/* 7. HORIZONTAL PROJECT SHOWCASE */}
       {projects.length > 0 && (
-        <section className="py-12 md:py-16 bg-[#E6EEF8]/60 border-y border-[#0F223D]/10 overflow-hidden">
+        <section className="py-12 md:py-16 bg-gradient-to-b from-[#EBEFF4]/75 via-[#F1F4F8] to-[#F6F7F9] border-t border-[#162235]/10 overflow-hidden">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 mb-6 md:mb-8 flex flex-wrap items-center justify-between gap-2">
             <EyebrowReveal
               text="Portfolio Reel — Swipe →"
-              className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#526580]"
+              className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#59677B]"
             />
-            <Link to="/materials" className="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#2563EB] hover:underline">
+            <Link to="/materials" className="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#1E4E79] hover:underline">
               Material Library →
             </Link>
           </div>
@@ -481,18 +484,18 @@ export const HomePage: React.FC = () => {
                 data-cursor="VIEW"
                 className="shrink-0 w-[82vw] sm:w-[380px] snap-start group"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-[#091526]">
+                <div className="aspect-[16/10] overflow-hidden bg-[#0D1B2A] ring-1 ring-inset ring-[#162235]/10">
                   <img
                     src={resolveAssetUrl(p.coverImage?.url) || '/samples/hero-villa.jpg'}
                     alt={p.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover saturate-[0.94] contrast-[1.03] group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
                 <div className="pt-3 flex items-baseline justify-between gap-3">
-                  <span className="font-display text-base sm:text-lg font-medium group-hover:text-[#2563EB] truncate transition-colors">
+                  <span className="font-display text-base sm:text-lg font-medium group-hover:text-[#1E4E79] truncate transition-colors">
                     {p.title}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#526580] shrink-0">
+                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#59677B] shrink-0">
                     {p.location}
                   </span>
                 </div>
@@ -508,7 +511,7 @@ export const HomePage: React.FC = () => {
           <div className="max-w-2xl mb-10 md:mb-16">
             <EyebrowReveal
               text="Our Process"
-              className="text-xs uppercase tracking-[0.25em] text-[#2563EB]"
+              className="text-xs uppercase tracking-[0.25em] text-[#1E4E79]"
             />
             <SplitTextReveal
               as="h2"
@@ -516,9 +519,9 @@ export const HomePage: React.FC = () => {
               className="font-display text-3xl md:text-5xl font-medium mt-3"
             />
           </div>
-          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#526580]">
+          <div className="md:hidden mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#59677B]">
             <span>5 Execution Stages</span>
-            <span className="text-[#2563EB]">Swipe →</span>
+            <span className="text-[#1E4E79]">Swipe →</span>
           </div>
           <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-5 md:gap-6">
             {settings.processSteps.map((step, i) => (
@@ -528,22 +531,22 @@ export const HomePage: React.FC = () => {
                 whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="shrink-0 w-[76vw] sm:w-[54vw] md:w-auto snap-start relative pt-6 group bg-white/60 md:bg-transparent p-5 md:p-0 border border-[#0F223D]/10 md:border-0"
+                className="shrink-0 w-[76vw] sm:w-[54vw] md:w-auto snap-start relative pt-6 group bg-white/60 md:bg-transparent p-5 md:p-0 border border-[#162235]/10 md:border-0"
               >
                 <motion.span
                   initial={prefersReduced ? undefined : { scaleX: 0 }}
                   whileInView={prefersReduced ? undefined : { scaleX: 1 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#0F223D]/15 group-hover:bg-[#2563EB] origin-left transition-colors"
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-[#162235]/15 group-hover:bg-[#1E4E79] origin-left transition-colors"
                 />
-                <span className="editorial-serif text-4xl text-[#2563EB] block mb-4">
+                <span className="editorial-serif text-4xl text-[#1E4E79] block mb-4">
                   {step.stepNumber}
                 </span>
-                <h3 className="font-display text-lg font-medium mb-2 group-hover:text-[#2563EB] transition-colors">
+                <h3 className="font-display text-lg font-medium mb-2 group-hover:text-[#1E4E79] transition-colors">
                   {step.title}
                 </h3>
-                <p className="text-sm text-[#526580] leading-relaxed">{step.description}</p>
+                <p className="text-sm text-[#59677B] leading-relaxed">{step.description}</p>
               </motion.div>
             ))}
           </div>
@@ -552,14 +555,14 @@ export const HomePage: React.FC = () => {
 
       {/* 9. TESTIMONIALS */}
       {testimonials.length > 0 && (
-        <section className="py-16 md:py-24 bg-white border-t border-[#0F223D]/10">
+        <section className="py-16 md:py-24 bg-gradient-to-b from-white to-[#F6F7F9] border-t border-[#162235]/10">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="flex items-center justify-between mb-6 md:mb-10">
               <EyebrowReveal
                 text="Client Perspectives"
-                className="text-xs uppercase tracking-[0.25em] text-[#2563EB]"
+                className="text-xs uppercase tracking-[0.25em] text-[#1E4E79]"
               />
-              <span className="md:hidden text-[11px] uppercase tracking-[0.18em] text-[#2563EB]">
+              <span className="md:hidden text-[11px] uppercase tracking-[0.18em] text-[#1E4E79]">
                 Swipe →
               </span>
             </div>
@@ -568,18 +571,18 @@ export const HomePage: React.FC = () => {
                 <Reveal
                   key={t._id}
                   delay={idx * 0.1}
-                  className="shrink-0 w-[85vw] sm:w-[70vw] md:w-auto snap-start bg-[#F3F7FC] p-6 sm:p-8 md:p-10 space-y-5"
+                  className="shrink-0 w-[85vw] sm:w-[70vw] md:w-auto snap-start bg-white border border-[#162235]/10 shadow-[0_8px_28px_rgba(13,27,42,0.04)] p-6 sm:p-8 md:p-10 space-y-5"
                 >
-                  <p className="editorial-serif text-2xl md:text-3xl leading-snug text-[#0F223D]">
+                  <p className="editorial-serif text-2xl md:text-3xl leading-snug text-[#162235]">
                     “{t.quote}”
                   </p>
-                  <div className="flex items-center justify-between pt-4 border-t border-[#0F223D]/10">
+                  <div className="flex items-center justify-between pt-4 border-t border-[#162235]/10">
                     <div>
                       <p className="font-display font-medium text-sm">{t.clientName}</p>
-                      <p className="text-xs text-[#526580]">{t.designationOrLocation}</p>
+                      <p className="text-xs text-[#59677B]">{t.designationOrLocation}</p>
                     </div>
                     {t.isSampleContent && (
-                      <span className="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 bg-white text-[#526580]">
+                      <span className="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 bg-white text-[#59677B]">
                         Sample Placeholder
                       </span>
                     )}
@@ -592,10 +595,12 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* 10. FINAL CTA */}
-      <section className="py-20 md:py-32 bg-[#091526] text-[#F3F7FC]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 text-center space-y-6 md:space-y-8">
+      <section className="relative py-20 md:py-32 bg-[#0D1B2A] text-[#F6F7F9] overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,78,121,0.28),transparent_68%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8EB4DA]/35 to-transparent" />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 text-center space-y-6 md:space-y-8">
           <EditorialTextFade>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#60A5FA]">Start a Conversation</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-[#8EB4DA]">Start a Conversation</p>
           </EditorialTextFade>
           <SplitTextReveal
             as="h2"
@@ -608,7 +613,7 @@ export const HomePage: React.FC = () => {
           >
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-[#2563EB] text-white hover:bg-[#1D4ED8] px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-[#1E4E79] text-white hover:bg-[#163A5C] px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors"
             >
               Book a Consultation <ArrowRight className="w-4 h-4" />
             </Link>

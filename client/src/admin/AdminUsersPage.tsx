@@ -57,14 +57,14 @@ export const AdminUsersPage: React.FC = () => {
   return (
     <div className="space-y-10">
       <div>
-        <p className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">Security & Governance</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-[#1E4E79]">Security & Governance</p>
         <h1 className="font-display text-3xl font-medium mt-1">Users, Roles & Activity Logs</h1>
       </div>
 
       {user?.role === 'super_admin' && (
         <form
           onSubmit={handleCreateUser}
-          className="bg-white border border-[#0F223D]/10 p-6 space-y-4 text-xs"
+          className="bg-white border border-[#162235]/10 p-6 space-y-4 text-xs"
         >
           <h2 className="font-display text-lg font-medium">Create Staff / Admin Account</h2>
           {error && <p className="text-red-600">{error}</p>}
@@ -74,7 +74,7 @@ export const AdminUsersPage: React.FC = () => {
               placeholder="Full Name"
               value={newUser.name}
               onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-              className="border border-[#0F223D]/20 px-3 py-2"
+              className="border border-[#162235]/20 px-3 py-2"
             />
             <input
               required
@@ -82,7 +82,7 @@ export const AdminUsersPage: React.FC = () => {
               placeholder="Email"
               value={newUser.email}
               onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-              className="border border-[#0F223D]/20 px-3 py-2"
+              className="border border-[#162235]/20 px-3 py-2"
             />
             <input
               required
@@ -91,12 +91,12 @@ export const AdminUsersPage: React.FC = () => {
               placeholder="Password (min 8 chars)"
               value={newUser.password}
               onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-              className="border border-[#0F223D]/20 px-3 py-2"
+              className="border border-[#162235]/20 px-3 py-2"
             />
             <select
               value={newUser.role}
               onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-              className="border border-[#0F223D]/20 px-3 py-2"
+              className="border border-[#162235]/20 px-3 py-2"
             >
               {ROLES.map((r) => (
                 <option key={r} value={r}>
@@ -106,7 +106,7 @@ export const AdminUsersPage: React.FC = () => {
             </select>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 bg-[#091526] text-white px-4 py-2 uppercase tracking-wider hover:bg-[#2563EB]"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#0D1B2A] text-white px-4 py-2 uppercase tracking-wider hover:bg-[#1E4E79]"
             >
               <Plus className="w-3.5 h-3.5" /> Create User
             </button>
@@ -117,11 +117,11 @@ export const AdminUsersPage: React.FC = () => {
       {/* Mobile User Cards */}
       <div className="md:hidden space-y-3">
         {users.map((u) => (
-          <div key={u._id} className="bg-white border border-[#0F223D]/10 p-4 flex items-center justify-between gap-3 text-xs">
+          <div key={u._id} className="bg-white border border-[#162235]/10 p-4 flex items-center justify-between gap-3 text-xs">
             <div className="min-w-0">
               <p className="font-medium text-sm">{u.name}</p>
-              <p className="text-[#526580] truncate">{u.email}</p>
-              <p className="uppercase tracking-wider text-[#2563EB] mt-1">
+              <p className="text-[#59677B] truncate">{u.email}</p>
+              <p className="uppercase tracking-wider text-[#1E4E79] mt-1">
                 {u.role.replace(/_/g, ' ')}
               </p>
             </div>
@@ -129,7 +129,7 @@ export const AdminUsersPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleDelete(u._id)}
-                className="p-2 border border-[#0F223D]/15 text-red-600 shrink-0"
+                className="p-2 border border-[#162235]/15 text-red-600 shrink-0"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -138,9 +138,9 @@ export const AdminUsersPage: React.FC = () => {
         ))}
       </div>
 
-      <div className="hidden md:block bg-white border border-[#0F223D]/10 overflow-x-auto">
+      <div className="hidden md:block bg-white border border-[#162235]/10 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#F3F7FC] uppercase tracking-[0.14em] text-[#526580] border-b border-[#0F223D]/10">
+          <thead className="bg-[#F6F7F9] uppercase tracking-[0.14em] text-[#59677B] border-b border-[#162235]/10">
             <tr>
               <th className="p-4">Name</th>
               <th className="p-4">Email</th>
@@ -149,15 +149,15 @@ export const AdminUsersPage: React.FC = () => {
               <th className="p-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#0F223D]/10">
+          <tbody className="divide-y divide-[#162235]/10">
             {users.map((u) => (
               <tr key={u._id}>
                 <td className="p-4 font-medium">{u.name}</td>
-                <td className="p-4 text-[#526580]">{u.email}</td>
-                <td className="p-4 uppercase tracking-wider text-[#2563EB]">
+                <td className="p-4 text-[#59677B]">{u.email}</td>
+                <td className="p-4 uppercase tracking-wider text-[#1E4E79]">
                   {u.role.replace(/_/g, ' ')}
                 </td>
-                <td className="p-4 text-[#526580]">
+                <td className="p-4 text-[#59677B]">
                   {u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : 'Never'}
                 </td>
                 <td className="p-4 text-right">
@@ -178,19 +178,19 @@ export const AdminUsersPage: React.FC = () => {
       </div>
 
       {logs.length > 0 && (
-        <div className="bg-white border border-[#0F223D]/10 p-6 space-y-4">
+        <div className="bg-white border border-[#162235]/10 p-6 space-y-4">
           <h2 className="font-display text-lg font-medium">Audit & Activity Logs</h2>
-          <div className="divide-y divide-[#0F223D]/10 max-h-96 overflow-y-auto text-xs">
+          <div className="divide-y divide-[#162235]/10 max-h-96 overflow-y-auto text-xs">
             {logs.map((log) => (
               <div key={log._id} className="py-2.5 flex justify-between gap-4">
                 <div>
                   <span className="font-medium">{log.userName}</span>{' '}
-                  <span className="text-[#526580]">({log.userRole || 'system'})</span>{' '}
-                  <span className="text-[#2563EB] font-medium">{log.action}</span>{' '}
+                  <span className="text-[#59677B]">({log.userRole || 'system'})</span>{' '}
+                  <span className="text-[#1E4E79] font-medium">{log.action}</span>{' '}
                   <span>{log.module}</span>{' '}
-                  {log.targetLabel && <span className="text-[#526580]">— {log.targetLabel}</span>}
+                  {log.targetLabel && <span className="text-[#59677B]">— {log.targetLabel}</span>}
                 </div>
-                <span className="text-[#526580] shrink-0">
+                <span className="text-[#59677B] shrink-0">
                   {new Date(log.createdAt).toLocaleString()}
                 </span>
               </div>

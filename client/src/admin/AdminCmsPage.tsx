@@ -17,7 +17,7 @@ export const AdminCmsPage: React.FC = () => {
   }, []);
 
   if (!settingsForm) {
-    return <div className="py-12 text-sm text-[#526580]">Loading CMS configuration...</div>;
+    return <div className="py-12 text-sm text-[#59677B]">Loading CMS configuration...</div>;
   }
 
   const handleSave = async (e: React.FormEvent) => {
@@ -35,12 +35,12 @@ export const AdminCmsPage: React.FC = () => {
     <form onSubmit={handleSave} className="space-y-10 max-w-5xl">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">Dynamic Content & SEO</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#1E4E79]">Dynamic Content & SEO</p>
           <h1 className="font-display text-3xl font-medium mt-1">Website CMS & Settings</h1>
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 bg-[#091526] text-white px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#2563EB]"
+          className="inline-flex items-center gap-2 bg-[#0D1B2A] text-white px-6 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#1E4E79]"
         >
           {saved ? <Check className="w-4 h-4" /> : <Save className="w-4 h-4" />}
           {saved ? 'Saved Changes' : 'Publish Changes'}
@@ -48,72 +48,72 @@ export const AdminCmsPage: React.FC = () => {
       </div>
 
       {/* Brand & Contact */}
-      <div className="bg-white border border-[#0F223D]/10 p-6 space-y-4 text-xs">
-        <h2 className="font-display text-lg font-medium border-b border-[#0F223D]/10 pb-2">
+      <div className="bg-white border border-[#162235]/10 p-6 space-y-4 text-xs">
+        <h2 className="font-display text-lg font-medium border-b border-[#162235]/10 pb-2">
           Brand, Contact & WhatsApp
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Brand Name</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Brand Name</label>
             <input
               value={settingsForm.brandName || ''}
               onChange={(e) => setSettingsForm({ ...settingsForm, brandName: e.target.value })}
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Short Header Mark</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Short Header Mark</label>
             <input
               value={settingsForm.shortName || ''}
               onChange={(e) => setSettingsForm({ ...settingsForm, shortName: e.target.value })}
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Studio Email</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Studio Email</label>
             <input
               value={settingsForm.email || ''}
               onChange={(e) => setSettingsForm({ ...settingsForm, email: e.target.value })}
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Primary Phone</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Primary Phone</label>
             <input
               value={settingsForm.phone || ''}
               onChange={(e) => setSettingsForm({ ...settingsForm, phone: e.target.value })}
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">WhatsApp Business Number</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">WhatsApp Business Number</label>
             <input
               value={settingsForm.whatsappNumber || ''}
               onChange={(e) => setSettingsForm({ ...settingsForm, whatsappNumber: e.target.value })}
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">WhatsApp Default Message</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">WhatsApp Default Message</label>
             <input
               value={settingsForm.whatsappDefaultMessage || ''}
               onChange={(e) =>
                 setSettingsForm({ ...settingsForm, whatsappDefaultMessage: e.target.value })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
         </div>
       </div>
 
       {/* Homepage Hero & Sections */}
-      <div className="bg-white border border-[#0F223D]/10 p-6 space-y-4 text-xs">
-        <h2 className="font-display text-lg font-medium border-b border-[#0F223D]/10 pb-2">
+      <div className="bg-white border border-[#162235]/10 p-6 space-y-4 text-xs">
+        <h2 className="font-display text-lg font-medium border-b border-[#162235]/10 pb-2">
           Homepage Hero & Storytelling
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Hero Eyebrow</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Hero Eyebrow</label>
             <input
               value={settingsForm.hero?.eyebrow || ''}
               onChange={(e) =>
@@ -122,11 +122,11 @@ export const AdminCmsPage: React.FC = () => {
                   hero: { ...settingsForm.hero, eyebrow: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Hero Background URL</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Hero Background URL</label>
             <input
               value={settingsForm.hero?.backgroundImage || ''}
               onChange={(e) =>
@@ -135,11 +135,11 @@ export const AdminCmsPage: React.FC = () => {
                   hero: { ...settingsForm.hero, backgroundImage: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Hero Headline</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Hero Headline</label>
             <input
               value={settingsForm.hero?.headline || ''}
               onChange={(e) =>
@@ -148,11 +148,11 @@ export const AdminCmsPage: React.FC = () => {
                   hero: { ...settingsForm.hero, headline: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Hero Subheadline</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Hero Subheadline</label>
             <textarea
               rows={2}
               value={settingsForm.hero?.subheadline || ''}
@@ -162,7 +162,7 @@ export const AdminCmsPage: React.FC = () => {
                   hero: { ...settingsForm.hero, subheadline: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
         </div>
@@ -170,12 +170,12 @@ export const AdminCmsPage: React.FC = () => {
 
       {/* About Page CMS */}
       {aboutPage && (
-        <div className="bg-white border border-[#0F223D]/10 p-6 space-y-4 text-xs">
-          <h2 className="font-display text-lg font-medium border-b border-[#0F223D]/10 pb-2">
+        <div className="bg-white border border-[#162235]/10 p-6 space-y-4 text-xs">
+          <h2 className="font-display text-lg font-medium border-b border-[#162235]/10 pb-2">
             About Us Page Content
           </h2>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Studio Story</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Studio Story</label>
             <textarea
               rows={3}
               value={aboutPage.sections?.story || ''}
@@ -185,12 +185,12 @@ export const AdminCmsPage: React.FC = () => {
                   sections: { ...aboutPage.sections, story: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block uppercase tracking-wider text-[#526580] mb-1">Vision</label>
+              <label className="block uppercase tracking-wider text-[#59677B] mb-1">Vision</label>
               <textarea
                 rows={3}
                 value={aboutPage.sections?.vision || ''}
@@ -200,11 +200,11 @@ export const AdminCmsPage: React.FC = () => {
                     sections: { ...aboutPage.sections, vision: e.target.value },
                   })
                 }
-                className="w-full border border-[#0F223D]/20 px-3 py-2"
+                className="w-full border border-[#162235]/20 px-3 py-2"
               />
             </div>
             <div>
-              <label className="block uppercase tracking-wider text-[#526580] mb-1">Mission</label>
+              <label className="block uppercase tracking-wider text-[#59677B] mb-1">Mission</label>
               <textarea
                 rows={3}
                 value={aboutPage.sections?.mission || ''}
@@ -214,7 +214,7 @@ export const AdminCmsPage: React.FC = () => {
                     sections: { ...aboutPage.sections, mission: e.target.value },
                   })
                 }
-                className="w-full border border-[#0F223D]/20 px-3 py-2"
+                className="w-full border border-[#162235]/20 px-3 py-2"
               />
             </div>
           </div>
@@ -222,13 +222,13 @@ export const AdminCmsPage: React.FC = () => {
       )}
 
       {/* SEO Defaults */}
-      <div className="bg-white border border-[#0F223D]/10 p-6 space-y-4 text-xs">
-        <h2 className="font-display text-lg font-medium border-b border-[#0F223D]/10 pb-2">
+      <div className="bg-white border border-[#162235]/10 p-6 space-y-4 text-xs">
+        <h2 className="font-display text-lg font-medium border-b border-[#162235]/10 pb-2">
           Global SEO & Footer
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Default Meta Title</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Default Meta Title</label>
             <input
               value={settingsForm.seoDefaults?.metaTitle || ''}
               onChange={(e) =>
@@ -237,11 +237,11 @@ export const AdminCmsPage: React.FC = () => {
                   seoDefaults: { ...settingsForm.seoDefaults, metaTitle: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Footer Copyright</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Footer Copyright</label>
             <input
               value={settingsForm.footer?.copyright || ''}
               onChange={(e) =>
@@ -250,11 +250,11 @@ export const AdminCmsPage: React.FC = () => {
                   footer: { ...settingsForm.footer, copyright: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="block uppercase tracking-wider text-[#526580] mb-1">Default Meta Description</label>
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">Default Meta Description</label>
             <textarea
               rows={2}
               value={settingsForm.seoDefaults?.metaDescription || ''}
@@ -264,7 +264,7 @@ export const AdminCmsPage: React.FC = () => {
                   seoDefaults: { ...settingsForm.seoDefaults, metaDescription: e.target.value },
                 })
               }
-              className="w-full border border-[#0F223D]/20 px-3 py-2"
+              className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
         </div>

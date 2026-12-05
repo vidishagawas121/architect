@@ -51,14 +51,14 @@ export const AdminMediaPage: React.FC = () => {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">Centralized Assets</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#1E4E79]">Centralized Assets</p>
           <h1 className="font-display text-3xl font-medium mt-1">Media Library</h1>
         </div>
         <div className="flex items-center gap-3">
           <select
             value={uploadCat}
             onChange={(e) => setUploadCat(e.target.value)}
-            className="bg-white border border-[#0F223D]/20 px-3 py-2.5 text-xs"
+            className="bg-white border border-[#162235]/20 px-3 py-2.5 text-xs"
           >
             <option value="project">Project</option>
             <option value="interior">Interior</option>
@@ -67,7 +67,7 @@ export const AdminMediaPage: React.FC = () => {
             <option value="team">Team</option>
             <option value="cms">CMS / Hero</option>
           </select>
-          <label className="inline-flex items-center gap-2 bg-[#091526] text-white px-5 py-3 text-xs uppercase tracking-[0.16em] cursor-pointer hover:bg-[#2563EB]">
+          <label className="inline-flex items-center gap-2 bg-[#0D1B2A] text-white px-5 py-3 text-xs uppercase tracking-[0.16em] cursor-pointer hover:bg-[#1E4E79]">
             <Upload className="w-4 h-4" />
             <span>{uploading ? 'Uploading...' : 'Upload File'}</span>
             <input type="file" accept="image/*,video/*,.pdf" className="hidden" onChange={handleUpload} />
@@ -82,7 +82,7 @@ export const AdminMediaPage: React.FC = () => {
             type="button"
             onClick={() => setCategory(c)}
             className={`px-4 py-2 text-xs uppercase tracking-[0.16em] border ${
-              category === c ? 'bg-[#091526] text-white border-[#091526]' : 'bg-white border-[#0F223D]/15'
+              category === c ? 'bg-[#0D1B2A] text-white border-[#0D1B2A]' : 'bg-white border-[#162235]/15'
             }`}
           >
             {c.replace('_', ' ')}
@@ -92,8 +92,8 @@ export const AdminMediaPage: React.FC = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         {items.map((item) => (
-          <div key={item._id} className="bg-white border border-[#0F223D]/10 overflow-hidden flex flex-col">
-            <div className="aspect-[4/3] bg-[#091526] flex items-center justify-center overflow-hidden">
+          <div key={item._id} className="bg-white border border-[#162235]/10 overflow-hidden flex flex-col">
+            <div className="aspect-[4/3] bg-[#0D1B2A] flex items-center justify-center overflow-hidden">
               {item.resourceType === 'video' ? (
                 <video src={resolveAssetUrl(item.url)} controls className="w-full h-full object-cover" />
               ) : (
@@ -107,15 +107,15 @@ export const AdminMediaPage: React.FC = () => {
             <div className="p-4 space-y-2 text-xs flex-1 flex flex-col justify-between">
               <div>
                 <p className="font-medium truncate">{item.title}</p>
-                <p className="text-[10px] uppercase tracking-wider text-[#526580]">
+                <p className="text-[10px] uppercase tracking-wider text-[#59677B]">
                   {item.category} · {item.storageProvider}
                 </p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-[#0F223D]/10">
+              <div className="flex items-center justify-between pt-2 border-t border-[#162235]/10">
                 <button
                   type="button"
                   onClick={() => copyUrl(item._id, item.url)}
-                  className="inline-flex items-center gap-1 text-[#2563EB] hover:underline"
+                  className="inline-flex items-center gap-1 text-[#1E4E79] hover:underline"
                 >
                   {copiedId === item._id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedId === item._id ? 'Copied' : 'Copy Path'}</span>

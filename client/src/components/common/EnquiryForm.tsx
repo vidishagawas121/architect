@@ -90,16 +90,16 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
   if (submitted) {
     const waText = `Hello Northway Team, I just submitted an enquiry on your website.\nName: ${submitted.fullName}\nService: ${submitted.serviceInterested}\nCity: ${submitted.city || 'Not specified'}\nDetails: ${submitted.message}`;
     return (
-      <div className="bg-white border border-[#0F223D]/10 p-8 md:p-12 space-y-6">
-        <div className="w-12 h-12 bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center">
+      <div className="bg-white border border-[#162235]/10 p-8 md:p-12 space-y-6">
+        <div className="w-12 h-12 bg-[#1E4E79]/10 text-[#1E4E79] flex items-center justify-center">
           <CheckCircle2 className="w-6 h-6" />
         </div>
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#2563EB]">Enquiry Received</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-[#1E4E79]">Enquiry Received</p>
           <h3 className="font-display text-2xl md:text-3xl font-medium mt-2">
             Thank you, {submitted.fullName}.
           </h3>
-          <p className="text-sm text-[#526580] mt-3 leading-relaxed">
+          <p className="text-sm text-[#59677B] mt-3 leading-relaxed">
             Your enquiry for <strong>{submitted.serviceInterested}</strong> has been logged with our
             studio team. We will reach out via {submitted.preferredContactMethod} shortly.
           </p>
@@ -109,14 +109,14 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
             href={getWhatsAppUrl(settings.whatsappNumber, waText)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#091526] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#2563EB] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#0D1B2A] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#1E4E79] transition-colors"
           >
             <MessageCircle className="w-4 h-4" /> Continue on WhatsApp
           </a>
           <button
             type="button"
             onClick={() => setSubmitted(null)}
-            className="border border-[#0F223D]/20 px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:border-[#0F223D]"
+            className="border border-[#162235]/20 px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:border-[#162235]"
           >
             Submit Another Enquiry
           </button>
@@ -132,7 +132,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white border border-[#0F223D]/10 p-6 md:p-10 space-y-6"
+      className="bg-white border border-[#162235]/10 p-6 md:p-10 space-y-6"
     >
       {serverError && (
         <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3">
@@ -142,60 +142,60 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             Full Name *
           </label>
           <input
             {...register('fullName')}
             placeholder="Your full name"
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           />
           {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName.message}</p>}
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             Phone / WhatsApp *
           </label>
           <input
             {...register('phone')}
             placeholder="+91 98XXX XXXXX"
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           />
           {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone.message}</p>}
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             Email Address *
           </label>
           <input
             {...register('email')}
             type="email"
             placeholder="you@example.com"
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           />
           {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>}
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             City / Project Location
           </label>
           <input
             {...register('city')}
             placeholder="e.g., Pune, Parner, Mumbai"
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             Service Interested In *
           </label>
           <select
             {...register('serviceInterested')}
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           >
             <option value="Architecture">Architecture</option>
             <option value="Interior Design">Interior Design</option>
@@ -208,12 +208,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             Project Type
           </label>
           <select
             {...register('projectType')}
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           >
             <option value="Residential Bungalow">Residential Bungalow / Villa</option>
             <option value="Apartment Interior">Apartment Interior</option>
@@ -225,37 +225,37 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             Approximate Area (Optional)
           </label>
           <input
             {...register('approximateArea')}
             placeholder="e.g., 2,800 sq.ft"
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+          <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
             Estimated Budget Range (Optional)
           </label>
           <input
             {...register('budgetRange')}
             placeholder="e.g., ₹35L – ₹60L"
-            className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+            className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+        <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
           Preferred Contact Method
         </label>
         <div className="flex flex-wrap gap-3">
           {(['Phone', 'WhatsApp', 'Email'] as const).map((method) => (
             <label
               key={method}
-              className="inline-flex items-center gap-2 border border-[#0F223D]/15 px-4 py-2 text-xs uppercase tracking-[0.16em] cursor-pointer"
+              className="inline-flex items-center gap-2 border border-[#162235]/15 px-4 py-2 text-xs uppercase tracking-[0.16em] cursor-pointer"
             >
               <input type="radio" value={method} {...register('preferredContactMethod')} />
               <span>{method}</span>
@@ -265,23 +265,23 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
       </div>
 
       <div>
-        <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+        <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
           Project Brief & Requirements *
         </label>
         <textarea
           {...register('message')}
           rows={4}
           placeholder="Tell us about your plot, space, timeline, or material requirements..."
-          className="w-full border border-[#0F223D]/20 bg-[#F3F7FC]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]"
+          className="w-full border border-[#162235]/20 bg-[#F6F7F9]/40 px-4 py-3 text-sm focus:outline-none focus:border-[#1E4E79]"
         />
         {errors.message && <p className="text-xs text-red-600 mt-1">{errors.message.message}</p>}
       </div>
 
       <div>
-        <label className="block text-[11px] uppercase tracking-[0.18em] text-[#526580] mb-2">
+        <label className="block text-[11px] uppercase tracking-[0.18em] text-[#59677B] mb-2">
           Reference Images / Site Plan (Optional, max 3 files)
         </label>
-        <label className="inline-flex items-center gap-2 border border-dashed border-[#0F223D]/30 px-4 py-3 text-xs text-[#526580] cursor-pointer hover:border-[#2563EB]">
+        <label className="inline-flex items-center gap-2 border border-dashed border-[#162235]/30 px-4 py-3 text-xs text-[#59677B] cursor-pointer hover:border-[#1E4E79]">
           <Paperclip className="w-4 h-4" />
           <span>{files.length ? `${files.length} file(s) selected` : 'Attach images or PDF plan'}</span>
           <input
@@ -298,7 +298,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 bg-[#091526] text-[#F3F7FC] hover:bg-[#2563EB] px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 bg-[#0D1B2A] text-[#F6F7F9] hover:bg-[#1E4E79] px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors disabled:opacity-50"
         >
           {isSubmitting ? 'Submitting...' : 'Submit Consultation Enquiry'}
           <ArrowRight className="w-4 h-4" />
@@ -307,9 +307,9 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
           href={getWhatsAppUrl(settings.whatsappNumber, quickWaMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 border border-[#0F223D]/25 px-6 py-4 text-xs uppercase tracking-[0.18em] hover:border-[#0F223D]"
+          className="inline-flex items-center justify-center gap-2 border border-[#162235]/25 px-6 py-4 text-xs uppercase tracking-[0.18em] hover:border-[#162235]"
         >
-          <MessageCircle className="w-4 h-4 text-[#2563EB]" /> WhatsApp Directly
+          <MessageCircle className="w-4 h-4 text-[#1E4E79]" /> WhatsApp Directly
         </a>
       </div>
     </form>

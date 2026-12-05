@@ -69,7 +69,7 @@ const SPATIAL_MOODS: SpatialMood[] = [
         name: 'Terracotta Lime Plaster',
         finish: 'Hand-Troweled Velvet',
         image: '/samples/material-terracotta-plaster.jpg',
-        hex: '#2563EB',
+        hex: '#1E4E79',
       },
       {
         role: 'Lighting Accent',
@@ -122,8 +122,8 @@ const SPATIAL_MOODS: SpatialMood[] = [
 ];
 
 export const DraftingGridOverlay: React.FC<{ dark?: boolean }> = ({ dark = false }) => {
-  const lineClass = dark ? 'bg-white/[0.05]' : 'bg-[#0F223D]/[0.05]';
-  const tickClass = dark ? 'text-white/25' : 'text-[#0F223D]/25';
+  const lineClass = dark ? 'bg-white/[0.05]' : 'bg-[#162235]/[0.05]';
+  const tickClass = dark ? 'text-white/25' : 'text-[#162235]/25';
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -154,24 +154,24 @@ export const ArchitecturalScrollRuler: React.FC = () => {
       aria-hidden="true"
       className="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-2 pointer-events-none select-none"
     >
-      <span className="text-[9px] font-mono tracking-[0.2em] text-[#526580] [writing-mode:vertical-rl]">
+      <span className="text-[9px] font-mono tracking-[0.2em] text-[#59677B] [writing-mode:vertical-rl]">
         EL. 00
       </span>
-      <div className="relative w-[1px] h-32 bg-[#0F223D]/15">
+      <div className="relative w-[1px] h-32 bg-[#162235]/15">
         {/* Drafting scale ticks */}
         {[0, 25, 50, 75, 100].map((pct) => (
           <span
             key={pct}
             style={{ top: `${pct}%` }}
-            className="absolute -left-1 w-2 h-[1px] bg-[#0F223D]/20"
+            className="absolute -left-1 w-2 h-[1px] bg-[#162235]/20"
           />
         ))}
         <motion.span
           style={{ top: indicatorTop }}
-          className="absolute -left-[3px] -translate-y-1/2 w-[7px] h-[7px] bg-[#2563EB] rotate-45"
+          className="absolute -left-[3px] -translate-y-1/2 w-[7px] h-[7px] bg-[#1E4E79] rotate-45"
         />
       </div>
-      <span className="text-[9px] font-mono tracking-[0.2em] text-[#526580] [writing-mode:vertical-rl]">
+      <span className="text-[9px] font-mono tracking-[0.2em] text-[#59677B] [writing-mode:vertical-rl]">
         SECT. A
       </span>
     </aside>
@@ -180,11 +180,11 @@ export const ArchitecturalScrollRuler: React.FC = () => {
 
 export const MaterialAtelierSection: React.FC = () => {
   const [activeMoodIdx, setActiveMoodIdx] = useState(0);
-  const [lightingMode, setLightingMode] = useState<'daylight' | 'warm'>('warm');
+  const [lightingMode, setLightingMode] = useState<'daylight' | 'warm'>('daylight');
   const mood = SPATIAL_MOODS[activeMoodIdx];
 
   return (
-    <section className="relative py-16 md:py-28 bg-[#E6EEF8]/45 border-y border-[#0F223D]/10 overflow-hidden">
+    <section className="relative py-16 md:py-28 bg-gradient-to-b from-[#EBEFF4]/80 via-[#F2F4F8] to-[#F6F7F9] border-t border-[#162235]/10 overflow-hidden">
       <DraftingGridOverlay />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
@@ -192,7 +192,7 @@ export const MaterialAtelierSection: React.FC = () => {
           <div className="space-y-3 max-w-2xl">
             <EyebrowReveal
               text="Interior Design Atelier · Interactive Material Board"
-              className="text-xs uppercase tracking-[0.24em] text-[#2563EB]"
+              className="text-xs uppercase tracking-[0.24em] text-[#1E4E79]"
             />
             <SplitTextReveal
               as="h2"
@@ -203,17 +203,17 @@ export const MaterialAtelierSection: React.FC = () => {
 
           {/* Lighting Temperature Toggle */}
           <EditorialTextFade className="flex flex-col items-start lg:items-end gap-2">
-            <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#526580]">
+            <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#59677B]">
               Simulate Lighting Temperature
             </span>
-            <div className="inline-flex bg-white border border-[#0F223D]/15 p-1">
+            <div className="inline-flex bg-white border border-[#162235]/15 p-1">
               <button
                 type="button"
                 onClick={() => setLightingMode('daylight')}
                 className={`inline-flex items-center gap-2 px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition-colors ${
                   lightingMode === 'daylight'
-                    ? 'bg-[#091526] text-white'
-                    : 'text-[#526580] hover:text-[#0F223D]'
+                    ? 'bg-[#0D1B2A] text-white'
+                    : 'text-[#59677B] hover:text-[#162235]'
                 }`}
               >
                 <Sun className="w-3.5 h-3.5" /> 5000K Daylight
@@ -223,8 +223,8 @@ export const MaterialAtelierSection: React.FC = () => {
                 onClick={() => setLightingMode('warm')}
                 className={`inline-flex items-center gap-2 px-4 py-2 text-[11px] uppercase tracking-[0.16em] transition-colors ${
                   lightingMode === 'warm'
-                    ? 'bg-[#2563EB] text-white'
-                    : 'text-[#526580] hover:text-[#0F223D]'
+                    ? 'bg-[#1E4E79] text-white'
+                    : 'text-[#59677B] hover:text-[#162235]'
                 }`}
               >
                 <Moon className="w-3.5 h-3.5" /> 2700K Cove Glow
@@ -242,13 +242,13 @@ export const MaterialAtelierSection: React.FC = () => {
               onClick={() => setActiveMoodIdx(idx)}
               className={`shrink-0 px-5 py-3 text-left border transition-all ${
                 activeMoodIdx === idx
-                  ? 'bg-[#091526] text-[#F3F7FC] border-[#091526]'
-                  : 'bg-white border-[#0F223D]/15 hover:border-[#2563EB]'
+                  ? 'bg-[#0D1B2A] text-[#F6F7F9] border-[#0D1B2A]'
+                  : 'bg-white border-[#162235]/15 hover:border-[#1E4E79]'
               }`}
             >
               <span
                 className={`block text-[10px] font-mono tracking-[0.2em] ${
-                  activeMoodIdx === idx ? 'text-[#2563EB]' : 'text-[#526580]'
+                  activeMoodIdx === idx ? 'text-[#8EB4DA]' : 'text-[#59677B]'
                 }`}
               >
                 {m.code}
@@ -259,10 +259,10 @@ export const MaterialAtelierSection: React.FC = () => {
         </div>
 
         {/* Interactive Board */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-[#0F223D]/10 p-5 sm:p-8 md:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-[#162235]/10 shadow-[0_12px_40px_rgba(13,27,42,0.05)] p-5 sm:p-8 md:p-10">
           {/* Spatial Lighting Preview */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#091526]">
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#0D1B2A] ring-1 ring-inset ring-[#162235]/10">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={`${mood.id}-${lightingMode}`}
@@ -276,15 +276,15 @@ export const MaterialAtelierSection: React.FC = () => {
                   style={{
                     filter:
                       lightingMode === 'warm'
-                        ? 'sepia(0.14) saturate(1.12) brightness(0.95)'
-                        : 'contrast(1.03) brightness(1.04) saturate(0.95)',
+                        ? 'sepia(0.08) saturate(1.02) brightness(0.97)'
+                        : 'contrast(1.03) brightness(1.02) saturate(0.92)',
                   }}
                 />
               </AnimatePresence>
 
               {/* Architectural HUD Callout */}
-              <div className="absolute top-3 left-3 bg-[#091526]/85 text-[#F3F7FC] px-3 py-1.5 text-[10px] font-mono tracking-[0.18em] uppercase backdrop-blur-sm flex items-center gap-2">
-                <Compass className="w-3 h-3 text-[#2563EB]" />
+              <div className="absolute top-3 left-3 bg-[#0D1B2A]/85 text-[#F6F7F9] px-3 py-1.5 text-[10px] font-mono tracking-[0.18em] uppercase backdrop-blur-sm flex items-center gap-2 border border-white/10">
+                <Compass className="w-3 h-3 text-[#8EB4DA]" />
                 <span>{lightingMode === 'warm' ? '2700K · Evening Scene' : '5000K · Natural Daylight'}</span>
               </div>
 
@@ -293,12 +293,12 @@ export const MaterialAtelierSection: React.FC = () => {
               <span className="absolute bottom-3 right-3 w-4 h-4 border-r border-b border-white/60" />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#526580]">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#59677B]">
               <span className="font-mono uppercase tracking-[0.16em]">
-                Typology: <strong className="text-[#0F223D]">{mood.typology}</strong>
+                Typology: <strong className="text-[#162235]">{mood.typology}</strong>
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
-                <Layers className="w-3.5 h-3.5 text-[#2563EB]" />
+                <Layers className="w-3.5 h-3.5 text-[#1E4E79]" />
                 {mood.swatches.length} Curated Layers
               </span>
             </div>
@@ -307,16 +307,16 @@ export const MaterialAtelierSection: React.FC = () => {
           {/* Physical Swatch Board */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
             <div className="space-y-3">
-              <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#2563EB]">
+              <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#1E4E79]">
                 {mood.code} · Material Specification
               </p>
               <h3 className="font-display text-2xl md:text-3xl font-medium">{mood.title}</h3>
-              <p className="text-sm text-[#526580] leading-relaxed">{mood.description}</p>
+              <p className="text-sm text-[#59677B] leading-relaxed">{mood.description}</p>
             </div>
 
-            <div className="flex items-center justify-between md:hidden text-[10px] font-mono uppercase tracking-[0.18em] text-[#526580]">
+            <div className="flex items-center justify-between md:hidden text-[10px] font-mono uppercase tracking-[0.18em] text-[#59677B]">
               <span>Material Swatches</span>
-              <span className="text-[#2563EB]">Swipe →</span>
+              <span className="text-[#1E4E79]">Swipe →</span>
             </div>
             <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3.5 -mx-5 px-5 pb-1 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-4">
               {mood.swatches.map((swatch) => (
@@ -324,9 +324,9 @@ export const MaterialAtelierSection: React.FC = () => {
                   key={swatch.name}
                   to="/materials"
                   data-cursor="INSPECT"
-                  className="shrink-0 w-[64vw] sm:w-[44vw] md:w-auto snap-start group border border-[#0F223D]/10 hover:border-[#2563EB] transition-colors bg-[#F3F7FC]/50 overflow-hidden"
+                  className="shrink-0 w-[64vw] sm:w-[44vw] md:w-auto snap-start group border border-[#162235]/10 hover:border-[#1E4E79] transition-colors bg-[#F6F7F9]/50 overflow-hidden"
                 >
-                  <div className="aspect-[4/3] overflow-hidden relative bg-[#091526]">
+                  <div className="aspect-[4/3] overflow-hidden relative bg-[#0D1B2A]">
                     <img
                       src={swatch.image}
                       alt={swatch.name}
@@ -334,8 +334,8 @@ export const MaterialAtelierSection: React.FC = () => {
                       style={{
                         filter:
                           lightingMode === 'warm'
-                            ? 'sepia(0.12) brightness(0.96)'
-                            : 'brightness(1.03)',
+                            ? 'sepia(0.07) brightness(0.97)'
+                            : 'contrast(1.02) saturate(0.93) brightness(1.02)',
                       }}
                     />
                     <span
@@ -344,26 +344,26 @@ export const MaterialAtelierSection: React.FC = () => {
                     />
                   </div>
                   <div className="p-3 space-y-0.5">
-                    <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#2563EB]">
+                    <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#1E4E79]">
                       {swatch.role}
                     </p>
                     <p className="font-display text-sm font-medium leading-snug">{swatch.name}</p>
-                    <p className="text-[11px] text-[#526580]">{swatch.finish}</p>
+                    <p className="text-[11px] text-[#59677B]">{swatch.finish}</p>
                   </div>
                 </Link>
               ))}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-[#0F223D]/10">
+            <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-[#162235]/10">
               <Link
                 to={`/contact?service=${encodeURIComponent('Turnkey Interior')}`}
-                className="inline-flex items-center justify-center gap-2 bg-[#091526] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#2563EB] transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-[#0D1B2A] text-white px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:bg-[#1E4E79] transition-colors"
               >
                 Specify This Palette <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/materials"
-                className="inline-flex items-center justify-center gap-2 border border-[#0F223D]/20 px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:border-[#0F223D]"
+                className="inline-flex items-center justify-center gap-2 border border-[#162235]/20 px-6 py-3.5 text-xs uppercase tracking-[0.18em] hover:border-[#162235]"
               >
                 Open Full Material Library
               </Link>

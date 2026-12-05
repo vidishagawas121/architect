@@ -23,7 +23,7 @@ const AdminUsersPage = lazy(() => import('./admin/AdminUsersPage').then((m) => (
 const AdminResourcePage = lazy(() => import('./admin/AdminResourcePage').then((m) => ({ default: m.AdminResourcePage })));
 
 const RouteFallback = () => (
-  <div className="min-h-screen flex items-center justify-center bg-[#F3F7FC] text-xs uppercase tracking-[0.2em] text-[#526580]">
+  <div className="min-h-screen flex items-center justify-center bg-[#F6F7F9] text-xs uppercase tracking-[0.2em] text-[#59677B]">
     Loading Northway Studio...
   </div>
 );

@@ -53,13 +53,13 @@ export const ProjectsPage: React.FC = () => {
       />
 
       <section className="py-12 md:py-20 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
-        <p className="text-xs uppercase tracking-[0.25em] text-[#2563EB]">Portfolio</p>
+        <p className="text-xs uppercase tracking-[0.25em] text-[#1E4E79]">Portfolio</p>
         <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-medium mt-3 md:mt-4 max-w-4xl">
           Selected Architecture, Interior & Construction Works
         </h1>
 
         {/* Filters */}
-        <div className="mt-8 md:mt-12 pb-6 md:pb-8 border-b border-[#0F223D]/10 flex flex-col lg:flex-row gap-4 justify-between">
+        <div className="mt-8 md:mt-12 pb-6 md:pb-8 border-b border-[#162235]/10 flex flex-col lg:flex-row gap-4 justify-between">
           <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-5 px-5 sm:mx-0 sm:px-0 pb-1">
             {[
               { key: 'all', label: 'All Projects' },
@@ -74,8 +74,8 @@ export const ProjectsPage: React.FC = () => {
                 onClick={() => setCategory(cat.key)}
                 className={`shrink-0 px-4 py-2.5 text-xs uppercase tracking-[0.16em] border transition-colors ${
                   category === cat.key
-                    ? 'bg-[#091526] text-white border-[#091526]'
-                    : 'bg-white border-[#0F223D]/15 hover:border-[#0F223D]'
+                    ? 'bg-[#0D1B2A] text-white border-[#0D1B2A]'
+                    : 'bg-white border-[#162235]/15 hover:border-[#162235]'
                 }`}
               >
                 {cat.label}
@@ -87,7 +87,7 @@ export const ProjectsPage: React.FC = () => {
             <select
               value={typology}
               onChange={(e) => setTypology(e.target.value)}
-              className="bg-white border border-[#0F223D]/15 px-3 py-2.5 text-xs uppercase tracking-[0.14em]"
+              className="bg-white border border-[#162235]/15 px-3 py-2.5 text-xs uppercase tracking-[0.14em]"
             >
               <option value="all">All Typologies</option>
               <option value="residential">Residential</option>
@@ -100,7 +100,7 @@ export const ProjectsPage: React.FC = () => {
             <select
               value={locationFilter}
               onChange={(e) => setLocationFilter(e.target.value)}
-              className="bg-white border border-[#0F223D]/15 px-3 py-2.5 text-xs uppercase tracking-[0.14em]"
+              className="bg-white border border-[#162235]/15 px-3 py-2.5 text-xs uppercase tracking-[0.14em]"
             >
               <option value="all">All Locations</option>
               {locations.map((loc) => (
@@ -115,7 +115,7 @@ export const ProjectsPage: React.FC = () => {
                 e.preventDefault();
                 fetchProjects(1, false);
               }}
-              className="col-span-2 flex border border-[#0F223D]/15 bg-white"
+              className="col-span-2 flex border border-[#162235]/15 bg-white"
             >
               <input
                 value={search}
@@ -123,7 +123,7 @@ export const ProjectsPage: React.FC = () => {
                 placeholder="Search projects..."
                 className="px-3 py-2.5 text-xs focus:outline-none flex-1 sm:w-44"
               />
-              <button type="submit" className="px-3 text-[#526580] hover:text-[#0F223D]">
+              <button type="submit" className="px-3 text-[#59677B] hover:text-[#162235]">
                 <Search className="w-4 h-4" />
               </button>
             </form>
@@ -132,7 +132,7 @@ export const ProjectsPage: React.FC = () => {
 
         {/* Asymmetrical Grid */}
         {loading && projects.length === 0 ? (
-          <div className="py-24 text-center text-sm text-[#526580]">Loading projects...</div>
+          <div className="py-24 text-center text-sm text-[#59677B]">Loading projects...</div>
         ) : projects.length === 0 ? (
           <div className="py-24 text-center space-y-3">
             <p className="font-display text-2xl">No projects match the selected filters.</p>
@@ -144,7 +144,7 @@ export const ProjectsPage: React.FC = () => {
                 setLocationFilter('all');
                 setSearch('');
               }}
-              className="text-xs uppercase tracking-[0.18em] text-[#2563EB] underline"
+              className="text-xs uppercase tracking-[0.18em] text-[#1E4E79] underline"
             >
               Reset Filters
             </button>
@@ -174,7 +174,7 @@ export const ProjectsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => fetchProjects(page + 1, true)}
-              className="border border-[#0F223D] px-8 py-4 text-xs uppercase tracking-[0.2em] hover:bg-[#091526] hover:text-white transition-colors"
+              className="border border-[#162235] px-8 py-4 text-xs uppercase tracking-[0.2em] hover:bg-[#0D1B2A] hover:text-white transition-colors"
             >
               Load More Projects
             </button>

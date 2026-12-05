@@ -421,14 +421,14 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.22em] text-[#2563EB]">Studio Module</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#1E4E79]">Studio Module</p>
           <h1 className="font-display text-3xl font-medium mt-1">{config.title}</h1>
-          <p className="text-xs text-[#526580] mt-1">{config.subtitle}</p>
+          <p className="text-xs text-[#59677B] mt-1">{config.subtitle}</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 bg-[#091526] text-white px-5 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#2563EB] self-start"
+          className="inline-flex items-center gap-2 bg-[#0D1B2A] text-white px-5 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#1E4E79] self-start"
         >
           <Plus className="w-4 h-4" /> Add New
         </button>
@@ -437,18 +437,18 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
       {/* Mobile Cards */}
       <div className="md:hidden space-y-3">
         {items.map((item) => (
-          <div key={item._id} className="bg-white border border-[#0F223D]/10 p-4 space-y-3">
+          <div key={item._id} className="bg-white border border-[#162235]/10 p-4 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-medium text-sm">{item[config.titleField]}</p>
-                <p className="text-xs text-[#526580] mt-0.5">
+                <p className="text-xs text-[#59677B] mt-0.5">
                   {config.subtitleField
                     ? String(item[config.subtitleField] || '—').replace(/_/g, ' ')
                     : '—'}
                 </p>
                 {item.internalContact?.phone && (
-                  <span className="mt-1.5 inline-flex items-center gap-1 text-[10px] bg-[#F3F7FC] px-2 py-0.5 text-[#0F223D]">
-                    <Lock className="w-2.5 h-2.5 text-[#2563EB]" /> Internal Contact Saved
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[10px] bg-[#F6F7F9] px-2 py-0.5 text-[#162235]">
+                    <Lock className="w-2.5 h-2.5 text-[#1E4E79]" /> Internal Contact Saved
                   </span>
                 )}
               </div>
@@ -456,26 +456,26 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                 <button
                   type="button"
                   onClick={() => openEdit(item)}
-                  className="p-2 border border-[#0F223D]/15"
+                  className="p-2 border border-[#162235]/15"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(item._id)}
-                  className="p-2 border border-[#0F223D]/15 text-red-600"
+                  className="p-2 border border-[#162235]/15 text-red-600"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
             {config.visibilityField && (
-              <div className="pt-2 border-t border-[#0F223D]/10">
+              <div className="pt-2 border-t border-[#162235]/10">
                 <button
                   type="button"
                   onClick={() => handleQuickToggle(item)}
                   className={`inline-flex items-center gap-1.5 text-xs ${
-                    item[config.visibilityField] ? 'text-emerald-700' : 'text-[#526580]'
+                    item[config.visibilityField] ? 'text-emerald-700' : 'text-[#59677B]'
                   }`}
                 >
                   {item[config.visibilityField] ? (
@@ -490,16 +490,16 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
           </div>
         ))}
         {items.length === 0 && (
-          <div className="bg-white border border-[#0F223D]/10 p-6 text-center text-xs text-[#526580]">
+          <div className="bg-white border border-[#162235]/10 p-6 text-center text-xs text-[#59677B]">
             No records found. Click “Add New” to create one.
           </div>
         )}
       </div>
 
       {/* Desktop Table */}
-      <div className="hidden md:block bg-white border border-[#0F223D]/10 overflow-x-auto">
+      <div className="hidden md:block bg-white border border-[#162235]/10 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#F3F7FC] uppercase tracking-[0.14em] text-[#526580] border-b border-[#0F223D]/10">
+          <thead className="bg-[#F6F7F9] uppercase tracking-[0.14em] text-[#59677B] border-b border-[#162235]/10">
             <tr>
               <th className="p-4">Name / Title</th>
               <th className="p-4">Details</th>
@@ -507,15 +507,15 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
               <th className="p-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#0F223D]/10">
+          <tbody className="divide-y divide-[#162235]/10">
             {items.map((item) => (
-              <tr key={item._id} className="hover:bg-[#F3F7FC]/40">
+              <tr key={item._id} className="hover:bg-[#F6F7F9]/40">
                 <td className="p-4 font-medium text-sm">{item[config.titleField]}</td>
-                <td className="p-4 text-[#526580]">
+                <td className="p-4 text-[#59677B]">
                   {config.subtitleField ? String(item[config.subtitleField] || '—').replace(/_/g, ' ') : '—'}
                   {item.internalContact?.phone && (
-                    <span className="ml-2 inline-flex items-center gap-1 text-[10px] bg-[#F3F7FC] px-2 py-0.5 text-[#0F223D]">
-                      <Lock className="w-2.5 h-2.5 text-[#2563EB]" /> Internal Contact Saved
+                    <span className="ml-2 inline-flex items-center gap-1 text-[10px] bg-[#F6F7F9] px-2 py-0.5 text-[#162235]">
+                      <Lock className="w-2.5 h-2.5 text-[#1E4E79]" /> Internal Contact Saved
                     </span>
                   )}
                 </td>
@@ -525,7 +525,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                       type="button"
                       onClick={() => handleQuickToggle(item)}
                       className={`inline-flex items-center gap-1.5 ${
-                        item[config.visibilityField] ? 'text-emerald-700' : 'text-[#526580]'
+                        item[config.visibilityField] ? 'text-emerald-700' : 'text-[#59677B]'
                       }`}
                     >
                       {item[config.visibilityField] ? (
@@ -541,14 +541,14 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                   <button
                     type="button"
                     onClick={() => openEdit(item)}
-                    className="p-2 border border-[#0F223D]/15 hover:border-[#2563EB]"
+                    className="p-2 border border-[#162235]/15 hover:border-[#1E4E79]"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(item._id)}
-                    className="p-2 border border-[#0F223D]/15 hover:border-red-500 text-red-600"
+                    className="p-2 border border-[#162235]/15 hover:border-red-500 text-red-600"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -557,7 +557,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
             ))}
             {items.length === 0 && (
               <tr>
-                <td colSpan={4} className="p-8 text-center text-[#526580]">
+                <td colSpan={4} className="p-8 text-center text-[#59677B]">
                   No records found. Click “Add New” to create one.
                 </td>
               </tr>
@@ -572,7 +572,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
             onSubmit={handleSave}
             className="bg-white w-full max-w-2xl h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto p-5 sm:p-6 md:p-8 space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-[#0F223D]/10 pb-3 sticky top-0 bg-white z-10">
+            <div className="flex items-center justify-between border-b border-[#162235]/10 pb-3 sticky top-0 bg-white z-10">
               <h2 className="font-display text-xl font-medium">
                 {editingId ? `Edit ${config.title}` : `New ${config.title}`}
               </h2>
@@ -598,7 +598,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                 if (f.type === 'textarea') {
                   return (
                     <div key={f.name}>
-                      <label className="block uppercase tracking-wider text-[#526580] mb-1">
+                      <label className="block uppercase tracking-wider text-[#59677B] mb-1">
                         {f.label}
                       </label>
                       <textarea
@@ -606,7 +606,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                         required={f.required}
                         value={formState[f.name] ?? ''}
                         onChange={(e) => setFormState({ ...formState, [f.name]: e.target.value })}
-                        className="w-full border border-[#0F223D]/20 px-3 py-2"
+                        className="w-full border border-[#162235]/20 px-3 py-2"
                       />
                     </div>
                   );
@@ -620,14 +620,14 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                     : f.options || [];
                   return (
                     <div key={f.name}>
-                      <label className="block uppercase tracking-wider text-[#526580] mb-1">
+                      <label className="block uppercase tracking-wider text-[#59677B] mb-1">
                         {f.label}
                       </label>
                       <select
                         required={f.required}
                         value={formState[f.name] ?? ''}
                         onChange={(e) => setFormState({ ...formState, [f.name]: e.target.value })}
-                        className="w-full border border-[#0F223D]/20 px-3 py-2"
+                        className="w-full border border-[#162235]/20 px-3 py-2"
                       >
                         {!f.required && <option value="">— None —</option>}
                         {opts.map((o) => (
@@ -642,16 +642,16 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                 if (f.type === 'imageUrl') {
                   return (
                     <div key={f.name}>
-                      <label className="block uppercase tracking-wider text-[#526580] mb-1">
+                      <label className="block uppercase tracking-wider text-[#59677B] mb-1">
                         {f.label}
                       </label>
                       <div className="flex gap-2">
                         <input
                           value={formState[f.name] ?? ''}
                           onChange={(e) => setFormState({ ...formState, [f.name]: e.target.value })}
-                          className="flex-1 border border-[#0F223D]/20 px-3 py-2"
+                          className="flex-1 border border-[#162235]/20 px-3 py-2"
                         />
-                        <label className="bg-[#F3F7FC] border border-[#0F223D]/20 px-3 py-2 cursor-pointer">
+                        <label className="bg-[#F6F7F9] border border-[#162235]/20 px-3 py-2 cursor-pointer">
                           Upload
                           <input
                             type="file"
@@ -666,7 +666,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                 }
                 return (
                   <div key={f.name}>
-                    <label className="block uppercase tracking-wider text-[#526580] mb-1">
+                    <label className="block uppercase tracking-wider text-[#59677B] mb-1">
                       {f.label}
                     </label>
                     <input
@@ -674,24 +674,24 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                       required={f.required}
                       value={formState[f.name] ?? ''}
                       onChange={(e) => setFormState({ ...formState, [f.name]: e.target.value })}
-                      className="w-full border border-[#0F223D]/20 px-3 py-2"
+                      className="w-full border border-[#162235]/20 px-3 py-2"
                     />
                   </div>
                 );
               })}
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-[#0F223D]/10 sticky bottom-0 bg-white pb-2">
+            <div className="flex justify-end gap-3 pt-4 border-t border-[#162235]/10 sticky bottom-0 bg-white pb-2">
               <button
                 type="button"
                 onClick={() => setOpenModal(false)}
-                className="border border-[#0F223D]/20 px-5 py-2.5 text-xs uppercase tracking-wider"
+                className="border border-[#162235]/20 px-5 py-2.5 text-xs uppercase tracking-wider"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="bg-[#091526] text-white px-6 py-2.5 text-xs uppercase tracking-wider hover:bg-[#2563EB]"
+                className="bg-[#0D1B2A] text-white px-6 py-2.5 text-xs uppercase tracking-wider hover:bg-[#1E4E79]"
               >
                 Save Record
               </button>
