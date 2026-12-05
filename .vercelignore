@@ -1,0 +1,16 @@
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+.env
+.env.local
+client/.env
+client/.env.local
+server/.env
+server/.env.local
+.mongodb-data
+server/.mongodb-data
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+*.tsbuildinfo

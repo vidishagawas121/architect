@@ -1,8 +1,19 @@
 import axios from 'axios';
 
 const configuredApiBase = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
+const isRemoteBrowser =
+  typeof window !== 'undefined' &&
+  !['localhost', '127.0.0.1'].includes(window.location.hostname);
+const pointsToLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(
+  configuredApiBase
+);
+
 export const API_BASE =
-  configuredApiBase || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
+  configuredApiBase && !(isRemoteBrowser && pointsToLocalhost)
+    ? configuredApiBase
+    : import.meta.env.DEV && !isRemoteBrowser
+    ? 'http://localhost:5000/api'
+    : '/api';
 
 export const api = axios.create({
   baseURL: API_BASE,
