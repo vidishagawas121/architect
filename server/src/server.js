@@ -20,7 +20,7 @@ const start = async () => {
     console.log(
       hasCloudinary
         ? 'Cloudinary media storage configured.'
-        : 'Cloudinary not configured; using local /uploads fallback.'
+        : 'Cloudinary not configured; using persistent MongoDB GridFS media storage.'
     );
 
     const server = app.listen(PORT, HOST, () => {

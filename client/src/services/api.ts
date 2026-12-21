@@ -40,20 +40,38 @@ api.interceptors.response.use(
 
 export const resolveAssetUrl = (url?: string) => {
   if (!url) return '';
-  if (
-    url.startsWith('http://') ||
-    url.startsWith('https://') ||
-    url.startsWith('data:') ||
-    url.startsWith('blob:') ||
-    url.startsWith('/samples/')
-  ) {
-    return url;
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+
+  // Auto-convert Google Drive file share links into directly embeddable image URLs
+  const driveFileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
+  const driveIdMatch = trimmed.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([^&#]+)/i);
+  const driveId = driveFileMatch?.[1] || driveIdMatch?.[1];
+  if (driveId) {
+    return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
   }
-  if (url.startsWith('/uploads/')) {
+
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:')
+  ) {
+    return trimmed;
+  }
+
+  const normalized = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+
+  if (normalized.startsWith('/samples/')) {
+    return normalized;
+  }
+
+  if (normalized.startsWith('/api/media/') || normalized.startsWith('/uploads/')) {
     const customUploadsBase = (import.meta.env.VITE_UPLOADS_BASE_URL || '').trim().replace(/\/$/, '');
     const inferredServerRoot = API_BASE.replace(/\/api\/?$/, '');
     const base = customUploadsBase || inferredServerRoot;
-    return base ? `${base}${url}` : url;
+    return base ? `${base}${normalized}` : normalized;
   }
-  return url;
+
+  return trimmed;
 };

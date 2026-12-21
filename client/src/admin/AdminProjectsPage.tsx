@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2, Eye, EyeOff, Upload, X } from 'lucide-react';
 import { api, resolveAssetUrl } from '../services/api';
+import { uploadAdminMedia } from '../utils/uploadMedia';
 
 const emptyForm = {
   title: '',
@@ -48,6 +49,8 @@ export const AdminProjectsPage: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [uploading, setUploading] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const loadAll = async () => {
     const [pRes, sRes, tRes, wRes, supRes, manRes, matRes] = await Promise.allSettled([
@@ -77,11 +80,13 @@ export const AdminProjectsPage: React.FC = () => {
   const openCreate = () => {
     setEditingId(null);
     setForm(emptyForm);
+    setErrorMsg('');
     setShowModal(true);
   };
 
   const openEdit = (p: any) => {
     setEditingId(p._id);
+    setErrorMsg('');
     setForm({
       title: p.title || '',
       slug: p.slug || '',
@@ -118,15 +123,46 @@ export const AdminProjectsPage: React.FC = () => {
 
   const handleUploadCover = async (file: File) => {
     setUploading(true);
+    setErrorMsg('');
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('category', 'project');
-      fd.append('title', form.title || file.name);
-      const res = await api.post('/media/upload', fd);
-      setForm((prev) => ({ ...prev, coverImageUrl: res.data.data.url }));
+      const { url } = await uploadAdminMedia(file, {
+        category: 'project',
+        title: form.title || file.name,
+        altText: form.coverImageAlt || form.title || file.name,
+      });
+      setForm((prev) => ({ ...prev, coverImageUrl: url }));
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Cover image upload failed.');
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleUploadGallery = async (files: File[]) => {
+    if (!files.length) return;
+    setUploadingGallery(true);
+    setErrorMsg('');
+    try {
+      const uploadedUrls: string[] = [];
+      for (const file of files) {
+        const { url } = await uploadAdminMedia(file, {
+          category: 'project',
+          title: `${form.title || 'Project'} — ${file.name}`,
+          altText: form.title || file.name,
+        });
+        uploadedUrls.push(url);
+      }
+      setForm((prev) => {
+        const existing = prev.galleryUrls
+          .split('\n')
+          .map((u) => u.trim())
+          .filter(Boolean);
+        return { ...prev, galleryUrls: [...existing, ...uploadedUrls].join('\n') };
+      });
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Gallery upload failed.');
+    } finally {
+      setUploadingGallery(false);
     }
   };
 
@@ -176,13 +212,18 @@ export const AdminProjectsPage: React.FC = () => {
       isPublished: form.isPublished,
     };
 
-    if (editingId) {
-      await api.put(`/projects/${editingId}`, payload);
-    } else {
-      await api.post('/projects', payload);
+    setErrorMsg('');
+    try {
+      if (editingId) {
+        await api.put(`/projects/${editingId}`, payload);
+      } else {
+        await api.post('/projects', payload);
+      }
+      setShowModal(false);
+      loadAll();
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || err?.message || 'Could not save project.');
     }
-    setShowModal(false);
-    loadAll();
   };
 
   const togglePublish = async (p: any) => {
@@ -285,6 +326,12 @@ export const AdminProjectsPage: React.FC = () => {
               </button>
             </div>
 
+            {errorMsg && (
+              <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3">
+                {errorMsg}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
                 <label className="block uppercase tracking-wider text-[#59677B] mb-1">Title *</label>
@@ -363,26 +410,41 @@ export const AdminProjectsPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div>
+              <div className="space-y-2">
                 <label className="block uppercase tracking-wider text-[#59677B] mb-1">Cover Image URL</label>
                 <div className="flex gap-2">
                   <input
                     value={form.coverImageUrl}
                     onChange={(e) => setForm({ ...form, coverImageUrl: e.target.value })}
-                    placeholder="/samples/hero-villa.svg or Cloudinary URL"
+                    placeholder="/samples/hero-villa.jpg or upload / paste image URL"
                     className="flex-1 border border-[#162235]/20 px-3 py-2"
                   />
-                  <label className="inline-flex items-center gap-1.5 bg-[#F6F7F9] border border-[#162235]/20 px-3 py-2 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 bg-[#0D1B2A] text-white px-3 py-2 cursor-pointer hover:bg-[#1E4E79]">
                     <Upload className="w-3.5 h-3.5" />
-                    <span>{uploading ? '...' : 'Upload'}</span>
+                    <span>{uploading ? 'Uploading...' : 'Upload'}</span>
                     <input
                       type="file"
                       accept="image/*"
+                      disabled={uploading}
                       className="hidden"
-                      onChange={(e) => e.target.files?.[0] && handleUploadCover(e.target.files[0])}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = '';
+                        if (file) handleUploadCover(file);
+                      }}
                     />
                   </label>
                 </div>
+                {form.coverImageUrl && (
+                  <div className="flex items-center gap-3 p-2 bg-[#F6F7F9] border border-[#162235]/10">
+                    <img
+                      src={resolveAssetUrl(form.coverImageUrl)}
+                      alt="Cover preview"
+                      className="w-20 h-14 object-cover bg-[#0D1B2A] shrink-0"
+                    />
+                    <span className="text-[11px] text-[#59677B] truncate">{form.coverImageUrl}</span>
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block uppercase tracking-wider text-[#59677B] mb-1">Video URL (Optional)</label>
@@ -396,16 +458,50 @@ export const AdminProjectsPage: React.FC = () => {
             </div>
 
             <div className="text-xs space-y-3">
-              <div>
-                <label className="block uppercase tracking-wider text-[#59677B] mb-1">
-                  Gallery Image URLs (one per line)
-                </label>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block uppercase tracking-wider text-[#59677B]">
+                    Gallery Image URLs (one per line)
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 bg-[#F6F7F9] border border-[#162235]/20 px-3 py-1.5 cursor-pointer hover:border-[#1E4E79]">
+                    <Upload className="w-3.5 h-3.5 text-[#1E4E79]" />
+                    <span>{uploadingGallery ? 'Uploading...' : 'Upload Gallery Images'}</span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      disabled={uploadingGallery}
+                      className="hidden"
+                      onChange={(e) => {
+                        const files = Array.from(e.target.files || []);
+                        e.target.value = '';
+                        if (files.length) handleUploadGallery(files);
+                      }}
+                    />
+                  </label>
+                </div>
                 <textarea
                   rows={2}
                   value={form.galleryUrls}
                   onChange={(e) => setForm({ ...form, galleryUrls: e.target.value })}
                   className="w-full border border-[#162235]/20 px-3 py-2"
                 />
+                {form.galleryUrls.trim() && (
+                  <div className="flex flex-wrap gap-2">
+                    {form.galleryUrls
+                      .split('\n')
+                      .map((u) => u.trim())
+                      .filter(Boolean)
+                      .map((u, i) => (
+                        <img
+                          key={`${u}-${i}`}
+                          src={resolveAssetUrl(u)}
+                          alt={`Gallery ${i + 1}`}
+                          className="w-16 h-12 object-cover border border-[#162235]/15 bg-[#0D1B2A]"
+                        />
+                      ))}
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block uppercase tracking-wider text-[#59677B] mb-1">Summary</label>

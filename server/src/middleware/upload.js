@@ -32,9 +32,13 @@ export const ensureUploadDir = () => {
 
 const allowedMimeTypes = new Set([
   'image/jpeg',
+  'image/jpg',
+  'image/pjpeg',
   'image/png',
+  'image/x-png',
   'image/webp',
   'image/avif',
+  'image/gif',
   'video/mp4',
   'video/webm',
   'application/pdf',
@@ -42,30 +46,28 @@ const allowedMimeTypes = new Set([
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ]);
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => {
-    try {
-      const dir = ensureUploadDir();
-      cb(null, dir);
-    } catch (err) {
-      cb(err, '');
-    }
-  },
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const safeName = file.originalname
-      .replace(ext, '')
-      .replace(/[^a-zA-Z0-9_-]/g, '-')
-      .slice(0, 40);
-    cb(null, `${Date.now()}-${safeName}${ext}`);
-  },
-});
+const allowedExtensions = new Set([
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.webp',
+  '.avif',
+  '.gif',
+  '.mp4',
+  '.webm',
+  '.pdf',
+  '.doc',
+  '.docx',
+]);
+
+const storage = multer.memoryStorage();
 
 const fileFilter = (_req, file, cb) => {
-  if (allowedMimeTypes.has(file.mimetype)) {
+  const ext = path.extname(file.originalname || '').toLowerCase();
+  if (allowedMimeTypes.has(file.mimetype) || allowedExtensions.has(ext)) {
     cb(null, true);
   } else {
-    cb(new AppError(`Unsupported file type: ${file.mimetype}`, 400), false);
+    cb(new AppError(`Unsupported file type: ${file.mimetype || ext}`, 400), false);
   }
 };
 

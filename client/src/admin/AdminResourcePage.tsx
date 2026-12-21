@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Pencil, Trash2, X, Lock, Eye, EyeOff } from 'lucide-react';
-import { api } from '../services/api';
+import { Plus, Pencil, Trash2, X, Lock, Eye, EyeOff, Upload } from 'lucide-react';
+import { api, resolveAssetUrl } from '../services/api';
+import { uploadAdminMedia } from '../utils/uploadMedia';
 
 export interface FieldDef {
   name: string;
@@ -303,6 +304,8 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
   const [formState, setFormState] = useState<Record<string, any>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
   const [openModal, setOpenModal] = useState(false);
+  const [uploadingField, setUploadingField] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const load = async () => {
     const res = await api.get(`${config.endpoint}/admin/all`);
@@ -326,6 +329,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
 
   const openCreate = () => {
     setEditingId(null);
+    setErrorMsg('');
     const initial: Record<string, any> = {};
     config.fields.forEach((f) => {
       if (f.type === 'checkbox') initial[f.name] = f.name === 'isActive' || f.name === 'isPublished' || f.name === 'isPublic';
@@ -338,6 +342,7 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
 
   const openEdit = (item: any) => {
     setEditingId(item._id);
+    setErrorMsg('');
     const initial: Record<string, any> = {};
     config.fields.forEach((f) => {
       const raw = f.path ? getNested(item, f.path) : item[f.name];
@@ -357,6 +362,8 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg('');
+    const existingItem = editingId ? items.find((it) => it._id === editingId) : null;
     let payload: Record<string, any> = {};
     config.fields.forEach((f) => {
       let val = formState[f.name];
@@ -374,8 +381,12 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
       if (f.path) {
         if (f.path.includes('.0.')) {
           const [arrKey, , leafKey] = f.path.split('.');
+          const existingArr = Array.isArray(existingItem?.[arrKey]) ? existingItem[arrKey] : [];
           if (val) {
-            payload[arrKey] = [{ [leafKey]: val }];
+            const updatedFirst = { ...(existingArr[0] || {}), [leafKey]: val };
+            payload[arrKey] = [updatedFirst, ...existingArr.slice(1)];
+          } else if (editingId) {
+            payload[arrKey] = [];
           }
         } else {
           payload = setNested(payload, f.path, val);
@@ -385,13 +396,17 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
       }
     });
 
-    if (editingId) {
-      await api.put(`${config.endpoint}/${editingId}`, payload);
-    } else {
-      await api.post(config.endpoint, payload);
+    try {
+      if (editingId) {
+        await api.put(`${config.endpoint}/${editingId}`, payload);
+      } else {
+        await api.post(config.endpoint, payload);
+      }
+      setOpenModal(false);
+      load();
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || err?.message || 'Could not save record.');
     }
-    setOpenModal(false);
-    load();
   };
 
   const handleDelete = async (id: string) => {
@@ -409,12 +424,28 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
   };
 
   const handleFileUpload = async (fieldName: string, file: File) => {
-    const fd = new FormData();
-    fd.append('file', file);
-    fd.append('category', 'other');
-    fd.append('title', file.name);
-    const res = await api.post('/media/upload', fd);
-    setFormState((p) => ({ ...p, [fieldName]: res.data.data.url }));
+    setUploadingField(fieldName);
+    setErrorMsg('');
+    try {
+      const cat =
+        resourceKey === 'materials'
+          ? 'material'
+          : resourceKey === 'success-stories'
+          ? 'success_story'
+          : resourceKey === 'team'
+          ? 'team'
+          : 'other';
+      const { url } = await uploadAdminMedia(file, {
+        category: cat,
+        title: formState.title || formState.name || file.name,
+        altText: formState.title || formState.name || file.name,
+      });
+      setFormState((p) => ({ ...p, [fieldName]: url }));
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Image upload failed.');
+    } finally {
+      setUploadingField(null);
+    }
   };
 
   return (
@@ -581,6 +612,12 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
               </button>
             </div>
 
+            {errorMsg && (
+              <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3">
+                {errorMsg}
+              </div>
+            )}
+
             <div className="space-y-4 text-xs">
               {config.fields.map((f) => {
                 if (f.type === 'checkbox') {
@@ -640,27 +677,46 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
                   );
                 }
                 if (f.type === 'imageUrl') {
+                  const isBusy = uploadingField === f.name;
+                  const currentUrl = formState[f.name] ?? '';
                   return (
-                    <div key={f.name}>
+                    <div key={f.name} className="space-y-2">
                       <label className="block uppercase tracking-wider text-[#59677B] mb-1">
                         {f.label}
                       </label>
                       <div className="flex gap-2">
                         <input
-                          value={formState[f.name] ?? ''}
+                          value={currentUrl}
                           onChange={(e) => setFormState({ ...formState, [f.name]: e.target.value })}
+                          placeholder="Upload an image or paste URL / path"
                           className="flex-1 border border-[#162235]/20 px-3 py-2"
                         />
-                        <label className="bg-[#F6F7F9] border border-[#162235]/20 px-3 py-2 cursor-pointer">
-                          Upload
+                        <label className="inline-flex items-center gap-1.5 bg-[#0D1B2A] text-white px-3 py-2 cursor-pointer hover:bg-[#1E4E79]">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>{isBusy ? 'Uploading...' : 'Upload'}</span>
                           <input
                             type="file"
                             accept="image/*"
+                            disabled={Boolean(uploadingField)}
                             className="hidden"
-                            onChange={(e) => e.target.files?.[0] && handleFileUpload(f.name, e.target.files[0])}
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              e.target.value = '';
+                              if (file) handleFileUpload(f.name, file);
+                            }}
                           />
                         </label>
                       </div>
+                      {currentUrl && (
+                        <div className="flex items-center gap-3 p-2 bg-[#F6F7F9] border border-[#162235]/10">
+                          <img
+                            src={resolveAssetUrl(currentUrl)}
+                            alt={f.label}
+                            className="w-20 h-14 object-cover bg-[#0D1B2A] shrink-0"
+                          />
+                          <span className="text-[11px] text-[#59677B] truncate">{currentUrl}</span>
+                        </div>
+                      )}
                     </div>
                   );
                 }

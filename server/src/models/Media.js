@@ -7,9 +7,10 @@ const mediaSchema = new mongoose.Schema(
     publicId: { type: String, trim: true, default: '' },
     storageProvider: {
       type: String,
-      enum: ['cloudinary', 'local', 'external'],
-      default: 'local',
+      enum: ['cloudinary', 'mongodb', 'local', 'external'],
+      default: 'mongodb',
     },
+    mimeType: { type: String, trim: true, default: '' },
     resourceType: {
       type: String,
       enum: ['image', 'video', 'document'],

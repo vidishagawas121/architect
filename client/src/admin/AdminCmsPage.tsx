@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Save } from 'lucide-react';
-import { api } from '../services/api';
+import { Check, Save, Upload } from 'lucide-react';
+import { api, resolveAssetUrl } from '../services/api';
 import { useSettings } from '../context/SettingsContext';
+import { uploadAdminMedia } from '../utils/uploadMedia';
 
 export const AdminCmsPage: React.FC = () => {
   const { refreshSettings } = useSettings();
   const [settingsForm, setSettingsForm] = useState<any>(null);
   const [aboutPage, setAboutPage] = useState<any>(null);
   const [saved, setSaved] = useState(false);
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     Promise.allSettled([api.get('/settings'), api.get('/pages/about')]).then(([sRes, pRes]) => {
@@ -22,13 +25,45 @@ export const AdminCmsPage: React.FC = () => {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    await api.put('/settings', settingsForm);
-    if (aboutPage) {
-      await api.put('/pages/about', aboutPage);
+    setErrorMsg('');
+    try {
+      await api.put('/settings', settingsForm);
+      if (aboutPage) {
+        await api.put('/pages/about', aboutPage);
+      }
+      await refreshSettings();
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || err?.message || 'Failed to save CMS settings.');
     }
-    await refreshSettings();
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+  };
+
+  const handleCmsImageUpload = async (target: 'hero' | 'about', file: File) => {
+    setUploadingKey(target);
+    setErrorMsg('');
+    try {
+      const { url } = await uploadAdminMedia(file, {
+        category: 'cms',
+        title: target === 'hero' ? 'Homepage Hero Image' : 'About Preview Image',
+        altText: target === 'hero' ? 'Homepage Hero' : 'About Studio',
+      });
+      if (target === 'hero') {
+        setSettingsForm((prev: any) => ({
+          ...prev,
+          hero: { ...prev.hero, backgroundImage: url },
+        }));
+      } else {
+        setSettingsForm((prev: any) => ({
+          ...prev,
+          aboutPreview: { ...prev.aboutPreview, image: url },
+        }));
+      }
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Image upload failed.');
+    } finally {
+      setUploadingKey(null);
+    }
   };
 
   return (
@@ -46,6 +81,12 @@ export const AdminCmsPage: React.FC = () => {
           {saved ? 'Saved Changes' : 'Publish Changes'}
         </button>
       </div>
+
+      {errorMsg && (
+        <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3">
+          {errorMsg}
+        </div>
+      )}
 
       {/* Brand & Contact */}
       <div className="bg-white border border-[#162235]/10 p-6 space-y-4 text-xs">
@@ -125,18 +166,79 @@ export const AdminCmsPage: React.FC = () => {
               className="w-full border border-[#162235]/20 px-3 py-2"
             />
           </div>
-          <div>
+          <div className="space-y-2">
             <label className="block uppercase tracking-wider text-[#59677B] mb-1">Hero Background URL</label>
-            <input
-              value={settingsForm.hero?.backgroundImage || ''}
-              onChange={(e) =>
-                setSettingsForm({
-                  ...settingsForm,
-                  hero: { ...settingsForm.hero, backgroundImage: e.target.value },
-                })
-              }
-              className="w-full border border-[#162235]/20 px-3 py-2"
-            />
+            <div className="flex gap-2">
+              <input
+                value={settingsForm.hero?.backgroundImage || ''}
+                onChange={(e) =>
+                  setSettingsForm({
+                    ...settingsForm,
+                    hero: { ...settingsForm.hero, backgroundImage: e.target.value },
+                  })
+                }
+                className="flex-1 border border-[#162235]/20 px-3 py-2"
+              />
+              <label className="inline-flex items-center gap-1.5 bg-[#0D1B2A] text-white px-3 py-2 cursor-pointer hover:bg-[#1E4E79]">
+                <Upload className="w-3.5 h-3.5" />
+                <span>{uploadingKey === 'hero' ? '...' : 'Upload'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={Boolean(uploadingKey)}
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (file) handleCmsImageUpload('hero', file);
+                  }}
+                />
+              </label>
+            </div>
+            {settingsForm.hero?.backgroundImage && (
+              <img
+                src={resolveAssetUrl(settingsForm.hero.backgroundImage)}
+                alt="Hero preview"
+                className="w-28 h-16 object-cover border border-[#162235]/15 bg-[#0D1B2A]"
+              />
+            )}
+          </div>
+          <div className="space-y-2">
+            <label className="block uppercase tracking-wider text-[#59677B] mb-1">About Preview Image URL</label>
+            <div className="flex gap-2">
+              <input
+                value={settingsForm.aboutPreview?.image || ''}
+                onChange={(e) =>
+                  setSettingsForm({
+                    ...settingsForm,
+                    aboutPreview: { ...settingsForm.aboutPreview, image: e.target.value },
+                  })
+                }
+                className="flex-1 border border-[#162235]/20 px-3 py-2"
+              />
+              <label className="inline-flex items-center gap-1.5 bg-[#0D1B2A] text-white px-3 py-2 cursor-pointer hover:bg-[#1E4E79]">
+                <Upload className="w-3.5 h-3.5" />
+                <span>{uploadingKey === 'about' ? '...' : 'Upload'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  disabled={Boolean(uploadingKey)}
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    if (file) handleCmsImageUpload('about', file);
+                  }}
+                />
+              </label>
+            </div>
+            {settingsForm.aboutPreview?.image && (
+              <img
+                src={resolveAssetUrl(settingsForm.aboutPreview.image)}
+                alt="About preview"
+                className="w-28 h-16 object-cover border border-[#162235]/15 bg-[#0D1B2A]"
+              />
+            )}
           </div>
           <div className="md:col-span-2">
             <label className="block uppercase tracking-wider text-[#59677B] mb-1">Hero Headline</label>

@@ -1,17 +1,28 @@
 import React, { useEffect, useState } from 'react';
-import { Upload, Trash2, Copy, Check } from 'lucide-react';
+import { Upload, Trash2, Copy, Check, ImageOff } from 'lucide-react';
 import { api, resolveAssetUrl } from '../services/api';
+import { uploadAdminMedia } from '../utils/uploadMedia';
 
 export const AdminMediaPage: React.FC = () => {
   const [items, setItems] = useState<any[]>([]);
   const [category, setCategory] = useState('all');
   const [uploadCat, setUploadCat] = useState('project');
   const [uploading, setUploading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [brokenIds, setBrokenIds] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const load = () => {
     const params = category !== 'all' ? `?category=${category}` : '';
-    api.get(`/media${params}`).then((res) => setItems(res.data.data || []));
+    api
+      .get(`/media${params}`)
+      .then((res) => {
+        setItems(res.data.data || []);
+        setBrokenIds({});
+      })
+      .catch((err) => {
+        setErrorMsg(err?.response?.data?.message || 'Could not load media library.');
+      });
   };
 
   useEffect(() => {
@@ -19,17 +30,22 @@ export const AdminMediaPage: React.FC = () => {
   }, [category]);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
     setUploading(true);
+    setErrorMsg('');
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('category', uploadCat);
-      fd.append('title', file.name);
-      fd.append('altText', file.name);
-      await api.post('/media/upload', fd);
+      for (const file of files) {
+        await uploadAdminMedia(file, {
+          category: uploadCat,
+          title: file.name,
+          altText: file.name,
+        });
+      }
       load();
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Upload failed.');
     } finally {
       setUploading(false);
     }
@@ -37,8 +53,13 @@ export const AdminMediaPage: React.FC = () => {
 
   const handleDelete = async (id: string) => {
     if (!window.confirm('Delete this media asset permanently?')) return;
-    await api.delete(`/media/${id}`);
-    load();
+    setErrorMsg('');
+    try {
+      await api.delete(`/media/${id}`);
+      load();
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || 'Delete failed.');
+    }
   };
 
   const copyUrl = (id: string, url: string) => {
@@ -70,10 +91,26 @@ export const AdminMediaPage: React.FC = () => {
           <label className="inline-flex items-center gap-2 bg-[#0D1B2A] text-white px-5 py-3 text-xs uppercase tracking-[0.16em] cursor-pointer hover:bg-[#1E4E79]">
             <Upload className="w-4 h-4" />
             <span>{uploading ? 'Uploading...' : 'Upload File'}</span>
-            <input type="file" accept="image/*,video/*,.pdf" className="hidden" onChange={handleUpload} />
+            <input
+              type="file"
+              multiple
+              accept="image/*,video/*,.pdf"
+              disabled={uploading}
+              className="hidden"
+              onChange={handleUpload}
+            />
           </label>
         </div>
       </div>
+
+      {errorMsg && (
+        <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3 flex items-center justify-between">
+          <span>{errorMsg}</span>
+          <button type="button" onClick={() => setErrorMsg('')} className="underline ml-4">
+            Dismiss
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2">
         {['all', 'project', 'interior', 'material', 'success_story', 'team', 'cms', 'other'].map((c) => (
@@ -96,10 +133,18 @@ export const AdminMediaPage: React.FC = () => {
             <div className="aspect-[4/3] bg-[#0D1B2A] flex items-center justify-center overflow-hidden">
               {item.resourceType === 'video' ? (
                 <video src={resolveAssetUrl(item.url)} controls className="w-full h-full object-cover" />
+              ) : brokenIds[item._id] ? (
+                <div className="flex flex-col items-center justify-center gap-1.5 text-[#8EB4DA] p-4 text-center">
+                  <ImageOff className="w-6 h-6 opacity-70" />
+                  <span className="text-[10px] uppercase tracking-wider text-white/75">
+                    File unavailable ({item.storageProvider}) — re-upload
+                  </span>
+                </div>
               ) : (
                 <img
                   src={resolveAssetUrl(item.url)}
                   alt={item.altText || item.title}
+                  onError={() => setBrokenIds((prev) => ({ ...prev, [item._id]: true }))}
                   className="w-full h-full object-cover"
                 />
               )}

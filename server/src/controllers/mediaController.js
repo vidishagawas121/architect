@@ -1,7 +1,41 @@
+import mongoose from 'mongoose';
 import Media from '../models/Media.js';
 import { asyncHandler, AppError } from '../middleware/errorHandler.js';
-import { uploadAsset, deleteAsset } from '../services/mediaService.js';
+import { uploadAsset, deleteAsset, getGridFsBucket } from '../services/mediaService.js';
 import { logActivity } from '../services/activityLogService.js';
+
+export const streamMediaFile = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.isValidObjectId(id)) {
+    throw new AppError('Invalid media file identifier', 400);
+  }
+
+  const objectId = new mongoose.Types.ObjectId(id);
+  const bucket = await getGridFsBucket();
+  const files = await bucket.find({ _id: objectId }).limit(1).toArray();
+  const fileDoc = files[0];
+
+  if (!fileDoc) {
+    throw new AppError('Media file not found', 404);
+  }
+
+  const contentType =
+    fileDoc.metadata?.contentType || fileDoc.contentType || 'application/octet-stream';
+
+  res.setHeader('Content-Type', contentType);
+  res.setHeader('Content-Length', String(fileDoc.length));
+  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+
+  const downloadStream = bucket.openDownloadStream(objectId);
+  downloadStream.on('error', () => {
+    if (!res.headersSent) {
+      res.status(404).json({ success: false, message: 'Media stream not found' });
+    }
+  });
+  downloadStream.pipe(res);
+});
 
 export const listMedia = asyncHandler(async (req, res) => {
   const filter = {};
