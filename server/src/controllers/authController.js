@@ -4,6 +4,18 @@ import { asyncHandler, AppError } from '../middleware/errorHandler.js';
 import { logActivity } from '../services/activityLogService.js';
 import { ROLE_PERMISSIONS } from '../middleware/auth.js';
 
+const formatAuthUser = (user) => ({
+  _id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+  designation: user.designation || '',
+  phone: user.phone || '',
+  lastLoginAt: user.lastLoginAt,
+  createdAt: user.createdAt,
+  permissions: ROLE_PERMISSIONS[user.role] || [],
+});
+
 const getJwtSecret = () => {
   const secret = (process.env.JWT_SECRET || '').trim();
   if (!secret) {
@@ -64,14 +76,7 @@ export const login = asyncHandler(async (req, res) => {
   res.json({
     success: true,
     token,
-    user: {
-      _id: user._id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      designation: user.designation,
-      permissions: ROLE_PERMISSIONS[user.role] || [],
-    },
+    user: formatAuthUser(user),
   });
 });
 
@@ -92,14 +97,73 @@ export const logout = asyncHandler(async (req, res) => {
 export const getMe = asyncHandler(async (req, res) => {
   res.json({
     success: true,
-    user: {
-      _id: req.user._id,
-      name: req.user.name,
-      email: req.user.email,
-      role: req.user.role,
-      designation: req.user.designation,
-      permissions: ROLE_PERMISSIONS[req.user.role] || [],
-    },
+    user: formatAuthUser(req.user),
+  });
+});
+
+export const updateProfile = asyncHandler(async (req, res) => {
+  const { name, email, designation, phone } = req.validatedBody;
+  const normalizedEmail = email.toLowerCase().trim();
+
+  const existingEmailOwner = await User.findOne({
+    email: normalizedEmail,
+    _id: { $ne: req.user._id },
+  })
+    .select('_id')
+    .lean();
+
+  if (existingEmailOwner) {
+    throw new AppError('Another staff account is already using that email address.', 409);
+  }
+
+  req.user.name = name.trim();
+  req.user.email = normalizedEmail;
+  req.user.designation = designation.trim();
+  req.user.phone = phone.trim();
+  await req.user.save();
+
+  await logActivity({
+    req,
+    action: 'PROFILE_UPDATE',
+    module: 'Auth',
+    targetId: req.user._id,
+    targetLabel: req.user.email,
+  });
+
+  res.json({
+    success: true,
+    message: 'Profile details updated successfully.',
+    user: formatAuthUser(req.user),
+  });
+});
+
+export const changePassword = asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.validatedBody;
+  const user = await User.findById(req.user._id).select('+password');
+  if (!user) throw new AppError('User account not found', 404);
+
+  const isMatch = await user.comparePassword(currentPassword);
+  if (!isMatch) {
+    throw new AppError('Current password is incorrect.', 401);
+  }
+  if (currentPassword === newPassword) {
+    throw new AppError('New password must be different from your current password.', 400);
+  }
+
+  user.password = newPassword;
+  await user.save();
+
+  await logActivity({
+    req,
+    action: 'PASSWORD_CHANGE',
+    module: 'Auth',
+    targetId: user._id,
+    targetLabel: user.email,
+  });
+
+  res.json({
+    success: true,
+    message: 'Password changed successfully.',
   });
 });
 
@@ -128,11 +192,15 @@ export const updateUser = asyncHandler(async (req, res) => {
   if (!user) throw new AppError('User not found', 404);
 
   if (updates.name !== undefined) user.name = updates.name;
+  if (updates.email !== undefined) user.email = String(updates.email).toLowerCase().trim();
   if (updates.role !== undefined) user.role = updates.role;
   if (updates.designation !== undefined) user.designation = updates.designation;
   if (updates.phone !== undefined) user.phone = updates.phone;
   if (updates.isActive !== undefined) user.isActive = updates.isActive;
-  if (updates.password && updates.password.length >= 8) {
+  if (updates.password !== undefined && updates.password !== '') {
+    if (String(updates.password).length < 8) {
+      throw new AppError('Password must be at least 8 characters long.', 400);
+    }
     user.password = updates.password;
   }
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, MessageSquare, Users, Hammer, Truck, Factory, Palette, Sparkles } from 'lucide-react';
+import { Building2, MessageSquare, Users, Hammer, Truck, Factory, UserCheck, Sparkles } from 'lucide-react';
 import { api } from '../services/api';
 
 export const AdminDashboardPage: React.FC = () => {
@@ -29,7 +29,7 @@ export const AdminDashboardPage: React.FC = () => {
     { label: 'Skilled Workers', value: c.workers ?? 0, sub: 'Execution crews', icon: Hammer, to: '/admin/workers' },
     { label: 'Suppliers', value: c.suppliers ?? 0, sub: 'Material providers', icon: Truck, to: '/admin/suppliers' },
     { label: 'Manufacturers', value: c.manufacturers ?? 0, sub: 'Makers & fabrication', icon: Factory, to: '/admin/manufacturers' },
-    { label: 'Materials', value: c.materials ?? 0, sub: `${c.clients ?? 0} clients · ${c.jobApplications ?? 0} CVs`, icon: Palette, to: '/admin/materials' },
+    { label: 'Clients', value: c.clients ?? 0, sub: 'Studio client accounts', icon: UserCheck, to: '/admin/clients' },
   ];
 
   return (

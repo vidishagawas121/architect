@@ -9,6 +9,7 @@ export const AdminMediaPage: React.FC = () => {
   const [uploadCat, setUploadCat] = useState('project');
   const [uploading, setUploading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [brokenIds, setBrokenIds] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -52,10 +53,11 @@ export const AdminMediaPage: React.FC = () => {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Delete this media asset permanently?')) return;
     setErrorMsg('');
     try {
       await api.delete(`/media/${id}`);
+      setItems((prev) => prev.filter((item) => item._id !== id));
+      setConfirmDeleteId(null);
       load();
     } catch (err: any) {
       setErrorMsg(err?.response?.data?.message || 'Delete failed.');
@@ -165,13 +167,32 @@ export const AdminMediaPage: React.FC = () => {
                   {copiedId === item._id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedId === item._id ? 'Copied' : 'Copy Path'}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(item._id)}
-                  className="text-red-600 hover:text-red-800"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                {confirmDeleteId === item._id ? (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(item._id)}
+                      className="px-2 py-1 bg-red-600 text-white text-[10px] uppercase tracking-wider hover:bg-red-700"
+                    >
+                      Confirm
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="px-2 py-1 border border-[#162235]/20 text-[10px] uppercase tracking-wider"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDeleteId(item._id)}
+                    className="text-red-600 hover:text-red-800"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
           </div>

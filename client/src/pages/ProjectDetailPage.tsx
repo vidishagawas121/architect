@@ -109,6 +109,15 @@ export const ProjectDetailPage: React.FC = () => {
           <img
             src={resolveAssetUrl(project.coverImage?.url) || '/samples/hero-villa.jpg'}
             alt={project.coverImage?.alt || project.title}
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (img.dataset.fallbackApplied) return;
+              img.dataset.fallbackApplied = '1';
+              img.src =
+                project.category === 'interior_design'
+                  ? '/samples/interior-living.jpg'
+                  : '/samples/hero-villa.jpg';
+            }}
             className="w-full h-full object-cover"
           />
         </div>
@@ -252,10 +261,9 @@ export const ProjectDetailPage: React.FC = () => {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {project.materials.map((mat) => (
-                    <Link
+                    <div
                       key={mat._id}
-                      to={`/materials/${mat.slug}`}
-                      className="bg-white border border-[#162235]/10 p-5 hover:border-[#1E4E79] transition-colors group"
+                      className="bg-white border border-[#162235]/10 p-5"
                     >
                       <div className="aspect-[4/3] bg-[#F6F7F9] mb-4 overflow-hidden">
                         <img
@@ -267,11 +275,11 @@ export const ProjectDetailPage: React.FC = () => {
                       <p className="text-[11px] uppercase tracking-[0.18em] text-[#1E4E79]">
                         {mat.brand || 'Material Spec'}
                       </p>
-                      <h4 className="font-display font-medium text-base mt-1 group-hover:text-[#1E4E79]">
+                      <h4 className="font-display font-medium text-base mt-1">
                         {mat.name}
                       </h4>
                       {mat.finish && <p className="text-xs text-[#59677B] mt-1">{mat.finish}</p>}
-                    </Link>
+                    </div>
                   ))}
                 </div>
               </div>

@@ -50,6 +50,8 @@ export const AdminProjectsPage: React.FC = () => {
   const [form, setForm] = useState(emptyForm);
   const [uploading, setUploading] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
 
   const loadAll = async () => {
@@ -227,14 +229,28 @@ export const AdminProjectsPage: React.FC = () => {
   };
 
   const togglePublish = async (p: any) => {
-    await api.put(`/projects/${p._id}`, { isPublished: !p.isPublished });
-    loadAll();
+    setErrorMsg('');
+    try {
+      await api.put(`/projects/${p._id}`, { isPublished: !p.isPublished });
+      await loadAll();
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || err?.message || 'Could not update publish status.');
+    }
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Archive/delete this project?')) return;
-    await api.delete(`/projects/${id}`);
-    loadAll();
+    setErrorMsg('');
+    setDeletingId(id);
+    try {
+      await api.delete(`/projects/${id}`);
+      setProjects((prev) => prev.filter((item) => item._id !== id));
+      setConfirmDeleteId(null);
+      await loadAll();
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || err?.message || 'Could not delete project.');
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -253,6 +269,15 @@ export const AdminProjectsPage: React.FC = () => {
         </button>
       </div>
 
+      {errorMsg && !showModal && (
+        <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3 flex items-center justify-between">
+          <span>{errorMsg}</span>
+          <button type="button" onClick={() => setErrorMsg('')} className="underline ml-4">
+            Dismiss
+          </button>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((p) => (
           <div key={p._id} className="bg-white border border-[#162235]/10 flex flex-col">
@@ -260,6 +285,12 @@ export const AdminProjectsPage: React.FC = () => {
               <img
                 src={resolveAssetUrl(p.coverImage?.url) || '/samples/hero-villa.jpg'}
                 alt={p.title}
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.dataset.fallbackApplied) return;
+                  img.dataset.fallbackApplied = '1';
+                  img.src = '/samples/hero-villa.jpg';
+                }}
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-3 left-3 flex gap-2">
@@ -297,13 +328,33 @@ export const AdminProjectsPage: React.FC = () => {
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(p._id)}
-                    className="p-2 border border-[#162235]/15 hover:border-red-500 text-red-600"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  {confirmDeleteId === p._id ? (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={deletingId === p._id}
+                        onClick={() => handleDelete(p._id)}
+                        className="px-2.5 py-1.5 bg-red-600 text-white text-[10px] uppercase tracking-wider hover:bg-red-700 disabled:opacity-50"
+                      >
+                        {deletingId === p._id ? 'Deleting...' : 'Confirm'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="px-2 py-1.5 border border-[#162235]/20 text-[10px] uppercase tracking-wider"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(p._id)}
+                      className="p-2 border border-[#162235]/15 hover:border-red-500 text-red-600"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

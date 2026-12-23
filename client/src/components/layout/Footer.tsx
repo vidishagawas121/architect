@@ -51,7 +51,6 @@ export const Footer: React.FC = () => {
                 <li><Link to="/services" className="hover:text-[#8EB4DA] transition-colors">Services</Link></li>
                 <li><Link to="/ecosystem" className="hover:text-[#8EB4DA] transition-colors">Team & Partners</Link></li>
                 <li><Link to="/success-stories" className="hover:text-[#8EB4DA] transition-colors">Success Stories</Link></li>
-                <li><Link to="/materials" className="hover:text-[#8EB4DA] transition-colors">Material Library</Link></li>
                 <li><Link to="/about" className="hover:text-[#8EB4DA] transition-colors">About Office</Link></li>
               </ul>
             </div>

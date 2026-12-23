@@ -411,8 +411,14 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
 
   const handleDelete = async (id: string) => {
     if (!window.confirm('Delete this record?')) return;
-    await api.delete(`${config.endpoint}/${id}`);
-    load();
+    setErrorMsg('');
+    try {
+      await api.delete(`${config.endpoint}/${id}`);
+      setItems((prev) => prev.filter((item) => item._id !== id));
+      await load();
+    } catch (err: any) {
+      setErrorMsg(err?.response?.data?.message || err?.message || 'Delete failed.');
+    }
   };
 
   const handleQuickToggle = async (item: any) => {
@@ -466,6 +472,15 @@ export const AdminResourcePage: React.FC<{ resourceKey: string }> = ({ resourceK
       </div>
 
       {/* Mobile Cards */}
+      {errorMsg && !openModal && (
+        <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-4 py-3 flex items-center justify-between">
+          <span>{errorMsg}</span>
+          <button type="button" onClick={() => setErrorMsg('')} className="underline ml-4">
+            Dismiss
+          </button>
+        </div>
+      )}
+
       <div className="md:hidden space-y-3">
         {items.map((item) => (
           <div key={item._id} className="bg-white border border-[#162235]/10 p-4 space-y-3">

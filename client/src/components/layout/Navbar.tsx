@@ -16,7 +16,6 @@ const navItems = [
   { label: 'Services', path: '/services', hasDropdown: true },
   { label: 'Team & Partners', path: '/ecosystem' },
   { label: 'Success Stories', path: '/success-stories' },
-  { label: 'Materials', path: '/materials' },
   { label: 'About', path: '/about' },
 ];
 

@@ -9,7 +9,6 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { SuccessStoriesPage, SuccessStoryDetailPage } from './pages/SuccessStoriesPage';
 import { EcosystemPage } from './pages/EcosystemPage';
-import { MaterialsPage, MaterialDetailPage } from './pages/MaterialsPage';
 import { ContactPage } from './pages/ContactPage';
 
 const AdminLayout = lazy(() => import('./admin/AdminLayout').then((m) => ({ default: m.AdminLayout })));
@@ -23,6 +22,9 @@ const AdminEnquiriesPage = lazy(() => import('./admin/AdminEnquiriesPage').then(
 const AdminMediaPage = lazy(() => import('./admin/AdminMediaPage').then((m) => ({ default: m.AdminMediaPage })));
 const AdminCmsPage = lazy(() => import('./admin/AdminCmsPage').then((m) => ({ default: m.AdminCmsPage })));
 const AdminUsersPage = lazy(() => import('./admin/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })));
+const AdminProfilePage = lazy(() =>
+  import('./admin/AdminProfilePage').then((m) => ({ default: m.AdminProfilePage }))
+);
 const AdminResourcePage = lazy(() => import('./admin/AdminResourcePage').then((m) => ({ default: m.AdminResourcePage })));
 
 const RouteFallback = () => (
@@ -59,8 +61,6 @@ export function App() {
               <Route path="/success-stories" element={<SuccessStoriesPage />} />
               <Route path="/success-stories/:slug" element={<SuccessStoryDetailPage />} />
               <Route path="/ecosystem" element={<EcosystemPage />} />
-              <Route path="/materials" element={<MaterialsPage />} />
-              <Route path="/materials/:slug" element={<MaterialDetailPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/enquiry" element={<ContactPage />} />
 
@@ -77,11 +77,11 @@ export function App() {
                 <Route path="workers" element={<AdminResourcePage resourceKey="workers" />} />
                 <Route path="suppliers" element={<AdminResourcePage resourceKey="suppliers" />} />
                 <Route path="manufacturers" element={<AdminResourcePage resourceKey="manufacturers" />} />
-                <Route path="materials" element={<AdminResourcePage resourceKey="materials" />} />
                 <Route path="testimonials" element={<AdminResourcePage resourceKey="testimonials" />} />
                 <Route path="media" element={<AdminMediaPage />} />
                 <Route path="cms" element={<AdminCmsPage />} />
                 <Route path="users" element={<AdminUsersPage />} />
+                <Route path="profile" element={<AdminProfilePage />} />
               </Route>
             </Routes>
           </Suspense>

@@ -10,7 +10,6 @@ import {
   Hammer,
   Truck,
   Factory,
-  Palette,
   Quote,
   Image as ImageIcon,
   Settings,
@@ -20,6 +19,7 @@ import {
   Menu,
   X,
   UserCheck,
+  UserCog,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -49,7 +49,6 @@ const navGroups = [
       { to: '/admin/workers', label: 'Workers & Crews', icon: Hammer, perm: 'workers:read' },
       { to: '/admin/suppliers', label: 'Suppliers', icon: Truck, perm: 'suppliers:read' },
       { to: '/admin/manufacturers', label: 'Manufacturers', icon: Factory, perm: 'manufacturers:read' },
-      { to: '/admin/materials', label: 'Material Library', icon: Palette, perm: 'materials:read' },
     ],
   },
   {
@@ -57,6 +56,7 @@ const navGroups = [
     items: [
       { to: '/admin/cms', label: 'Website CMS & SEO', icon: Settings, perm: 'cms:write' },
       { to: '/admin/users', label: 'Users & Audit Logs', icon: Shield, perm: 'users:read' },
+      { to: '/admin/profile', label: 'My Profile & Password', icon: UserCog, perm: '*' },
     ],
   },
 ];
@@ -105,7 +105,9 @@ export const AdminLayout: React.FC = () => {
 
       <nav className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
         {navGroups.map((group) => {
-          const visibleItems = group.items.filter((i) => hasPermission(i.perm));
+          const visibleItems = group.items.filter(
+            (i) => i.perm === '*' || hasPermission(i.perm)
+          );
           if (!visibleItems.length) return null;
           return (
             <div key={group.title}>
@@ -141,12 +143,16 @@ export const AdminLayout: React.FC = () => {
       </nav>
 
       <div className="p-4 border-t border-white/10 space-y-3">
-        <div className="px-2">
+        <Link
+          to="/admin/profile"
+          onClick={() => setSidebarOpen(false)}
+          className="block px-2 py-1.5 rounded-sm hover:bg-white/5 transition-colors"
+        >
           <p className="text-xs font-medium truncate">{user.name}</p>
           <p className="text-[10px] uppercase tracking-[0.16em] text-[#8EB4DA]">
-            {user.role.replace(/_/g, ' ')}
+            {user.role.replace(/_/g, ' ')} · Profile
           </p>
-        </div>
+        </Link>
         <div className="flex gap-2">
           <Link
             to="/"

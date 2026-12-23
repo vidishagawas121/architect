@@ -7,6 +7,8 @@ interface AuthContextValue {
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
+  setUserData: (nextUser: AuthUser) => void;
   hasPermission: (perm: string) => boolean;
 }
 
@@ -16,15 +18,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const refreshUser = async () => {
+    const res = await api.get('/auth/me');
+    setUser(res.data.user);
+  };
+
   useEffect(() => {
     const token = localStorage.getItem('northway_token');
     if (!token) {
       setLoading(false);
       return;
     }
-    api
-      .get('/auth/me')
-      .then((res) => setUser(res.data.user))
+    refreshUser()
       .catch(() => {
         localStorage.removeItem('northway_token');
         setUser(null);
@@ -48,6 +53,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   };
 
+  const setUserData = (nextUser: AuthUser) => {
+    setUser(nextUser);
+  };
+
   const hasPermission = (perm: string) => {
     if (!user) return false;
     if (user.permissions?.includes('*')) return true;
@@ -58,7 +67,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, hasPermission }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, logout, refreshUser, setUserData, hasPermission }}
+    >
       {children}
     </AuthContext.Provider>
   );

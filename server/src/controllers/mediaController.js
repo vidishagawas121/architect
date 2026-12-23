@@ -1,5 +1,11 @@
 import mongoose from 'mongoose';
 import Media from '../models/Media.js';
+import Project from '../models/Project.js';
+import SuccessStory from '../models/SuccessStory.js';
+import Service from '../models/Service.js';
+import Material from '../models/Material.js';
+import TeamMember from '../models/TeamMember.js';
+import WebsiteSettings from '../models/WebsiteSettings.js';
 import { asyncHandler, AppError } from '../middleware/errorHandler.js';
 import { uploadAsset, deleteAsset, getGridFsBucket } from '../services/mediaService.js';
 import { logActivity } from '../services/activityLogService.js';
@@ -93,8 +99,54 @@ export const deleteMedia = asyncHandler(async (req, res) => {
   const media = await Media.findById(req.params.id);
   if (!media) throw new AppError('Media asset not found', 404);
 
+  const rawUrl = (media.url || '').trim();
   await deleteAsset(media);
   await media.deleteOne();
+
+  // Scrub orphaned references to the deleted media URL so live pages do not keep dead links
+  if (rawUrl) {
+    const escaped = rawUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const urlPattern = new RegExp(`(^|https?:\\/\\/[^/]+)${escaped}$`);
+
+    await Promise.all([
+      Project.updateMany(
+        { 'coverImage.url': urlPattern },
+        { $set: { 'coverImage.url': '', 'coverImage.alt': '' } }
+      ),
+      Project.updateMany(
+        { 'gallery.url': urlPattern },
+        { $pull: { gallery: { url: urlPattern } } }
+      ),
+      SuccessStory.updateMany(
+        { 'beforeImage.url': urlPattern },
+        { $set: { 'beforeImage.url': '' } }
+      ),
+      SuccessStory.updateMany(
+        { 'afterImage.url': urlPattern },
+        { $set: { 'afterImage.url': '' } }
+      ),
+      SuccessStory.updateMany(
+        {},
+        {
+          $pull: {
+            beforeImages: { url: urlPattern },
+            afterImages: { url: urlPattern },
+          },
+        }
+      ),
+      Service.updateMany({ coverImage: urlPattern }, { $set: { coverImage: '' } }),
+      Material.updateMany({ images: urlPattern }, { $pull: { images: urlPattern } }),
+      TeamMember.updateMany({ photo: urlPattern }, { $set: { photo: '' } }),
+      WebsiteSettings.updateMany(
+        { 'hero.backgroundImage': urlPattern },
+        { $set: { 'hero.backgroundImage': '' } }
+      ),
+      WebsiteSettings.updateMany(
+        { 'aboutPreview.image': urlPattern },
+        { $set: { 'aboutPreview.image': '' } }
+      ),
+    ]);
+  }
 
   await logActivity({
     req,

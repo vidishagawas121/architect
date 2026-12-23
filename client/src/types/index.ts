@@ -263,5 +263,8 @@ export interface AuthUser {
   email: string;
   role: string;
   designation?: string;
+  phone?: string;
+  lastLoginAt?: string;
+  createdAt?: string;
   permissions: string[];
 }

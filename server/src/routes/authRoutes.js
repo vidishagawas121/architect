@@ -3,6 +3,8 @@ import {
   login,
   logout,
   getMe,
+  updateProfile,
+  changePassword,
   listUsers,
   createUser,
   updateUser,
@@ -10,12 +12,19 @@ import {
 } from '../controllers/authController.js';
 import { protect, authorizeRoles } from '../middleware/auth.js';
 import { validateBody } from '../middleware/validate.js';
-import { loginSchema, createUserSchema } from '../validators/schemas.js';
+import {
+  loginSchema,
+  createUserSchema,
+  updateProfileSchema,
+  changePasswordSchema,
+} from '../validators/schemas.js';
 
 export const authRouter = Router();
 authRouter.post('/login', validateBody(loginSchema), login);
 authRouter.post('/logout', protect, logout);
 authRouter.get('/me', protect, getMe);
+authRouter.put('/profile', protect, validateBody(updateProfileSchema), updateProfile);
+authRouter.put('/password', protect, validateBody(changePasswordSchema), changePassword);
 
 export const userRouter = Router();
 userRouter.use(protect);

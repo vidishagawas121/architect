@@ -138,6 +138,16 @@ app.use(async (req, _res, next) => {
   }
 });
 
+// Prevent stale browser/edge caching for dynamic CMS API responses (keep immutable caching for media binary streams)
+app.use('/api', (req, res, next) => {
+  if (!req.path.startsWith('/media/file/')) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+  }
+  next();
+});
+
 // SEO endpoints
 app.get('/sitemap.xml', getSitemapXml);
 app.get('/robots.txt', getRobotsTxt);

@@ -22,6 +22,18 @@ export const createUserSchema = z.object({
   isActive: z.boolean().optional(),
 });
 
+export const updateProfileSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters').max(120),
+  email: z.string().email('Valid email is required'),
+  designation: z.string().max(120).optional().default(''),
+  phone: z.string().max(30).optional().default(''),
+});
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'Current password is required'),
+  newPassword: z.string().min(8, 'New password must be at least 8 characters').max(128),
+});
+
 export const enquiryPublicSchema = z.object({
   fullName: z.string().min(2, 'Full name is required').max(120),
   phone: z.string().min(7, 'Valid phone number is required').max(25),

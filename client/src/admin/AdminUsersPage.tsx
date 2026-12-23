@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, Trash2, KeyRound, Pencil, X, UserCog } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -25,6 +26,18 @@ export const AdminUsersPage: React.FC = () => {
   });
   const [error, setError] = useState('');
 
+  const [editingUser, setEditingUser] = useState<any | null>(null);
+  const [editForm, setEditForm] = useState({
+    name: '',
+    email: '',
+    role: 'staff',
+    designation: '',
+    password: '',
+    isActive: true,
+  });
+  const [editError, setEditError] = useState('');
+  const [savingEdit, setSavingEdit] = useState(false);
+
   const load = () => {
     api.get('/users').then((res) => setUsers(res.data.data || []));
     if (hasPermission('logs:read')) {
@@ -48,6 +61,50 @@ export const AdminUsersPage: React.FC = () => {
     }
   };
 
+  const openEditUser = (u: any) => {
+    setEditingUser(u);
+    setEditForm({
+      name: u.name || '',
+      email: u.email || '',
+      role: u.role || 'staff',
+      designation: u.designation || '',
+      password: '',
+      isActive: u.isActive !== false,
+    });
+    setEditError('');
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingUser) return;
+    setEditError('');
+    if (editForm.password && editForm.password.length < 8) {
+      setEditError('New password must be at least 8 characters long.');
+      return;
+    }
+
+    setSavingEdit(true);
+    try {
+      const payload: Record<string, any> = {
+        name: editForm.name,
+        email: editForm.email,
+        role: editForm.role,
+        designation: editForm.designation,
+        isActive: editForm.isActive,
+      };
+      if (editForm.password.trim()) {
+        payload.password = editForm.password.trim();
+      }
+      await api.put(`/users/${editingUser._id}`, payload);
+      setEditingUser(null);
+      load();
+    } catch (err: any) {
+      setEditError(err?.response?.data?.message || 'Could not update staff account.');
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
   const handleDelete = async (id: string) => {
     if (!window.confirm('Delete this user account?')) return;
     await api.delete(`/users/${id}`);
@@ -56,9 +113,17 @@ export const AdminUsersPage: React.FC = () => {
 
   return (
     <div className="space-y-10">
-      <div>
-        <p className="text-xs uppercase tracking-[0.22em] text-[#1E4E79]">Security & Governance</p>
-        <h1 className="font-display text-3xl font-medium mt-1">Users, Roles & Activity Logs</h1>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#1E4E79]">Security & Governance</p>
+          <h1 className="font-display text-3xl font-medium mt-1">Users, Roles & Activity Logs</h1>
+        </div>
+        <Link
+          to="/admin/profile"
+          className="inline-flex items-center gap-2 border border-[#162235]/20 bg-white px-4 py-2.5 text-xs uppercase tracking-[0.16em] hover:border-[#1E4E79] hover:text-[#1E4E79] self-start"
+        >
+          <UserCog className="w-4 h-4" /> My Profile & Change Password
+        </Link>
       </div>
 
       {user?.role === 'super_admin' && (
@@ -125,14 +190,26 @@ export const AdminUsersPage: React.FC = () => {
                 {u.role.replace(/_/g, ' ')}
               </p>
             </div>
-            {user?.role === 'super_admin' && u._id !== user._id && (
-              <button
-                type="button"
-                onClick={() => handleDelete(u._id)}
-                className="p-2 border border-[#162235]/15 text-red-600 shrink-0"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
+            {user?.role === 'super_admin' && (
+              <div className="flex gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openEditUser(u)}
+                  className="p-2 border border-[#162235]/15 hover:border-[#1E4E79]"
+                  title="Edit / Reset Password"
+                >
+                  <KeyRound className="w-4 h-4" />
+                </button>
+                {u._id !== user._id && (
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(u._id)}
+                    className="p-2 border border-[#162235]/15 text-red-600"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
             )}
           </div>
         ))}
@@ -160,15 +237,27 @@ export const AdminUsersPage: React.FC = () => {
                 <td className="p-4 text-[#59677B]">
                   {u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : 'Never'}
                 </td>
-                <td className="p-4 text-right">
-                  {user?.role === 'super_admin' && u._id !== user._id && (
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(u._id)}
-                      className="text-red-600 hover:text-red-800"
-                    >
-                      <Trash2 className="w-4 h-4 inline" />
-                    </button>
+                <td className="p-4 text-right space-x-2">
+                  {user?.role === 'super_admin' && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => openEditUser(u)}
+                        className="inline-flex items-center gap-1 border border-[#162235]/15 px-2.5 py-1 hover:border-[#1E4E79] hover:text-[#1E4E79]"
+                        title="Edit user or reset password"
+                      >
+                        <Pencil className="w-3 h-3" /> Edit / Reset Password
+                      </button>
+                      {u._id !== user._id && (
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(u._id)}
+                          className="text-red-600 hover:text-red-800 p-1"
+                        >
+                          <Trash2 className="w-4 h-4 inline" />
+                        </button>
+                      )}
+                    </>
                   )}
                 </td>
               </tr>
@@ -196,6 +285,108 @@ export const AdminUsersPage: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {editingUser && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSaveEdit}
+            className="bg-white w-full max-w-md p-6 space-y-4 text-xs"
+          >
+            <div className="flex items-center justify-between border-b border-[#162235]/10 pb-3">
+              <h2 className="font-display text-lg font-medium">Edit User / Reset Password</h2>
+              <button type="button" onClick={() => setEditingUser(null)}>
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {editError && (
+              <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2">
+                {editError}
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <div>
+                <label className="block uppercase tracking-wider text-[#59677B] mb-1">
+                  Full Name *
+                </label>
+                <input
+                  required
+                  value={editForm.name}
+                  onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                  className="w-full border border-[#162235]/20 px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block uppercase tracking-wider text-[#59677B] mb-1">
+                  Email Address *
+                </label>
+                <input
+                  required
+                  type="email"
+                  value={editForm.email}
+                  onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                  className="w-full border border-[#162235]/20 px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block uppercase tracking-wider text-[#59677B] mb-1">
+                  Role
+                </label>
+                <select
+                  value={editForm.role}
+                  onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
+                  className="w-full border border-[#162235]/20 px-3 py-2"
+                >
+                  {ROLES.map((r) => (
+                    <option key={r} value={r}>
+                      {r.replace(/_/g, ' ')}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block uppercase tracking-wider text-[#59677B] mb-1">
+                  New Password (leave blank to keep unchanged)
+                </label>
+                <input
+                  type="password"
+                  minLength={8}
+                  placeholder="Min 8 characters"
+                  value={editForm.password}
+                  onChange={(e) => setEditForm({ ...editForm, password: e.target.value })}
+                  className="w-full border border-[#162235]/20 px-3 py-2"
+                />
+              </div>
+              <label className="flex items-center gap-2 pt-1 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={editForm.isActive}
+                  onChange={(e) => setEditForm({ ...editForm, isActive: e.target.checked })}
+                />
+                <span>Account Active</span>
+              </label>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-[#162235]/10">
+              <button
+                type="button"
+                onClick={() => setEditingUser(null)}
+                className="border border-[#162235]/20 px-4 py-2 uppercase tracking-wider"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                className="bg-[#0D1B2A] text-white px-5 py-2 uppercase tracking-wider hover:bg-[#1E4E79]"
+              >
+                {savingEdit ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

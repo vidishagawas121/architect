@@ -16,7 +16,13 @@ export const ProjectCard: React.FC<{ project: Project; aspectClass?: string }> =
   project,
   aspectClass = 'aspect-[4/3]',
 }) => {
-  const imageUrl = resolveAssetUrl(project.coverImage?.url) || '/samples/hero-villa.jpg';
+  const fallbackUrl =
+    project.category === 'interior_design'
+      ? '/samples/interior-living.jpg'
+      : '/samples/hero-villa.jpg';
+  const resolvedUrl = resolveAssetUrl(project.coverImage?.url);
+  const imageUrl =
+    resolvedUrl && !resolvedUrl.startsWith('/uploads/') ? resolvedUrl : fallbackUrl;
 
   return (
     <Link to={`/projects/${project.slug}`} className="group block" data-cursor="VIEW">
@@ -25,6 +31,12 @@ export const ProjectCard: React.FC<{ project: Project; aspectClass?: string }> =
           src={imageUrl}
           alt={project.coverImage?.alt || project.title}
           loading="lazy"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = fallbackUrl;
+          }}
           className="w-full h-full object-cover saturate-[0.93] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/55 via-[#0D1B2A]/5 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />

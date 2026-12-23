@@ -45,10 +45,17 @@ export const HomePage: React.FC = () => {
 
   const featuredProjects = projects.filter((p) => p.isFeatured).slice(0, 4);
   const displayProjects = featuredProjects.length ? featuredProjects : projects.slice(0, 4);
-  const architecturalProject = projects.find((p) => p.category === 'architecture');
+  const hasUsableCover = (p: Project) => {
+    const url = p.coverImage?.url?.trim();
+    return Boolean(url && !url.startsWith('/uploads/'));
+  };
+  const architecturalProject =
+    projects.find((p) => p.category === 'architecture' && p.isFeatured && hasUsableCover(p)) ||
+    projects.find((p) => p.category === 'architecture' && hasUsableCover(p));
   const interiorProject =
-    projects.find((p) => p.category === 'interior_design') ||
-    projects.find((p) => p.category === 'turnkey');
+    projects.find((p) => p.category === 'interior_design' && p.isFeatured && hasUsableCover(p)) ||
+    projects.find((p) => p.category === 'interior_design' && hasUsableCover(p)) ||
+    projects.find((p) => p.category === 'turnkey' && hasUsableCover(p));
   const leadStory = stories.find((s) => s.isFeatured) || stories[0];
   const leadPairCount = leadStory
     ? Math.max(leadStory.beforeImages?.length || 0, leadStory.afterImages?.length || 0, 1)
@@ -172,9 +179,105 @@ export const HomePage: React.FC = () => {
       {/* KINETIC DISCIPLINE TICKER */}
       <ArchitecturalMarquee />
 
-      {/* 2. EDITORIAL INTRODUCTION */}
-      <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      {/* 2. PRACTICE DISCIPLINE GATEWAYS + EDITORIAL INTRODUCTION */}
+      <section className="py-14 md:py-24 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
+        {/* DIRECT PORTFOLIO DISCIPLINE GATEWAYS: ARCHITECTURAL & INTERIOR PROJECTS */}
+        <div className="pb-14 md:pb-20 border-b border-[#162235]/10">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#59677B]">
+              Browse By Practice Discipline // Direct Index
+            </p>
+            <span className="md:hidden text-[11px] uppercase tracking-[0.18em] text-[#1E4E79]">
+              Swipe →
+            </span>
+          </div>
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-8">
+            {[
+              {
+                index: '01 // ARCHITECTURE',
+                badge: 'ELEVATIONS & STRUCTURES',
+                title: 'Architectural Projects',
+                subtitle:
+                  'Vastu-aligned private bungalows, group housing clusters, civic structures, and climate-responsive facades.',
+                image:
+                  resolveAssetUrl(architecturalProject?.coverImage?.url) || '/samples/hero-villa.jpg',
+                fallbackImage: '/samples/hero-villa.jpg',
+                cta: 'Explore Architectural Projects',
+                to: '/projects?category=architecture',
+              },
+              {
+                index: '02 // INTERIORS',
+                badge: 'SPACES & TURNKEY MILLWORK',
+                title: 'Interior Projects',
+                subtitle:
+                  'Bespoke residential & commercial interiors — travertine volumes, fluted walnut joinery, and 2700K cove lighting.',
+                image:
+                  resolveAssetUrl(interiorProject?.coverImage?.url) || '/samples/interior-living.jpg',
+                fallbackImage: '/samples/interior-living.jpg',
+                cta: 'Explore Interior Projects',
+                to: '/projects?category=interior_design',
+              },
+            ].map((track, idx) => (
+              <Reveal
+                key={track.to}
+                delay={idx * 0.08}
+                className="shrink-0 w-[84vw] sm:w-[70vw] md:w-auto snap-start"
+              >
+                <Link
+                  to={track.to}
+                  data-cursor="OPEN"
+                  className="group relative grid grid-cols-1 sm:grid-cols-12 bg-white border border-[#162235]/12 hover:border-[#1E4E79] shadow-[0_6px_28px_rgba(13,27,42,0.04)] hover:shadow-[0_14px_38px_rgba(13,27,42,0.09)] transition-all duration-300 overflow-hidden h-full"
+                >
+                  {/* Visual Architectural Thumbnail */}
+                  <div className="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:min-h-[210px] overflow-hidden bg-[#0D1B2A]">
+                    <img
+                      src={track.image}
+                      alt={track.title}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied) return;
+                        img.dataset.fallbackApplied = '1';
+                        img.src = track.fallbackImage;
+                      }}
+                      className="w-full h-full object-cover saturate-[0.94] contrast-[1.03] group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/65 via-[#0D1B2A]/15 to-transparent" />
+                    <span className="absolute top-3 left-3 w-3.5 h-3.5 border-l border-t border-[#8EB4DA]/80" />
+                    <span className="absolute bottom-3 left-3 bg-[#0D1B2A]/85 border border-white/15 text-[#F6F7F9] text-[10px] font-mono uppercase tracking-[0.16em] px-2.5 py-1 backdrop-blur-sm">
+                      {track.badge}
+                    </span>
+                  </div>
+
+                  {/* Content & Jump Action */}
+                  <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
+                    <div className="space-y-2.5">
+                      <span className="block text-[10px] font-mono uppercase tracking-[0.22em] text-[#1E4E79]">
+                        {track.index}
+                      </span>
+                      <h3 className="font-display text-2xl font-medium text-[#162235] group-hover:text-[#1E4E79] transition-colors">
+                        {track.title}
+                      </h3>
+                      <p className="text-sm text-[#59677B] leading-relaxed">{track.subtitle}</p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-[#162235]/10">
+                      <span className="text-xs uppercase tracking-[0.18em] font-medium text-[#162235] group-hover:text-[#1E4E79] transition-colors">
+                        {track.cta}
+                      </span>
+                      <span className="w-8 h-8 bg-[#0D1B2A] text-white group-hover:bg-[#1E4E79] flex items-center justify-center transition-colors">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* EDITORIAL PRACTICE INTRODUCTION */}
+        <div className="pt-14 md:pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-6 space-y-6">
             <EyebrowReveal
               text={settings.aboutPreview?.eyebrow || 'THE PRACTICE'}
@@ -209,93 +312,6 @@ export const HomePage: React.FC = () => {
               alt="Northway Architects & Interiors Studio"
               aspectClass="aspect-[4/3]"
             />
-          </div>
-        </div>
-
-        {/* DIRECT PORTFOLIO DISCIPLINE GATEWAYS: ARCHITECTURAL & INTERIOR PROJECTS */}
-        <div className="mt-14 md:mt-20 pt-10 md:pt-12 border-t border-[#162235]/10">
-          <div className="flex items-center justify-between gap-4 mb-6">
-            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#59677B]">
-              Browse By Practice Discipline // Direct Index
-            </p>
-            <span className="md:hidden text-[11px] uppercase tracking-[0.18em] text-[#1E4E79]">
-              Swipe →
-            </span>
-          </div>
-
-          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-8">
-            {[
-              {
-                index: '01 // ARCHITECTURE',
-                badge: 'ELEVATIONS & STRUCTURES',
-                title: 'Architectural Projects',
-                subtitle:
-                  'Vastu-aligned private bungalows, group housing clusters, civic structures, and climate-responsive facades.',
-                image:
-                  resolveAssetUrl(architecturalProject?.coverImage?.url) || '/samples/hero-villa.jpg',
-                cta: 'Explore Architectural Projects',
-                to: '/projects?category=architecture',
-              },
-              {
-                index: '02 // INTERIORS',
-                badge: 'SPACES & TURNKEY MILLWORK',
-                title: 'Interior Projects',
-                subtitle:
-                  'Bespoke residential & commercial interiors — travertine volumes, fluted walnut joinery, and 2700K cove lighting.',
-                image:
-                  resolveAssetUrl(interiorProject?.coverImage?.url) || '/samples/interior-living.jpg',
-                cta: 'Explore Interior Projects',
-                to: '/projects?category=interior_design',
-              },
-            ].map((track, idx) => (
-              <Reveal
-                key={track.to}
-                delay={idx * 0.08}
-                className="shrink-0 w-[84vw] sm:w-[70vw] md:w-auto snap-start"
-              >
-                <Link
-                  to={track.to}
-                  data-cursor="OPEN"
-                  className="group relative grid grid-cols-1 sm:grid-cols-12 bg-white border border-[#162235]/12 hover:border-[#1E4E79] shadow-[0_6px_28px_rgba(13,27,42,0.04)] hover:shadow-[0_14px_38px_rgba(13,27,42,0.09)] transition-all duration-300 overflow-hidden h-full"
-                >
-                  {/* Visual Architectural Thumbnail */}
-                  <div className="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:min-h-[210px] overflow-hidden bg-[#0D1B2A]">
-                    <img
-                      src={track.image}
-                      alt={track.title}
-                      className="w-full h-full object-cover saturate-[0.94] contrast-[1.03] group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/65 via-[#0D1B2A]/15 to-transparent" />
-                    <span className="absolute top-3 left-3 w-3.5 h-3.5 border-l border-t border-[#8EB4DA]/80" />
-                    <span className="absolute bottom-3 left-3 bg-[#0D1B2A]/85 border border-white/15 text-[#F6F7F9] text-[10px] font-mono uppercase tracking-[0.16em] px-2.5 py-1 backdrop-blur-sm">
-                      {track.badge}
-                    </span>
-                  </div>
-
-                  {/* Content & Jump Action */}
-                  <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
-                    <div className="space-y-2.5">
-                      <span className="block text-[10px] font-mono uppercase tracking-[0.22em] text-[#1E4E79]">
-                        {track.index}
-                      </span>
-                      <h3 className="font-display text-2xl font-medium text-[#162235] group-hover:text-[#1E4E79] transition-colors">
-                        {track.title}
-                      </h3>
-                      <p className="text-sm text-[#59677B] leading-relaxed">{track.subtitle}</p>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-3 border-t border-[#162235]/10">
-                      <span className="text-xs uppercase tracking-[0.18em] font-medium text-[#162235] group-hover:text-[#1E4E79] transition-colors">
-                        {track.cta}
-                      </span>
-                      <span className="w-8 h-8 bg-[#0D1B2A] text-white group-hover:bg-[#1E4E79] flex items-center justify-center transition-colors">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
@@ -587,35 +603,50 @@ export const HomePage: React.FC = () => {
               text="Portfolio Reel — Swipe →"
               className="text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#59677B]"
             />
-            <Link to="/materials" className="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#1E4E79] hover:underline">
-              Material Library →
+            <Link to="/projects" className="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#1E4E79] hover:underline">
+              All Projects →
             </Link>
           </div>
           <div className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar px-5 sm:px-6 md:px-12 pb-4">
-            {projects.map((p) => (
-              <Link
-                key={p._id}
-                to={`/projects/${p.slug}`}
-                data-cursor="VIEW"
-                className="shrink-0 w-[82vw] sm:w-[380px] snap-start group"
-              >
-                <div className="aspect-[16/10] overflow-hidden bg-[#0D1B2A] ring-1 ring-inset ring-[#162235]/10">
-                  <img
-                    src={resolveAssetUrl(p.coverImage?.url) || '/samples/hero-villa.jpg'}
-                    alt={p.title}
-                    className="w-full h-full object-cover saturate-[0.94] contrast-[1.03] group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-                <div className="pt-3 flex items-baseline justify-between gap-3">
-                  <span className="font-display text-base sm:text-lg font-medium group-hover:text-[#1E4E79] truncate transition-colors">
-                    {p.title}
-                  </span>
-                  <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#59677B] shrink-0">
-                    {p.location}
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {projects.map((p) => {
+              const fallbackImg =
+                p.category === 'interior_design'
+                  ? '/samples/interior-living.jpg'
+                  : '/samples/hero-villa.jpg';
+              const resolvedImg = resolveAssetUrl(p.coverImage?.url);
+              const imgSrc =
+                resolvedImg && !resolvedImg.includes('/uploads/') ? resolvedImg : fallbackImg;
+              return (
+                <Link
+                  key={p._id}
+                  to={`/projects/${p.slug}`}
+                  data-cursor="VIEW"
+                  className="shrink-0 w-[82vw] sm:w-[380px] snap-start group"
+                >
+                  <div className="aspect-[16/10] overflow-hidden bg-[#0D1B2A] ring-1 ring-inset ring-[#162235]/10">
+                    <img
+                      src={imgSrc}
+                      alt={p.title}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (img.dataset.fallbackApplied) return;
+                        img.dataset.fallbackApplied = '1';
+                        img.src = fallbackImg;
+                      }}
+                      className="w-full h-full object-cover saturate-[0.94] contrast-[1.03] group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <div className="pt-3 flex items-baseline justify-between gap-3">
+                    <span className="font-display text-base sm:text-lg font-medium group-hover:text-[#1E4E79] truncate transition-colors">
+                      {p.title}
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#59677B] shrink-0">
+                      {p.location}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}

@@ -3,7 +3,6 @@ import Page from '../models/Page.js';
 import Project from '../models/Project.js';
 import Service from '../models/Service.js';
 import SuccessStory from '../models/SuccessStory.js';
-import Material from '../models/Material.js';
 import { asyncHandler, AppError } from '../middleware/errorHandler.js';
 import { logActivity } from '../services/activityLogService.js';
 
@@ -78,11 +77,10 @@ const getPublicBaseUrl = (req) => {
 
 export const getSitemapXml = asyncHandler(async (req, res) => {
   const baseUrl = getPublicBaseUrl(req);
-  const [projects, services, stories, materials] = await Promise.all([
+  const [projects, services, stories] = await Promise.all([
     Project.find({ isPublished: true, isDeleted: { $ne: true } }).select('slug updatedAt').lean(),
     Service.find({ isPublished: true }).select('slug category updatedAt').lean(),
     SuccessStory.find({ isPublished: true }).select('slug updatedAt').lean(),
-    Material.find({ isPublic: true }).select('slug updatedAt').lean(),
   ]);
 
   const staticPaths = [
@@ -95,7 +93,6 @@ export const getSitemapXml = asyncHandler(async (req, res) => {
     '/projects',
     '/success-stories',
     '/ecosystem',
-    '/materials',
     '/contact',
     '/enquiry',
   ];
@@ -113,10 +110,6 @@ export const getSitemapXml = asyncHandler(async (req, res) => {
     ...stories.map((st) => ({
       loc: `${baseUrl}/success-stories/${st.slug}`,
       lastmod: new Date(st.updatedAt).toISOString(),
-    })),
-    ...materials.map((m) => ({
-      loc: `${baseUrl}/materials/${m.slug}`,
-      lastmod: new Date(m.updatedAt).toISOString(),
     })),
   ];
 
