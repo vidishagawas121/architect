@@ -15,7 +15,7 @@ const enquirySchema = new mongoose.Schema(
   {
     fullName: { type: String, required: true, trim: true },
     phone: { type: String, required: true, trim: true },
-    email: { type: String, required: true, lowercase: true, trim: true },
+    email: { type: String, lowercase: true, trim: true, default: '' },
     city: { type: String, trim: true, default: '' },
     serviceInterested: {
       type: String,
@@ -30,7 +30,7 @@ const enquirySchema = new mongoose.Schema(
       ],
       default: 'General Consultation',
     },
-    projectType: { type: String, trim: true, default: 'Residential' },
+    projectType: { type: String, trim: true, default: '' },
     approximateArea: { type: String, trim: true, default: '' },
     budgetRange: { type: String, trim: true, default: '' },
     preferredContactMethod: {

@@ -14,10 +14,7 @@ import {
   ParallaxFrame,
   ArchitecturalMarquee,
 } from '../components/common/EditorialMotion';
-import {
-  DraftingGridOverlay,
-  MaterialAtelierSection,
-} from '../components/common/ArchitecturalTouch';
+import { DraftingGridOverlay } from '../components/common/ArchitecturalTouch';
 import { useSettings } from '../context/SettingsContext';
 import { api, resolveAssetUrl } from '../services/api';
 import { Project, ServiceItem, SuccessStory, TestimonialItem } from '../types';
@@ -30,12 +27,13 @@ export const HomePage: React.FC = () => {
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [stories, setStories] = useState<SuccessStory[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
+  const [leadPairIdx, setLeadPairIdx] = useState(0);
 
   useEffect(() => {
     Promise.allSettled([
       api.get('/projects?limit=6'),
       api.get('/services'),
-      api.get('/success-stories?featured=true&limit=2'),
+      api.get('/success-stories?limit=6'),
       api.get('/testimonials?featured=true&limit=4'),
     ]).then(([projRes, srvRes, storyRes, testRes]) => {
       if (projRes.status === 'fulfilled') setProjects(projRes.value.data.data || []);
@@ -47,7 +45,15 @@ export const HomePage: React.FC = () => {
 
   const featuredProjects = projects.filter((p) => p.isFeatured).slice(0, 4);
   const displayProjects = featuredProjects.length ? featuredProjects : projects.slice(0, 4);
-  const leadStory = stories[0];
+  const architecturalProject = projects.find((p) => p.category === 'architecture');
+  const interiorProject =
+    projects.find((p) => p.category === 'interior_design') ||
+    projects.find((p) => p.category === 'turnkey');
+  const leadStory = stories.find((s) => s.isFeatured) || stories[0];
+  const leadPairCount = leadStory
+    ? Math.max(leadStory.beforeImages?.length || 0, leadStory.afterImages?.length || 0, 1)
+    : 1;
+  const activeLeadPairIdx = Math.min(leadPairIdx, leadPairCount - 1);
 
   const ecosystemPillars = [
     {
@@ -99,7 +105,7 @@ export const HomePage: React.FC = () => {
 
         {/* Subtle Architectural Coordinates HUD */}
         <div className="hidden lg:flex items-center justify-between absolute top-24 left-12 right-12 z-10 text-[10px] font-mono tracking-[0.22em] text-[#F6F7F9]/45 pointer-events-none">
-          <span>18°31&apos;N 73°51&apos;E · PUNE STUDIO</span>
+          <span>18°31&apos;N 73°51&apos;E · PUNE OFFICE</span>
           <span>ELEV. +0.00 M // SCALE 1:50</span>
         </div>
 
@@ -203,6 +209,93 @@ export const HomePage: React.FC = () => {
               alt="Northway Architects & Interiors Studio"
               aspectClass="aspect-[4/3]"
             />
+          </div>
+        </div>
+
+        {/* DIRECT PORTFOLIO DISCIPLINE GATEWAYS: ARCHITECTURAL & INTERIOR PROJECTS */}
+        <div className="mt-14 md:mt-20 pt-10 md:pt-12 border-t border-[#162235]/10">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#59677B]">
+              Browse By Practice Discipline // Direct Index
+            </p>
+            <span className="md:hidden text-[11px] uppercase tracking-[0.18em] text-[#1E4E79]">
+              Swipe →
+            </span>
+          </div>
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 -mx-5 px-5 pb-2 md:pb-0 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-8">
+            {[
+              {
+                index: '01 // ARCHITECTURE',
+                badge: 'ELEVATIONS & STRUCTURES',
+                title: 'Architectural Projects',
+                subtitle:
+                  'Vastu-aligned private bungalows, group housing clusters, civic structures, and climate-responsive facades.',
+                image:
+                  resolveAssetUrl(architecturalProject?.coverImage?.url) || '/samples/hero-villa.jpg',
+                cta: 'Explore Architectural Projects',
+                to: '/projects?category=architecture',
+              },
+              {
+                index: '02 // INTERIORS',
+                badge: 'SPACES & TURNKEY MILLWORK',
+                title: 'Interior Projects',
+                subtitle:
+                  'Bespoke residential & commercial interiors — travertine volumes, fluted walnut joinery, and 2700K cove lighting.',
+                image:
+                  resolveAssetUrl(interiorProject?.coverImage?.url) || '/samples/interior-living.jpg',
+                cta: 'Explore Interior Projects',
+                to: '/projects?category=interior_design',
+              },
+            ].map((track, idx) => (
+              <Reveal
+                key={track.to}
+                delay={idx * 0.08}
+                className="shrink-0 w-[84vw] sm:w-[70vw] md:w-auto snap-start"
+              >
+                <Link
+                  to={track.to}
+                  data-cursor="OPEN"
+                  className="group relative grid grid-cols-1 sm:grid-cols-12 bg-white border border-[#162235]/12 hover:border-[#1E4E79] shadow-[0_6px_28px_rgba(13,27,42,0.04)] hover:shadow-[0_14px_38px_rgba(13,27,42,0.09)] transition-all duration-300 overflow-hidden h-full"
+                >
+                  {/* Visual Architectural Thumbnail */}
+                  <div className="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:min-h-[210px] overflow-hidden bg-[#0D1B2A]">
+                    <img
+                      src={track.image}
+                      alt={track.title}
+                      className="w-full h-full object-cover saturate-[0.94] contrast-[1.03] group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D1B2A]/65 via-[#0D1B2A]/15 to-transparent" />
+                    <span className="absolute top-3 left-3 w-3.5 h-3.5 border-l border-t border-[#8EB4DA]/80" />
+                    <span className="absolute bottom-3 left-3 bg-[#0D1B2A]/85 border border-white/15 text-[#F6F7F9] text-[10px] font-mono uppercase tracking-[0.16em] px-2.5 py-1 backdrop-blur-sm">
+                      {track.badge}
+                    </span>
+                  </div>
+
+                  {/* Content & Jump Action */}
+                  <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
+                    <div className="space-y-2.5">
+                      <span className="block text-[10px] font-mono uppercase tracking-[0.22em] text-[#1E4E79]">
+                        {track.index}
+                      </span>
+                      <h3 className="font-display text-2xl font-medium text-[#162235] group-hover:text-[#1E4E79] transition-colors">
+                        {track.title}
+                      </h3>
+                      <p className="text-sm text-[#59677B] leading-relaxed">{track.subtitle}</p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-3 border-t border-[#162235]/10">
+                      <span className="text-xs uppercase tracking-[0.18em] font-medium text-[#162235] group-hover:text-[#1E4E79] transition-colors">
+                        {track.cta}
+                      </span>
+                      <span className="w-8 h-8 bg-[#0D1B2A] text-white group-hover:bg-[#1E4E79] flex items-center justify-center transition-colors">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -340,7 +433,7 @@ export const HomePage: React.FC = () => {
             <div className="lg:col-span-7 space-y-4">
               <EyebrowReveal
                 light
-                text={settings.ecosystemSection?.eyebrow || 'EVERYTHING UNDER ONE ROOF'}
+                text={settings.ecosystemSection?.eyebrow || 'ALL UNDER ONE ROOF'}
                 className="text-xs uppercase tracking-[0.25em] text-[#8EB4DA]"
               />
               <SplitTextReveal
@@ -360,7 +453,7 @@ export const HomePage: React.FC = () => {
                 to="/ecosystem"
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#8EB4DA] hover:text-white transition-colors"
               >
-                Explore Complete Ecosystem <ArrowRight className="w-4 h-4" />
+                Meet Our Team & Partners <ArrowRight className="w-4 h-4" />
               </Link>
             </EditorialTextFade>
           </div>
@@ -399,10 +492,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. INTERACTIVE INTERIOR DESIGN MATERIAL & LIGHTING ATELIER */}
-      <MaterialAtelierSection />
-
-      {/* 7. SUCCESS STORIES (Before & After Comparison) */}
+      {/* 6. SUCCESS STORIES (Before & After Comparison) */}
       {leadStory && (
         <section className="py-16 md:py-28 max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
@@ -428,11 +518,36 @@ export const HomePage: React.FC = () => {
           </div>
 
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white border border-[#162235]/10 shadow-[0_12px_40px_rgba(13,27,42,0.05)] p-5 sm:p-6 md:p-10">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 space-y-3">
               <BeforeAfterSlider
-                beforeUrl={leadStory.beforeImages?.[0]?.url || '/samples/story-before.svg'}
-                afterUrl={leadStory.afterImages?.[0]?.url || '/samples/story-after.svg'}
+                beforeUrl={
+                  leadStory.beforeImages?.[activeLeadPairIdx]?.url ||
+                  leadStory.beforeImages?.[0]?.url ||
+                  '/samples/story-before.svg'
+                }
+                afterUrl={
+                  leadStory.afterImages?.[activeLeadPairIdx]?.url ||
+                  leadStory.afterImages?.[0]?.url ||
+                  '/samples/story-after.svg'
+                }
               />
+              {leadPairCount > 1 && (
+                <div className="flex items-center justify-end gap-1.5">
+                  {Array.from({ length: leadPairCount }, (_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setLeadPairIdx(idx)}
+                      className={`px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider border transition-colors ${activeLeadPairIdx === idx
+                        ? 'bg-[#0D1B2A] text-white border-[#0D1B2A]'
+                        : 'bg-white text-[#59677B] border-[#162235]/20 hover:border-[#1E4E79]'
+                        }`}
+                    >
+                      View 0{idx + 1}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="lg:col-span-5 space-y-5">
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#1E4E79]">
@@ -611,12 +726,6 @@ export const HomePage: React.FC = () => {
             delay={0.25}
             className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 pt-4"
           >
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-[#1E4E79] text-white hover:bg-[#163A5C] px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors"
-            >
-              Book a Consultation <ArrowRight className="w-4 h-4" />
-            </Link>
             <a
               href={getWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage)}
               target="_blank"
@@ -625,6 +734,12 @@ export const HomePage: React.FC = () => {
             >
               <MessageCircle className="w-4 h-4" /> WhatsApp Us
             </a>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 bg-[#1E4E79] text-white hover:bg-[#163A5C] px-8 py-4 text-xs uppercase tracking-[0.2em] transition-colors"
+            >
+              Book a Consultation <ArrowRight className="w-4 h-4" />
+            </Link>
           </EditorialTextFade>
         </div>
       </section>

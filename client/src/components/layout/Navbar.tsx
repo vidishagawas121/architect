@@ -14,7 +14,7 @@ const serviceSubLinks = [
 const navItems = [
   { label: 'Projects', path: '/projects' },
   { label: 'Services', path: '/services', hasDropdown: true },
-  { label: 'Ecosystem', path: '/ecosystem' },
+  { label: 'Team & Partners', path: '/ecosystem' },
   { label: 'Success Stories', path: '/success-stories' },
   { label: 'Materials', path: '/materials' },
   { label: 'About', path: '/about' },
@@ -56,7 +56,7 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
         mobileOpen
           ? 'bg-[#F6F7F9] border-b border-[#162235]/10 py-3.5 text-[#162235]'
           : scrolled
-          ? 'bg-[#F6F7F9]/92 backdrop-blur-md border-b border-[#162235]/10 py-3 text-[#162235] shadow-[0_4px_24px_rgba(13,27,42,0.06)]'
+          ? 'bg-[#F6F7F9]/95 backdrop-blur-md border-b border-[#162235]/10 py-3 text-[#162235] shadow-[0_4px_24px_rgba(13,27,42,0.06)]'
           : transparentHero
           ? 'bg-gradient-to-b from-[#0D1B2A]/80 via-[#0D1B2A]/40 to-transparent py-4 md:py-5 text-[#F6F7F9]'
           : 'bg-[#F6F7F9]/95 backdrop-blur-sm border-b border-[#162235]/10 py-3.5 text-[#162235]'
@@ -64,10 +64,10 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 xl:px-12 flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <Link to="/" className="group flex items-baseline gap-2.5 min-w-0 shrink-0">
-          <span className="inline-flex items-center gap-2 font-display text-base sm:text-lg xl:text-xl font-semibold tracking-[0.2em] uppercase">
+        <Link to="/" className="group flex flex-col justify-center min-w-0 shrink-0">
+          <span className="inline-flex items-center gap-2 font-display text-sm sm:text-base xl:text-lg font-semibold tracking-[0.16em] sm:tracking-[0.18em] uppercase leading-none">
             <span
-              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+              className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
                 isHomeActive
                   ? isLightText
                     ? 'bg-[#8EB4DA]'
@@ -77,14 +77,14 @@ export const Navbar: React.FC<{ transparentHero?: boolean }> = ({ transparentHer
                   : 'bg-[#162235]/25 group-hover:bg-[#1E4E79]'
               }`}
             />
-            {settings.shortName || 'NORTHWAY'}
+            <span className="truncate">Northway Architects</span>
           </span>
           <span
-            className={`hidden xl:inline text-[10px] uppercase tracking-[0.22em] transition-colors ${
-              isLightText ? 'text-[#F6F7F9]/70' : 'text-[#59677B]'
+            className={`pl-3.5 mt-1 text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.18em] sm:tracking-[0.21em] leading-none transition-colors ${
+              isLightText ? 'text-[#F6F7F9]/75' : 'text-[#59677B]'
             }`}
           >
-            Architects & Interiors
+            Architecture & Interior Design
           </span>
         </Link>
 

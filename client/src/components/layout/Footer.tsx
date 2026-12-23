@@ -13,23 +13,17 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 pb-12 md:pb-16 border-b border-white/10">
           <div className="md:col-span-5 space-y-5">
             <div>
-              <p className="font-display text-xl tracking-[0.22em] uppercase font-semibold">
-                {settings.shortName || 'NORTHWAY'}
+              <p className="font-display text-xl tracking-[0.18em] uppercase font-semibold leading-none">
+                Northway Architects
               </p>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#8EB4DA] mt-1">
-                {settings.brandName}
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#8EB4DA] mt-2">
+                Architecture & Interior Design
               </p>
             </div>
             <p className="text-sm text-[#F6F7F9]/70 leading-relaxed max-w-md">
               {settings.footer?.intro || settings.tagline}
             </p>
             <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-[#1E4E79] text-white px-5 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#163A5C] transition-colors"
-              >
-                Book Consultation <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
               <a
                 href={getWhatsAppUrl(settings.whatsappNumber, settings.whatsappDefaultMessage)}
                 target="_blank"
@@ -38,6 +32,12 @@ export const Footer: React.FC = () => {
               >
                 WhatsApp Studio
               </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 bg-[#1E4E79] text-white px-5 py-3 text-xs uppercase tracking-[0.18em] hover:bg-[#163A5C] transition-colors"
+              >
+                Book Consultation <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
 
@@ -49,22 +49,24 @@ export const Footer: React.FC = () => {
               <ul className="space-y-2.5 text-sm text-[#F6F7F9]/80">
                 <li><Link to="/projects" className="hover:text-[#8EB4DA] transition-colors">Projects</Link></li>
                 <li><Link to="/services" className="hover:text-[#8EB4DA] transition-colors">Services</Link></li>
-                <li><Link to="/ecosystem" className="hover:text-[#8EB4DA] transition-colors">Our Ecosystem</Link></li>
+                <li><Link to="/ecosystem" className="hover:text-[#8EB4DA] transition-colors">Team & Partners</Link></li>
                 <li><Link to="/success-stories" className="hover:text-[#8EB4DA] transition-colors">Success Stories</Link></li>
                 <li><Link to="/materials" className="hover:text-[#8EB4DA] transition-colors">Material Library</Link></li>
-                <li><Link to="/about" className="hover:text-[#8EB4DA] transition-colors">About Studio</Link></li>
+                <li><Link to="/about" className="hover:text-[#8EB4DA] transition-colors">About Office</Link></li>
               </ul>
             </div>
 
             <div className="space-y-3">
               <h4 className="text-[11px] uppercase tracking-[0.22em] text-[#F6F7F9]/50 mb-4">
-                Disciplines
+                Home & Real Estate
               </h4>
               <ul className="space-y-2.5 text-sm text-[#F6F7F9]/80">
-                <li><Link to="/services/architecture" className="hover:text-[#8EB4DA] transition-colors">Architecture</Link></li>
-                <li><Link to="/services/interior-design" className="hover:text-[#8EB4DA] transition-colors">Turnkey Interiors</Link></li>
-                <li><Link to="/services/construction" className="hover:text-[#8EB4DA] transition-colors">Construction</Link></li>
-                <li><Link to="/enquiry" className="hover:text-[#8EB4DA] transition-colors">Project Enquiry</Link></li>
+                <li><Link to="/projects?category=architecture" className="hover:text-[#8EB4DA] transition-colors">Bungalows & Villa Architecture</Link></li>
+                <li><Link to="/services/interior-design" className="hover:text-[#8EB4DA] transition-colors">Turnkey Home Interiors</Link></li>
+                <li><Link to="/services/construction" className="hover:text-[#8EB4DA] transition-colors">Civil Construction</Link></li>
+                <li><Link to="/projects?typology=housing" className="hover:text-[#8EB4DA] transition-colors">Real Estate & Housing Clusters</Link></li>
+                <li><Link to="/contact?service=Renovation" className="hover:text-[#8EB4DA] transition-colors">Home Renovation & Vastu</Link></li>
+                <li><Link to="/ecosystem" className="hover:text-[#8EB4DA] transition-colors">All-in-One Team & Partners</Link></li>
               </ul>
             </div>
           </div>

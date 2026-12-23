@@ -51,12 +51,12 @@ const websiteSettingsSchema = new mongoose.Schema(
       headline: { type: String, default: 'Bridging design vision with site-level precision since 2020.' },
       description: {
         type: String,
-        default: 'Founded by Ar. Shriniket Shinde, Ar. Ganesh Thube, and Ar. Darshan Jadhav, Northway Architects & Interiors unites architectural clarity, material intelligence, and turnkey construction execution.',
+        default: 'Founded by Ar. Ganesh Thube, Northway Architects & Interiors unites architectural clarity, material intelligence, and turnkey construction execution.',
       },
       image: { type: String, default: '' },
     },
     ecosystemSection: {
-      eyebrow: { type: String, default: 'INTEGRATED ECOSYSTEM' },
+      eyebrow: { type: String, default: 'ALL UNDER ONE ROOF' },
       headline: { type: String, default: 'Everything you need to create a space. All under one roof.' },
       description: {
         type: String,

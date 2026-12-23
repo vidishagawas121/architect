@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { PublicLayout } from '../components/layout/PublicLayout';
 import { SeoHead } from '../components/common/SeoHead';
@@ -8,15 +9,42 @@ import { api } from '../services/api';
 import { Project } from '../types';
 
 export const ProjectsPage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlCategory = searchParams.get('category') || 'all';
+  const urlTypology = searchParams.get('typology') || 'all';
   const [projects, setProjects] = useState<Project[]>([]);
   const [locations, setLocations] = useState<string[]>([]);
-  const [category, setCategory] = useState('all');
-  const [typology, setTypology] = useState('all');
+  const [category, setCategory] = useState(urlCategory);
+  const [typology, setTypology] = useState(urlTypology);
   const [locationFilter, setLocationFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setCategory(urlCategory);
+  }, [urlCategory]);
+
+  useEffect(() => {
+    setTypology(urlTypology);
+  }, [urlTypology]);
+
+  const selectCategory = (nextCat: string) => {
+    setCategory(nextCat);
+    const next = new URLSearchParams(searchParams);
+    if (nextCat === 'all') next.delete('category');
+    else next.set('category', nextCat);
+    setSearchParams(next);
+  };
+
+  const selectTypology = (nextTyp: string) => {
+    setTypology(nextTyp);
+    const next = new URLSearchParams(searchParams);
+    if (nextTyp === 'all') next.delete('typology');
+    else next.set('typology', nextTyp);
+    setSearchParams(next);
+  };
 
   const fetchProjects = async (nextPage = 1, append = false) => {
     setLoading(true);
@@ -71,7 +99,7 @@ export const ProjectsPage: React.FC = () => {
               <button
                 key={cat.key}
                 type="button"
-                onClick={() => setCategory(cat.key)}
+                onClick={() => selectCategory(cat.key)}
                 className={`shrink-0 px-4 py-2.5 text-xs uppercase tracking-[0.16em] border transition-colors ${
                   category === cat.key
                     ? 'bg-[#0D1B2A] text-white border-[#0D1B2A]'
@@ -86,7 +114,7 @@ export const ProjectsPage: React.FC = () => {
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
             <select
               value={typology}
-              onChange={(e) => setTypology(e.target.value)}
+              onChange={(e) => selectTypology(e.target.value)}
               className="bg-white border border-[#162235]/15 px-3 py-2.5 text-xs uppercase tracking-[0.14em]"
             >
               <option value="all">All Typologies</option>

@@ -12,7 +12,7 @@ const defaultSettings: WebsiteSettings = {
   whatsappDefaultMessage: 'Hello Northway Team, I would like to discuss my project.',
   offices: [
     {
-      label: 'Pune Studio',
+      label: 'Pune Office',
       address: '1098/9B, Rachana Regency, Ground Floor, Near Post Office, Model Colony, Shivajinagar',
       city: 'Pune',
       pincode: '411016',
@@ -30,11 +30,11 @@ const defaultSettings: WebsiteSettings = {
   aboutPreview: {
     eyebrow: 'THE PRACTICE',
     headline: 'Bridging architectural drawings with disciplined on-site execution.',
-    description: 'Founded by Ar. Shriniket Shinde, Ar. Ganesh Thube, and Ar. Darshan Jadhav in Pune.',
+    description: 'Founded by Ar. Ganesh Thube in Pune.',
     image: '/samples/interior-living.jpg',
   },
   ecosystemSection: {
-    eyebrow: 'INTEGRATED ECOSYSTEM',
+    eyebrow: 'ALL UNDER ONE ROOF',
     headline: 'Everything you need to create a space. All under one roof.',
     description: 'Architects, interior designers, skilled execution teams, material providers, and manufacturers coordinated through one seamless studio.',
   },

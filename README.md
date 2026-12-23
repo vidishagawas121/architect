@@ -6,7 +6,7 @@ An integrated architecture, interior design, turnkey execution, and construction
 
 ### Public Editorial Website (`/`)
 - **Homepage**: Full-screen architectural hero, studio introduction, asymmetrical featured projects grid, three-discipline expertise overview, dark cinematic *Everything Under One Roof* ecosystem showcase, interactive *Before & After* success story comparison, horizontal portfolio reel, 5-step process, verified/sample testimonials, and consultation CTAs.
-- **About Studio (`/about`)**: Company story, vision, mission, philosophy, founders (Ar. Shriniket Shinde, Ar. Ganesh Thube, Ar. Darshan Jadhav), and team.
+- **About Studio (`/about`)**: Company story, vision, mission, philosophy, founder (Ar. Ganesh Thube), and team.
 - **Services (`/services`, `/services/:category`)**: Architecture, Interior Design & Turnkey Execution, and Construction & Project Management.
 - **Project Portfolio (`/projects`, `/projects/:slug`)**: Category, typology, location, and search filters; rich project dossiers with galleries, video walkthroughs, linked materials, team, and publicly approved suppliers/manufacturers.
 - **Success Stories (`/success-stories`, `/success-stories/:slug`)**: Interactive before/after comparison slider and full case study narratives.

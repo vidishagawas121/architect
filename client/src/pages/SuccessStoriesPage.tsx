@@ -7,6 +7,53 @@ import { BeforeAfterSlider } from '../components/common/BeforeAfterSlider';
 import { api, resolveAssetUrl } from '../services/api';
 import { SuccessStory } from '../types';
 
+const StoryCardComparison: React.FC<{ story: SuccessStory }> = ({ story }) => {
+  const [pairIdx, setPairIdx] = useState(0);
+  const befores = story.beforeImages || [];
+  const afters = story.afterImages || [];
+  const pairCount = Math.max(befores.length, afters.length, 1);
+  const activeIdx = Math.min(pairIdx, pairCount - 1);
+
+  const beforeImg = befores[activeIdx];
+  const afterImg = afters[activeIdx];
+
+  return (
+    <div className="space-y-3">
+      <BeforeAfterSlider
+        beforeUrl={beforeImg?.url || befores[0]?.url || '/samples/story-before.svg'}
+        afterUrl={afterImg?.url || afters[0]?.url || '/samples/story-after.svg'}
+      />
+
+      {(pairCount > 1 || beforeImg?.caption || afterImg?.caption) && (
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p className="text-xs text-[#59677B]">
+            {afterImg?.caption || beforeImg?.caption || ''}
+          </p>
+
+          {pairCount > 1 && (
+            <div className="flex items-center gap-1.5 ml-auto">
+              {Array.from({ length: pairCount }, (_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setPairIdx(idx)}
+                  className={`px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider border transition-colors ${
+                    activeIdx === idx
+                      ? 'bg-[#0D1B2A] text-white border-[#0D1B2A]'
+                      : 'bg-white text-[#59677B] border-[#162235]/20 hover:border-[#1E4E79]'
+                  }`}
+                >
+                  View 0{idx + 1}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
 export const SuccessStoriesPage: React.FC = () => {
   const [stories, setStories] = useState<SuccessStory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -49,10 +96,7 @@ export const SuccessStoriesPage: React.FC = () => {
                 className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-[#162235]/10 p-6 md:p-10"
               >
                 <div className="lg:col-span-7">
-                  <BeforeAfterSlider
-                    beforeUrl={story.beforeImages?.[0]?.url || '/samples/story-before.svg'}
-                    afterUrl={story.afterImages?.[0]?.url || '/samples/story-after.svg'}
-                  />
+                  <StoryCardComparison story={story} />
                 </div>
                 <div className="lg:col-span-5 space-y-5">
                   <p className="text-[11px] uppercase tracking-[0.22em] text-[#1E4E79]">
@@ -114,6 +158,10 @@ export const SuccessStoryDetailPage: React.FC = () => {
     );
   }
 
+  const befores = story.beforeImages || [];
+  const afters = story.afterImages || [];
+  const pairCount = Math.max(befores.length, afters.length, 1);
+
   return (
     <PublicLayout>
       <SeoHead title={story.title} description={story.finalOutcome} />
@@ -135,10 +183,39 @@ export const SuccessStoryDetailPage: React.FC = () => {
           </h1>
         </div>
 
-        <BeforeAfterSlider
-          beforeUrl={story.beforeImages?.[0]?.url || '/samples/story-before.svg'}
-          afterUrl={story.afterImages?.[0]?.url || '/samples/story-after.svg'}
-        />
+        <div className="space-y-10">
+          {Array.from({ length: pairCount }, (_, idx) => {
+            const b = befores[idx];
+            const a = afters[idx];
+            return (
+              <div key={idx} className="space-y-3">
+                {pairCount > 1 && (
+                  <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#1E4E79]">
+                    Comparison 0{idx + 1}
+                  </p>
+                )}
+                <BeforeAfterSlider
+                  beforeUrl={b?.url || befores[0]?.url || '/samples/story-before.svg'}
+                  afterUrl={a?.url || afters[0]?.url || '/samples/story-after.svg'}
+                />
+                {(b?.caption || a?.caption) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#59677B] pt-1">
+                    {b?.caption && (
+                      <p>
+                        <strong className="text-[#162235]">Before:</strong> {b.caption}
+                      </p>
+                    )}
+                    {a?.caption && (
+                      <p>
+                        <strong className="text-[#1E4E79]">After:</strong> {a.caption}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {[

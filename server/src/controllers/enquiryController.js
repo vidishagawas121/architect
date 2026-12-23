@@ -13,7 +13,7 @@ export const submitPublicEnquiry = asyncHandler(async (req, res) => {
   const data = req.validatedBody;
   const fingerprint = crypto
     .createHash('sha256')
-    .update(`${data.email.toLowerCase()}|${data.phone}|${data.serviceInterested}|${data.message.slice(0, 60)}`)
+    .update(`${(data.email || '').toLowerCase()}|${data.phone}|${data.serviceInterested}|${data.message.slice(0, 60)}`)
     .digest('hex');
 
   const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000);

@@ -12,8 +12,8 @@ export const API_BASE =
   configuredApiBase && !(isRemoteBrowser && pointsToLocalhost)
     ? configuredApiBase
     : import.meta.env.DEV && !isRemoteBrowser
-    ? 'http://localhost:5000/api'
-    : '/api';
+      ? 'http://localhost:5000/api'
+      : '/api';
 
 export const api = axios.create({
   baseURL: API_BASE,

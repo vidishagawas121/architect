@@ -37,13 +37,13 @@ const navGroups = [
     items: [
       { to: '/admin/projects', label: 'Projects', icon: Building2, perm: 'projects:read' },
       { to: '/admin/services', label: 'Services', icon: Briefcase, perm: 'services:read' },
-      { to: '/admin/success-stories', label: 'Success Stories', icon: Sparkles, perm: 'stories:read' },
+      { to: '/admin/success-stories', label: 'Before & After Stories', icon: Sparkles, perm: 'stories:read' },
       { to: '/admin/testimonials', label: 'Testimonials', icon: Quote, perm: 'testimonials:read' },
       { to: '/admin/media', label: 'Media Library', icon: ImageIcon, perm: 'media:write' },
     ],
   },
   {
-    title: 'Single-Roof Ecosystem',
+    title: 'Single-Roof Team & Partners',
     items: [
       { to: '/admin/team', label: 'Team & Architects', icon: Users, perm: 'team:read' },
       { to: '/admin/workers', label: 'Workers & Crews', icon: Hammer, perm: 'workers:read' },

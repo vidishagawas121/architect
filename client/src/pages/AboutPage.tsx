@@ -33,7 +33,7 @@ export const AboutPage: React.FC = () => {
         </h1>
         <p className="mt-6 text-lg text-[#59677B] max-w-2xl leading-relaxed">
           {sections.story ||
-            'Established in 2020 by Ar. Shriniket Shinde, Ar. Ganesh Thube, and Ar. Darshan Jadhav, Northway delivers integrated architecture, interior design, and turnkey construction.'}
+            'Established in 2020 by Ar. Ganesh Thube, Northway delivers integrated architecture, interior design, and turnkey construction.'}
         </p>
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -96,7 +96,7 @@ export const AboutPage: React.FC = () => {
             to="/ecosystem"
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] border border-[#162235]/25 px-6 py-3.5 hover:bg-[#0D1B2A] hover:text-white transition-colors"
           >
-            View Full Ecosystem <ArrowRight className="w-4 h-4" />
+            Meet Team & Partners <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 

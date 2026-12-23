@@ -1,7 +1,7 @@
 # Northway Architects & Interiors — Development Progress
 
 ## Phase 1 — Research & Design
-- [x] Studied public positioning & verified info from `northwayarchitects.com` (founded 2020 by Ar. Shriniket Shinde, Ar. Ganesh Thube, Ar. Darshan Jadhav; Pune & Parner offices; Architecture, Interior Design, Construction; bungalow, mixed-use, and row housing portfolio).
+- [x] Studied public positioning & verified info from `northwayarchitects.com` (founded 2020 by Ar. Ganesh Thube; Pune & Parner offices; Architecture, Interior Design, Construction; bungalow, mixed-use, and row housing portfolio).
 - [x] Studied editorial layout principles from `sanjaypuriarchitects.com` (large architectural imagery, minimal navigation, asymmetrical grids, generous whitespace, project-first storytelling).
 - [x] Defined hybrid visual design system (`#F5F3EE` ivory, `#FFFFFF` white, `#171717` charcoal dark storytelling sections, `#202020` text, `#77736C` secondary text, `#A66B50` muted terracotta accent; Manrope, Cormorant Garamond, Inter).
 - [x] Designed complete sitemap (Home, About, Services, Projects, Success Stories, Ecosystem, Material Library, Contact/Enquiry, Careers, plus Admin CRM/CMS).

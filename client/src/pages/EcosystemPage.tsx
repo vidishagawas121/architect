@@ -35,14 +35,14 @@ export const EcosystemPage: React.FC = () => {
   return (
     <PublicLayout>
       <SeoHead
-        title="Everything Under One Roof — Ecosystem"
-        description="Explore Northway's integrated network of architects, interior designers, skilled workers, material suppliers, and manufacturers."
+        title="All Under One Roof — Team & Partners"
+        description="Meet Northway's in-house architects, interior designers, skilled site workers, material suppliers, and custom furniture makers."
       />
 
       <section className="py-20 bg-[#0D1B2A] text-[#F6F7F9]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 space-y-6">
           <p className="text-xs uppercase tracking-[0.25em] text-[#8EB4DA]">
-            Northway Integrated Network
+            All Under One Roof
           </p>
           <h1 className="font-display text-4xl md:text-6xl font-medium max-w-4xl leading-[1.08]">
             Everything you need to create a space. All under one roof.
@@ -54,8 +54,8 @@ export const EcosystemPage: React.FC = () => {
           <div className="inline-flex items-center gap-2 text-xs text-[#F6F7F9]/60 bg-white/5 border border-white/10 px-4 py-2.5">
             <ShieldCheck className="w-4 h-4 text-[#8EB4DA]" />
             <span>
-              All ecosystem coordination is routed through Northway Studio to protect partner privacy
-              and guarantee quality control.
+              All project coordination across architects, crews, and partners is managed by Northway
+              to protect privacy and guarantee quality control.
             </span>
           </div>
         </div>
@@ -80,7 +80,7 @@ export const EcosystemPage: React.FC = () => {
         </div>
 
         {loading ? (
-          <div className="py-20 text-center text-sm text-[#59677B]">Loading ecosystem directory...</div>
+          <div className="py-20 text-center text-sm text-[#59677B]">Loading team & partners directory...</div>
         ) : (
           <div className="mt-12 space-y-20">
             {/* 1. Architects & Designers */}

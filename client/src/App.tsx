@@ -16,6 +16,9 @@ const AdminLayout = lazy(() => import('./admin/AdminLayout').then((m) => ({ defa
 const AdminLoginPage = lazy(() => import('./admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
 const AdminDashboardPage = lazy(() => import('./admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })));
 const AdminProjectsPage = lazy(() => import('./admin/AdminProjectsPage').then((m) => ({ default: m.AdminProjectsPage })));
+const AdminSuccessStoriesPage = lazy(() =>
+  import('./admin/AdminSuccessStoriesPage').then((m) => ({ default: m.AdminSuccessStoriesPage }))
+);
 const AdminEnquiriesPage = lazy(() => import('./admin/AdminEnquiriesPage').then((m) => ({ default: m.AdminEnquiriesPage })));
 const AdminMediaPage = lazy(() => import('./admin/AdminMediaPage').then((m) => ({ default: m.AdminMediaPage })));
 const AdminCmsPage = lazy(() => import('./admin/AdminCmsPage').then((m) => ({ default: m.AdminCmsPage })));
@@ -68,7 +71,7 @@ export function App() {
                 <Route path="projects" element={<AdminProjectsPage />} />
                 <Route path="enquiries" element={<AdminEnquiriesPage />} />
                 <Route path="services" element={<AdminResourcePage resourceKey="services" />} />
-                <Route path="success-stories" element={<AdminResourcePage resourceKey="success-stories" />} />
+                <Route path="success-stories" element={<AdminSuccessStoriesPage />} />
                 <Route path="clients" element={<AdminResourcePage resourceKey="clients" />} />
                 <Route path="team" element={<AdminResourcePage resourceKey="team" />} />
                 <Route path="workers" element={<AdminResourcePage resourceKey="workers" />} />

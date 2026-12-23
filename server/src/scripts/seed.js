@@ -56,7 +56,7 @@ const seed = async () => {
         'Hello Northway Team, I would like to discuss an architecture, interior design, or construction project.',
       offices: [
         {
-          label: 'Pune Studio (Primary)',
+          label: 'Pune Office (Primary)',
           address: '1098/9B, Rachana Regency, Ground Floor, Near Post Office, Model Colony, Shivajinagar',
           city: 'Pune',
           pincode: '411016',
@@ -89,11 +89,11 @@ const seed = async () => {
         eyebrow: 'THE PRACTICE',
         headline: 'Bridging architectural drawings with disciplined on-site execution.',
         description:
-          'Founded by Ar. Shriniket Shinde, Ar. Ganesh Thube, and Ar. Darshan Jadhav, Northway Architects & Interiors delivers holistic architecture, interior design, and construction solutions across Pune and Maharashtra.',
+          'Founded by Ar. Ganesh Thube, Northway Architects & Interiors delivers holistic architecture, interior design, and construction solutions across Pune and Maharashtra.',
         image: '/samples/interior-living.jpg',
       },
       ecosystemSection: {
-        eyebrow: 'EVERYTHING UNDER ONE ROOF',
+        eyebrow: 'ALL UNDER ONE ROOF',
         headline: 'Everything you need to create a space. All under one roof.',
         description:
           'We eliminate fragmented vendor coordination by connecting architects, interior designers, skilled execution teams, material providers, and bespoke manufacturers inside one transparent workflow.',
@@ -177,7 +177,7 @@ const seed = async () => {
       subtitle: 'Integrated Architecture, Interior Design & Construction Studio — Pune',
       sections: {
         story:
-          'Established in 2020 by Ar. Shriniket Shinde, Ar. Ganesh Thube, and Ar. Darshan Jadhav, Northway Architects & Interiors was built to bridge the gap between architectural vision on paper and real-world construction quality.',
+          'Established in 2020 by Ar. Ganesh Thube, Northway Architects & Interiors was built to bridge the gap between architectural vision on paper and real-world construction quality.',
         vision:
           'To deliver thoughtful, contemporary spaces across residential, commercial, and institutional typologies where design integrity and on-site execution move in complete harmony.',
         mission:
@@ -260,7 +260,7 @@ const seed = async () => {
         isPublished: true,
       },
       {
-        title: 'Interior Design & Turnkey Execution',
+        title: 'Interior Design + Execution & Turnkey Interiors',
         slug: 'interior-design',
         category: 'interior_design',
         tagline: 'Tailored living spaces executed end-to-end with material & manufacturing control.',
@@ -348,48 +348,22 @@ const seed = async () => {
     ]);
   }
 
-  // 5. Team Members (Founders verified from northwayarchitects.com)
+  // 5. Team Members
   const existingTeam = await TeamMember.countDocuments();
   let teamDocs = [];
   if (existingTeam === 0) {
     teamDocs = await TeamMember.insertMany([
       {
-        name: 'Ar. Shriniket Shinde',
-        slug: 'ar-shriniket-shinde',
-        designation: 'Co-Founder & Principal Architect',
+        name: 'Ar. Ganesh Thube',
+        slug: 'ar-ganesh-thube',
+        designation: 'Founder & Principal Architect',
         roleCategory: 'architect',
-        specialisation: 'Architectural Planning, Bungalows & Mixed-Use Design',
-        experienceYears: 'Co-Founder (Est. 2020)',
-        bio: 'Co-founder of Northway Architects & Interiors, leading architectural concept development, spatial planning, and client advisory across residential and commercial projects in Pune.',
+        specialisation: 'Architectural Planning, Structural Coordination, Site Execution & Turnkey Delivery',
+        experienceYears: 'Founder (Est. 2020)',
+        bio: 'Founder of Northway Architects & Interiors, overseeing architectural planning, technical working drawings, construction methodology, and disciplined on-site execution across Pune and Maharashtra.',
         isFounder: true,
         isPublic: true,
         displayOrder: 1,
-        isActive: true,
-      },
-      {
-        name: 'Ar. Ganesh Thube',
-        slug: 'ar-ganesh-thube',
-        designation: 'Co-Founder & Principal Architect',
-        roleCategory: 'architect',
-        specialisation: 'Structural Coordination, Site Execution & Turnkey Delivery',
-        experienceYears: 'Co-Founder (Est. 2020)',
-        bio: 'Co-founder overseeing technical working drawings, construction methodology, and disciplined on-site execution across Pune and Parner projects.',
-        isFounder: true,
-        isPublic: true,
-        displayOrder: 2,
-        isActive: true,
-      },
-      {
-        name: 'Ar. Darshan Jadhav',
-        slug: 'ar-darshan-jadhav',
-        designation: 'Co-Founder & Interior Architecture Lead',
-        roleCategory: 'interior_designer',
-        specialisation: 'Turnkey Interiors, 3D Visualisation & Material Curation',
-        experienceYears: 'Co-Founder (Est. 2020)',
-        bio: 'Co-founder directing interior architecture, material curation, custom furniture systems, and turnkey lifestyle environments.',
-        isFounder: true,
-        isPublic: true,
-        displayOrder: 3,
         isActive: true,
       },
     ]);

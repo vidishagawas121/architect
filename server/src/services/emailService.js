@@ -40,13 +40,11 @@ export const sendEnquiryNotifications = async (enquiry) => {
         <h2>New Website Enquiry — Northway Architects & Interiors</h2>
         <p><strong>Name:</strong> ${enquiry.fullName}</p>
         <p><strong>Phone:</strong> ${enquiry.phone}</p>
-        <p><strong>Email:</strong> ${enquiry.email}</p>
+        <p><strong>Email:</strong> ${enquiry.email || 'Not provided'}</p>
         <p><strong>City:</strong> ${enquiry.city || 'Not specified'}</p>
         <p><strong>Service:</strong> ${enquiry.serviceInterested}</p>
-        <p><strong>Project Type:</strong> ${enquiry.projectType || 'Not specified'}</p>
         <p><strong>Area:</strong> ${enquiry.approximateArea || 'Not specified'}</p>
         <p><strong>Budget:</strong> ${enquiry.budgetRange || 'Not specified'}</p>
-        <p><strong>Preferred Contact:</strong> ${enquiry.preferredContactMethod}</p>
         <p><strong>Message:</strong><br/>${enquiry.message}</p>
       `,
     });
@@ -55,21 +53,23 @@ export const sendEnquiryNotifications = async (enquiry) => {
     console.error('Admin enquiry email error:', err.message);
   }
 
-  try {
-    await transporter.sendMail({
-      from,
-      to: enquiry.email,
-      subject: 'Thank you for contacting Northway Architects & Interiors',
-      html: `
-        <p>Dear ${enquiry.fullName},</p>
-        <p>Thank you for reaching out to <strong>Northway Architects & Interiors</strong> regarding <strong>${enquiry.serviceInterested}</strong>.</p>
-        <p>Our architectural and execution team has received your enquiry and will respond via your preferred method (${enquiry.preferredContactMethod}) shortly.</p>
-        <p>Warm regards,<br/>Northway Architects & Interiors<br/>Model Colony, Shivajinagar, Pune</p>
-      `,
-    });
-    results.clientConfirmed = true;
-  } catch (err) {
-    console.error('Client confirmation email error:', err.message);
+  if (enquiry.email) {
+    try {
+      await transporter.sendMail({
+        from,
+        to: enquiry.email,
+        subject: 'Thank you for contacting Northway Architects & Interiors',
+        html: `
+          <p>Dear ${enquiry.fullName},</p>
+          <p>Thank you for reaching out to <strong>Northway Architects & Interiors</strong> regarding <strong>${enquiry.serviceInterested}</strong>.</p>
+          <p>Our architectural and execution team has received your enquiry and will respond shortly.</p>
+          <p>Warm regards,<br/>Northway Architects & Interiors<br/>Model Colony, Shivajinagar, Pune</p>
+        `,
+      });
+      results.clientConfirmed = true;
+    } catch (err) {
+      console.error('Client confirmation email error:', err.message);
+    }
   }
 
   return { sent: true, ...results };

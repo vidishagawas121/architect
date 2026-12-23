@@ -33,7 +33,7 @@ export const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
           <div className="order-2 lg:order-1 lg:col-span-4 space-y-8 bg-[#0D1B2A] text-[#F6F7F9] p-6 sm:p-8 md:p-10">
             <div className="space-y-2">
-              <p className="text-xs uppercase tracking-[0.22em] text-[#8EB4DA]">Direct Studio Desk</p>
+              <p className="text-xs uppercase tracking-[0.22em] text-[#8EB4DA]">Direct WhatsApp Contact</p>
               <h2 className="font-display text-2xl font-medium">{settings.brandName}</h2>
             </div>
 
